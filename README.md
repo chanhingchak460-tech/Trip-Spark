@@ -4,7 +4,6 @@
 > 靜態行程推薦網站：前台只讀取預先產生的靜態資料，公眾使用時 **不消耗任何 LLM token**。
 
 - GitHub 專案：[chanhingchak460-tech/Trip-Spark](https://github.com/chanhingchak460-tech/Trip-Spark)
-- 目標分支：`main`
 
 ---
 
