@@ -1,0 +1,6 @@
+# pnpm 10/11 建置腳本允許清單（esbuild 需要 postinstall）。
+# 兩個 key 並存以兼容不同 pnpm 版本。
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "central-culture-half-day",
+    "title": "中環半日文化散步",
+    "area": "中環・上環",
+    "duration": "半日（約 4 小時）",
+    "pace": "輕鬆",
+    "estimatedBudgetHkd": 350,
+    "summary": "由中環街市出發，沿砵典乍街慢慢走上大館與 PMQ，穿插咖啡店與小店，適合第一次認真看香港中西區的旅人。",
+    "highlights": ["中環街市", "砵典乍街", "大館", "PMQ 元創方", "PMQ 周邊小店"],
+    "tags": ["文化", "步行", "打卡"]
+  },
+  {
+    "id": "sai-kung-nature-day",
+    "title": "西貢自然生態一日",
+    "area": "西貢",
+    "duration": "一日（約 8 小時）",
+    "pace": "中等",
+    "estimatedBudgetHkd": 520,
+    "summary": "早上在西貢市中心集合，搭船到鹽田梓看客家村落與紅樹林，下午回岸邊吃海鮮、沿海濱散步，把節奏放慢。",
+    "highlights": ["西貢海濱長廊", "鹽田梓", "橋咀洲地質步道", "西貢海鮮街"],
+    "tags": ["生態", "自然", "戶外"]
+  },
+  {
+    "id": "tst-photo-route",
+    "title": "尖沙咀打卡路線",
+    "area": "尖沙咀",
+    "duration": "半日（約 5 小時）",
+    "pace": "輕鬆",
+    "estimatedBudgetHkd": 480,
+    "summary": "由星光大道開始，經香港藝術館與海港城一路拍到海旁，黃昏留在維港看日落與燈光，路線短但畫面豐富。",
+    "highlights": ["星光大道", "香港藝術館", "海港城", "維多利亞港日落"],
+    "tags": ["打卡", "夜景", "購物"]
+  }
+]
