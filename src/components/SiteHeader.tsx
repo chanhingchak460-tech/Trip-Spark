@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
-import {
-  ADVICE_ITEMS,
-  BRAND,
-  NAV_ITEMS,
-  RAILWAY_NETWORKS,
-} from '../data/options'
+import { ADVICE_ITEMS, BRAND, NAV_ITEMS } from '../data/options'
+import { HK_RAIL_OPERATORS } from '../data/hk'
 import { scrollToId } from '../lib/planner'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './SiteHeader.css'
@@ -22,8 +18,6 @@ export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
-  const [railCountryId, setRailCountryId] = useState<string | null>('hk')
-  const [railRegionId, setRailRegionId] = useState<string | null>(null)
 
   const headerRef = useRef<HTMLElement | null>(null)
   const triggerRefs = useRef<Record<MenuKey, HTMLButtonElement | null>>({
@@ -109,10 +103,6 @@ export function SiteHeader() {
 
   const openMenuByKey = (key: MenuKey) => {
     setOpenMenu(key)
-    if (key === 'railway') {
-      setRailCountryId('hk')
-      setRailRegionId(null)
-    }
   }
 
   const toggleMenu = (key: MenuKey) => {
@@ -148,6 +138,11 @@ export function SiteHeader() {
 
   const goToPlanner = () => {
     setOpenMenu(null)
+    if (window.location.hash.startsWith('#/rail/')) {
+      window.location.hash = '#/'
+      window.setTimeout(() => scrollToId('planner', reducedMotion), 80)
+      return
+    }
     scrollToId('planner', reducedMotion)
   }
 
@@ -181,6 +176,10 @@ export function SiteHeader() {
     </div>
   )
 
+  /**
+   * 鐵路路線圖：只列四個營運商，點擊即進入該營運商的路線圖內頁。
+   * 不按地區分組、港鐵不按路線拆分。
+   */
   const renderRailwayPanel = () => (
     <div
       id={PANEL_IDS.railway}
@@ -192,86 +191,27 @@ export function SiteHeader() {
         <p className="nav-panel__title" id="railway-panel-title">
           鐵路路線圖
         </p>
-        <p className="nav-panel__hint">國家 → 地區 → 營運商</p>
+        <p className="nav-panel__hint">點擊營運商查看高清路線圖</p>
       </div>
+
       <ul className="rail-list">
-        {RAILWAY_NETWORKS.map((network) => {
-          const countryExpanded = railCountryId === network.id
-          const regionListId = `rail-network-${network.id}`
-
-          return (
-            <li key={network.id} className="rail-list__item">
-              <button
-                type="button"
-                className="rail-toggle"
-                aria-expanded={network.enabled ? countryExpanded : undefined}
-                aria-controls={network.enabled ? regionListId : undefined}
-                disabled={!network.enabled}
-                onClick={() => {
-                  if (!network.enabled) return
-                  setRailCountryId(countryExpanded ? null : network.id)
-                  setRailRegionId(null)
-                }}
-              >
-                <span>
-                  {network.name}
-                  {!network.enabled && '（即將推出）'}
-                </span>
-                {network.enabled && (
-                  <span className="rail-toggle__mark" aria-hidden="true">
-                    {countryExpanded ? '−' : '+'}
-                  </span>
-                )}
-              </button>
-
-              {network.enabled && countryExpanded && (
-                <ul id={regionListId} className="rail-regions">
-                  {network.regions.map((region) => {
-                    const regionExpanded = railRegionId === region.id
-                    const operatorListId = `rail-region-${region.id}`
-
-                    return (
-                      <li key={region.id}>
-                        <button
-                          type="button"
-                          className="rail-toggle rail-toggle--region"
-                          aria-expanded={regionExpanded}
-                          aria-controls={operatorListId}
-                          onClick={() =>
-                            setRailRegionId(regionExpanded ? null : region.id)
-                          }
-                        >
-                          <span>{region.name}</span>
-                          <span className="rail-toggle__mark" aria-hidden="true">
-                            {regionExpanded ? '−' : '+'}
-                          </span>
-                        </button>
-
-                        {regionExpanded && (
-                          <ul id={operatorListId} className="rail-operators">
-                            {region.operators.map((operator) => (
-                              <li key={operator.id}>
-                                <button
-                                  type="button"
-                                  className="rail-operator"
-                                  onClick={() =>
-                                    showToast(`「${operator.name}」路線圖內容準備中`)
-                                  }
-                                >
-                                  {operator.name}
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    )
-                  })}
-                </ul>
-              )}
-            </li>
-          )
-        })}
+        {HK_RAIL_OPERATORS.map((operator) => (
+          <li key={operator.operator_id} className="rail-list__item">
+            <a
+              className="rail-toggle rail-toggle--link"
+              href={`#/rail/${operator.operator_id}`}
+              onClick={() => setOpenMenu(null)}
+            >
+              <span className="rail-toggle__label">
+                {operator.operator_name_zh}
+                <span className="rail-toggle__type">{operator.operator_type}</span>
+              </span>
+              <span className="rail-toggle__mark" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   )

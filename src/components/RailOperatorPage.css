@@ -1,0 +1,138 @@
+.rail-page {
+  padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 8vw, 6rem);
+  background: var(--cream);
+}
+
+.rail-page__inner {
+  max-width: 1040px;
+}
+
+.rail-page__back {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  color: var(--teal-deep);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rail-page__back:hover {
+  text-decoration: underline;
+}
+
+.rail-page__title {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--font-brand);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  color: var(--teal-deep);
+}
+
+.rail-page__meta {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+.rail-page__lead {
+  max-width: 62ch;
+  margin: 0 0 2rem;
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+.rail-figure {
+  margin: 0 0 2.4rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(12, 43, 50, 0.07);
+}
+
+.rail-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #eef0ea;
+}
+
+.rail-figure__caption {
+  padding: 1.1rem 1.3rem 1.3rem;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.rail-figure__name {
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.rail-figure__caption p {
+  margin: 0 0 0.35rem;
+}
+
+.rail-figure__url {
+  word-break: break-all;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.rail-figure__license {
+  margin-top: 0.5rem !important;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rail-figure__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: baseline;
+  margin-top: 0.7rem !important;
+  font-size: 0.82rem;
+}
+
+.rail-figure__actions a {
+  color: var(--teal-deep);
+  font-weight: 600;
+}
+
+.rail-figure__actions span {
+  color: var(--muted);
+}
+
+.rail-page__links {
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.rail-page__links h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  color: var(--teal-deep);
+}
+
+.rail-page__links ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rail-page__links a {
+  color: var(--teal-deep);
+  font-weight: 600;
+}
+
+.rail-page__source {
+  color: var(--muted);
+  font-size: 0.82rem;
+}

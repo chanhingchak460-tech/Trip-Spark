@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "region": "HK",
+    "locale": "zh-HK",
+    "last_updated": "2026-11-30",
+    "source_policy": "只使用公開、免費、可標註來源的資料；不使用付費 API。",
+    "disclaimer": "資料僅供行程參考，出發前請向官方來源確認。"
+  },
+  "operators": [
+    {
+      "operator_id": "mtr",
+      "operator_name_zh": "港鐵",
+      "operator_name_en": "MTR Corporation",
+      "operator_type": "重鐵 + 輕鐵",
+      "coverage_note": "全港重鐵網絡（含機場快線）及輕鐵網絡；不按單一路線或地區拆分。",
+      "maps": [
+        {
+          "map_id": "mtr_full_network",
+          "map_name_zh": "港鐵全網絡路線圖",
+          "map_type": "image",
+          "map_url": "https://www.mtr.com.hk/archive/en/services/routemap.pdf",
+          "source_name": "港鐵官方",
+          "source_url": "https://www.mtr.com.hk/",
+          "includes": [
+            "重鐵全線",
+            "機場快線"
+          ],
+          "notes": "官方 PDF 轉成的高清圖片，涵蓋所有重鐵路線；圖下標明來源與版權。",
+          "image": {
+            "src": "rail/mtr-network.png",
+            "width": 4000,
+            "height": 2695,
+            "alt": "港鐵全網絡路線圖",
+            "license_note": "© MTR Corporation Limited。轉載自港鐵官方路線圖 PDF，版權屬港鐵所有，僅供行程參考。"
+          }
+        },
+        {
+          "map_id": "mtr_light_rail",
+          "map_name_zh": "港鐵輕鐵全網絡圖",
+          "map_type": "pdf",
+          "map_url": "https://www.mtr.com.hk/archive/en/services/lrt_map.pdf",
+          "source_name": "港鐵官方",
+          "source_url": "https://www.mtr.com.hk/en/customer/services/system_map.html",
+          "includes": [
+            "輕鐵全線"
+          ],
+          "notes": "輕鐵附加路線圖，同屬港鐵營運商條目，不另立營運商。"
+        }
+      ]
+    },
+    {
+      "operator_id": "hktramways",
+      "operator_name_zh": "香港電車",
+      "operator_name_en": "Hong Kong Tramways",
+      "operator_type": "電車",
+      "coverage_note": "港島北岸電車全網絡；不按路線拆分。",
+      "maps": [
+        {
+          "map_id": "tram_full_network",
+          "map_name_zh": "香港電車全網絡圖（非官方）",
+          "map_type": "image",
+          "map_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_tramway_map.png",
+          "source_name": "Wikimedia Commons — Maximilian Dörrbecker（Chumwa）",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_tramway_map.png",
+          "includes": [
+            "港島北岸電車全線",
+            "車站位置"
+          ],
+          "notes": "非官方圖片，CC BY-SA 2.0；依授權保留作者、來源與授權標示。",
+          "image": {
+            "src": "rail/hk-tramways-map.jpg",
+            "width": 4000,
+            "height": 1289,
+            "alt": "香港電車全網絡路線圖",
+            "license_note": "© Maximilian Dörrbecker（Chumwa），CC BY-SA 2.0，via Wikimedia Commons。使用時須保留作者、授權與來源連結。"
+          }
+        },
+        {
+          "map_id": "tram_interactive_map",
+          "map_name_zh": "香港電車互動路線圖",
+          "map_type": "interactive",
+          "map_url": "https://hktramways.com/en/interactive-map/",
+          "source_name": "香港電車官方",
+          "source_url": "https://www.hktramways.com/",
+          "includes": [
+            "電車全線",
+            "車站位置"
+          ],
+          "notes": "官方互動地圖；如日後找到可靜態顯示的官方全網絡圖，優先替換。"
+        },
+        {
+          "map_id": "tram_railsmaps",
+          "map_name_zh": "香港都市鐵路圖（第三方）",
+          "map_type": "interactive",
+          "map_url": "https://railsmaps.com/zh/hong-kong",
+          "source_name": "RailsMaps（非官方）",
+          "source_url": "https://railsmaps.com/zh/hong-kong",
+          "includes": [
+            "電車路線",
+            "重鐵路線",
+            "輕鐵路線"
+          ],
+          "notes": "第三方替代來源，非官方資料，只作交叉參考。"
+        }
+      ]
+    },
+    {
+      "operator_id": "peak_tram",
+      "operator_name_zh": "山頂纜車",
+      "operator_name_en": "Peak Tram",
+      "operator_type": "纜索鐵路",
+      "coverage_note": "中環花園道總站至山頂總站，沿途各站；全網絡即此單一路線。",
+      "maps": [
+        {
+          "map_id": "peak_tram_route_diagram",
+          "map_name_zh": "山頂纜車路線示意圖",
+          "map_type": "image",
+          "map_url": "https://www.thepeak.com.hk/en/the-peak-experience/the-peak-tram",
+          "source_name": "本站重繪（依山頂纜車官方車站資料）",
+          "source_url": "https://www.thepeak.com.hk/en/the-peak-experience/the-peak-tram",
+          "includes": [
+            "中環花園道總站",
+            "山頂總站",
+            "沿途車站"
+          ],
+          "notes": "官方未提供靜態全網絡圖；此為依官方車站資料重繪的示意圖，非官方地圖。",
+          "image": {
+            "src": "rail/peak-tram.png",
+            "width": 3200,
+            "height": 1120,
+            "alt": "山頂纜車路線示意圖",
+            "license_note": "示意圖由本站原創重繪，非官方地圖；車站資料來源為山頂纜車官方網站。"
+          }
+        },
+        {
+          "map_id": "peak_tram_official_route",
+          "map_name_zh": "山頂纜車官方路線與服務頁",
+          "map_type": "interactive",
+          "map_url": "https://www.thepeak.com.hk/en/the-peak-experience/the-peak-tram",
+          "source_name": "山頂纜車官方",
+          "source_url": "https://www.thepeak.com.hk/en",
+          "includes": [
+            "中環總站",
+            "山頂總站",
+            "沿途車站"
+          ],
+          "notes": "官方未提供可下載的全網絡靜態路線圖；此頁為最可靠的官方替代來源。"
+        },
+        {
+          "map_id": "peak_tram_3d_map",
+          "map_name_zh": "山頂一帶 3D 互動地圖",
+          "map_type": "interactive",
+          "map_url": "https://www.thepeak.com.hk/3D-Mapping",
+          "source_name": "山頂纜車官方",
+          "source_url": "https://www.thepeak.com.hk/en",
+          "includes": [
+            "山頂及中環花園道一帶"
+          ],
+          "notes": "官方 3D 互動地圖，可作路線與周邊位置輔助參考。"
+        }
+      ]
+    },
+    {
+      "operator_id": "ngong_ping_360",
+      "operator_name_zh": "昂坪360",
+      "operator_name_en": "Ngong Ping 360",
+      "operator_type": "纜車",
+      "coverage_note": "東涌至昂坪，全長約 5.7 公里，含轉向站；不按地區拆分。",
+      "maps": [
+        {
+          "map_id": "np360_route_diagram",
+          "map_name_zh": "昂坪360路線示意圖",
+          "map_type": "image",
+          "map_url": "https://www.np360.com.hk/en/cable-cars/",
+          "source_name": "本站重繪（依昂坪360官方車站資料）",
+          "source_url": "https://www.np360.com.hk/en/cable-cars/",
+          "includes": [
+            "東涌站",
+            "昂坪站",
+            "轉向站"
+          ],
+          "notes": "官方未提供靜態全網絡圖；此為依官方車站資料重繪的示意圖，非官方地圖。",
+          "image": {
+            "src": "rail/np360.png",
+            "width": 3200,
+            "height": 1120,
+            "alt": "昂坪360路線示意圖",
+            "license_note": "示意圖由本站原創重繪，非官方地圖；車站資料來源為昂坪360官方網站。"
+          }
+        },
+        {
+          "map_id": "np360_official_cable_car",
+          "map_name_zh": "昂坪360 官方纜車資訊頁",
+          "map_type": "interactive",
+          "map_url": "https://www.np360.com.hk/en/cable-cars/",
+          "source_name": "昂坪360官方",
+          "source_url": "https://www.np360.com.hk/en/",
+          "includes": [
+            "東涌站",
+            "昂坪站",
+            "轉向站"
+          ],
+          "notes": "官方未提供可下載的全網絡靜態路線圖；此頁為官方替代來源，涵蓋纜車系統與車廂資訊。"
+        }
+      ]
+    }
+  ]
+}
