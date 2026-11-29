@@ -194,6 +194,7 @@ export function SiteHeader() {
         <p className="nav-panel__hint">點擊營運商查看高清路線圖</p>
       </div>
 
+      <p className="rail-group-label">香港</p>
       <ul className="rail-list">
         {HK_RAIL_OPERATORS.map((operator) => (
           <li key={operator.operator_id} className="rail-list__item">

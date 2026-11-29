@@ -273,6 +273,14 @@
   text-decoration: none;
 }
 
+.rail-group-label {
+  margin: 0.1rem 0 0.35rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
 .rail-toggle[aria-expanded='true'] {
   border-color: var(--line);
   background: rgba(12, 43, 50, 0.05);
