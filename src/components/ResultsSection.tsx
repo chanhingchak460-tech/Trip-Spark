@@ -79,7 +79,7 @@ export function ResultsSection({ request }: ResultsSectionProps) {
                 </div>
                 <div>
                   <dt>城市</dt>
-                  <dd>{request.city}</dd>
+                  <dd>{request.city || '全香港'}</dd>
                 </div>
                 <div>
                   <dt>人數</dt>

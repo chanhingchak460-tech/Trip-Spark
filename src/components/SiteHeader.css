@@ -41,6 +41,8 @@
   gap: 0.55rem;
   flex: 0 0 auto;
   color: var(--cream);
+  text-decoration: none;
+  border-radius: 0.2rem;
   transition: color 0.3s ease;
 }
 

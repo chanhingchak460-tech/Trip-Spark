@@ -283,10 +283,14 @@ export function SiteHeader() {
         className={`site-header${scrolled ? ' is-scrolled' : ''}`}
       >
         <div className="site-header__inner container">
-          <div className="site-header__brand" aria-label={BRAND.fullName}>
+          <a
+            className="site-header__brand"
+            href="./"
+            aria-label={`${BRAND.fullName} — 回到首頁`}
+          >
             <span className="site-header__brand-cn">{BRAND.name}</span>
             <span className="site-header__brand-en">{BRAND.english}</span>
-          </div>
+          </a>
 
           <nav className="main-nav" aria-label="主選單" onBlur={handleNavBlur}>
             <ul className="main-nav__list">

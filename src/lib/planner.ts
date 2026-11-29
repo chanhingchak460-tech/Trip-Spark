@@ -138,7 +138,8 @@ export function validatePlanner(values: PlannerValues, today = todayISO()): Plan
     errors.country = '請選擇有效的旅遊國家'
   }
 
-  if (!values.city.trim()) {
+  /* 香港行程可不指定城市；其他國家仍要求填寫。 */
+  if (destination?.code !== 'HK' && !values.city.trim()) {
     errors.city = '請輸入或選擇城市'
   }
 

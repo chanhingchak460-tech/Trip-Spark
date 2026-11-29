@@ -52,6 +52,7 @@ export function PlannerForm({ onPlanSubmit }: PlannerFormProps) {
 
   const today = todayISO()
   const cities = getCities(values.country)
+  const cityOptional = values.country === 'HK'
 
   const clearError = (field: ValidatedField) => {
     setErrors((previous) => {
@@ -192,6 +193,9 @@ export function PlannerForm({ onPlanSubmit }: PlannerFormProps) {
             <div className="field">
               <label className="field__label" htmlFor="planner-city">
                 城市
+                {cityOptional && (
+                  <span className="field__optional">（選填）</span>
+                )}
               </label>
               <input
                 id="planner-city"
@@ -200,7 +204,7 @@ export function PlannerForm({ onPlanSubmit }: PlannerFormProps) {
                 value={values.city}
                 onChange={(event) => update('city', event.target.value)}
                 list="planner-city-options"
-                placeholder="例如：中環、西貢"
+                placeholder={cityOptional ? '選填，例如：中環、西貢' : '例如：中環、西貢'}
                 autoComplete="off"
                 aria-invalid={Boolean(errors.city)}
                 aria-describedby={ariaDescribedBy(
@@ -214,7 +218,9 @@ export function PlannerForm({ onPlanSubmit }: PlannerFormProps) {
                 ))}
               </datalist>
               <p className="field__hint" id="planner-city-hint">
-                可直接輸入，或從香港熱門區域選取。
+                {cityOptional
+                  ? '香港行程可不填城市；填寫可獲得更聚焦的建議。'
+                  : '可直接輸入，或從熱門區域選取。'}
               </p>
               {errors.city && (
                 <p className="field__error" id="planner-city-error" role="alert">
