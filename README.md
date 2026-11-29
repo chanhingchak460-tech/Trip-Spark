@@ -5,7 +5,7 @@
 
 - GitHub 專案：[chanhingchak460-tech/Trip-Spark](https://github.com/chanhingchak460-tech/Trip-Spark)
 - 公開網址：<https://chanhingchak460-tech.github.io/Trip-Spark/>
-- 現階段範圍：**只做香港首頁**與指定互動，其他國家／地區不準備內容。
+- 現階段範圍：**只做香港首頁**與指定互動；其他國家／地區不準備內容（Hero 圖片輪播的四地照片僅為視覺素材）。
 
 ---
 
@@ -34,6 +34,7 @@
 本階段只交付 **首頁（開始規劃頁）** 與以下指定互動：
 
 - [x] Hero 區：品牌「旅朋友 TRIP SPARK」美化字體、標語與視差。
+- [x] Hero 右側四地圖片輪播：香港、台灣、日本、韓國各 6 幅（景點／美食／在地特色），四邊淡化、可暫停、支援 reduced-motion；不足 1100px 時隱藏。
 - [x] 導航四項母按鈕：開始規劃、旅遊建議、鐵路路線圖、關於我們。
 - [x] 旅遊建議的展開、收起、鍵盤操作與佔位提示。
 - [x] 鐵路路線圖：四個營運商（港鐵、香港電車、山頂纜車、昂坪360），點擊進入內頁看高清路線圖與來源。
@@ -47,7 +48,7 @@
 
 - 不建立旅遊建議內頁或關於我們內頁；鐵路路線圖只做四個營運商內頁。
 - 不建立個人化推薦引擎、不做後端、不加入 runtime LLM/API。
-- 不準備其他國家／地區的景點、餐廳、路線圖或推薦資料。
+- 不準備其他國家／地區的景點、餐廳、路線圖或推薦資料；Hero 的四地圖片只作視覺素材，不代表開放其他目的地。
 - 不加入任何 runtime LLM/API、帳號系統、追蹤分析或付費服務。
 
 ---
@@ -57,6 +58,7 @@
 | 功能 | 說明 | 狀態 |
 | --- | --- | --- |
 | 品牌 Hero | Noto Serif TC 品牌字、漸變與底線裝飾、輕微視差；首次進站即可看到品牌 | 已完成 |
+| Hero 圖片輪播 | 桌面右側循環播放香港、台灣、日本、韓國各 6 幅圖片（景點／美食／在地特色）；四邊漸變透明、可暫停、`prefers-reduced-motion` 停止；不足 1100px 時隱藏 | 已完成 |
 | 四項導航 | 開始規劃留在首頁並捲到表單；旅遊建議／鐵路路線圖可展開垂直列表；關於我們無反應 | 已完成 |
 | 鍵盤與外部點擊 | Tab／Enter／Esc 操作、點擊外部收起、同一時間只開一個下拉 | 已完成 |
 | 旅遊資料表單 | 國家、城市、開始日期、結束日期、人數＋同行需要、預算、旅遊模式 | 已完成 |
@@ -150,6 +152,9 @@ pnpm preview
 | `data/hk/restaurants.json` | 香港餐廳靜態資料（18 項），與景點分開維護 |
 | `data/hk/rail_operators.json` | 四個鐵路營運商的路線圖資源（圖片、PDF、互動連結與來源／授權） |
 | `public/rail/` | 站內顯示的路線圖圖片（港鐵官方圖、電車 Wikimedia 圖、山頂／昂坪自製示意圖） |
+| `src/assets/hero-gallery/` | Hero 右側 24 幅本地 WebP 圖片（四地各 6 幅），不經 runtime 外部請求 |
+| `src/data/heroGallery.ts` | 圖片庫型別與四地圖片資料，由 Vite build-time import |
+| `CREDITS.md` | 24 幅圖片的原始出處、作者與 CC0／Public Domain 授權紀錄 |
 | `src/data/hk.ts` | 以 build-time import 載入三份 JSON 並輸出型別化常數 |
 | `src/data/options.ts` | 品牌、導航、國家／城市、旅遊模式、旅遊建議集中配置 |
 | `src/lib/catalog.ts` | 靜態資料型別與顯示工具（停留時間、價格、無障礙摘要） |
@@ -215,7 +220,7 @@ Vite + React + TypeScript 靜態前端
 
 ## 9. 香港優先與日後擴展原則
 
-- 現階段只做香港；其他國家／地區**不準備任何內容、資料或頁面**。
+- 現階段只做香港的目的地／推薦資料與頁面；其他國家／地區**不準備相關資料**。Hero 右側的四地圖片僅為視覺素材，不代表新增目的地。
 - 國家、城市、旅遊模式與下拉選單資料集中在 `src/data/options.ts`，以配置陣列驅動，方便日後擴展。
 - 日後為其他國家搜集資料時，**只集中於當地較為有名的旅遊城市／縣份**，不要一次過鋪滿整個國家。
 - 新增國家時，沿用「國家 → 熱門城市 → 行程示例」的層級；不要改動香港既有資料結構。
@@ -229,14 +234,14 @@ Vite + React + TypeScript 靜態前端
 - 導航下拉採 disclosure pattern，可用 Tab／Enter／Esc；點擊外部收起；焦點會回到母按鈕。
 - 色彩對比符合基本可讀性；錯誤不只靠顏色，另有文字與圖示。
 - 動效以 `transform`／`opacity` 為主；尊重 `prefers-reduced-motion`，關閉視差、大幅位移與過場。
-- 沒有自動輪播、閃爍或無限循環動畫。
+- 除 Hero 右側圖片輪播外，沒有自動輪播、閃爍或無限循環動畫；輪播可暫停，並在 `prefers-reduced-motion` 下停止。
 
 ---
 
 ## 11. 開發狀態（2026-11-30）
 
 - 目前階段：**香港首頁與靜態資料庫實作完成，已部署至 GitHub Pages**。
-- 已完成：文件、Vite + React + TypeScript 骨架、首頁四個區塊、表單驗證、景點／餐廳靜態推薦卡、四營運商鐵路路線圖、`pnpm validate:data` 資料驗證、響應式與動效、GitHub Pages 部署。
+- 已完成：文件、Vite + React + TypeScript 骨架、首頁四個區塊、Hero 四地圖片輪播、表單驗證、景點／餐廳靜態推薦卡、四營運商鐵路路線圖、`pnpm validate:data` 資料驗證、響應式與動效、GitHub Pages 部署。
 - 已覆蓋旅遊區（各 3 景點＋3 餐廳）：中環、尖沙咀、旺角、銅鑼灣、深水埗、油麻地。
 - 待補旅遊區（尚未收錄，未造假）：山頂、赤柱、西貢、大澳／昂坪、佐敦。
 - 未開始：內頁、其他國家、個人化推薦引擎、後端、測試框架。
@@ -283,6 +288,7 @@ Vite + React + TypeScript 靜態前端
 | 10 | `pnpm validate:data` 通過：18 景點／18 餐廳／4 營運商、schema 與枚舉一致、id 唯一 | 通過 |
 | 11 | 鐵路路線圖只顯示 4 個營運商、無地區層、港鐵未按路線拆分；點擊營運商進入內頁；圖片下方有來源網址與版權／授權聲明 | 通過 |
 | 12 | 已移除 `sampleTrips.json`、`SampleTrip`、`RAILWAY_NETWORKS` 等舊結構，無重複資料流 | 通過 |
+| 13 | Hero 右側四地圖片輪播：24 幅、四邊淡化、可暫停、reduced-motion、不足 1100px 時隱藏、無外部圖片請求 | 通過 |
 
 > 驗收方式：`pnpm validate:data`（可加 `--check-links`）、`pnpm build`（含 TypeScript 檢查）、桌面／平板／手機截圖檢視、無頭瀏覽器互動 smoke（導航、鐵路下拉、表單驗證、提交、reduced-motion、無水平溢出、網路請求檢查）。
 
@@ -293,7 +299,7 @@ Vite + React + TypeScript 靜態前端
 - 授權方式：尚未決定（待成員確認後補上 LICENSE）。
 - **未經確認不要放入 secrets**：不得 commit API key、token、`.env`、私鑰或任何憑證。
 - 若不小心提交敏感資訊，應立即撤銷該憑證並清除 git 歷史，而非只刪檔案。
-- 行程內容若引用他人文章、圖片或資料，需確認授權並標註來源。
+- 行程內容若引用他人文章、圖片或資料，需確認授權並標註來源。Hero 輪播圖片的來源與授權見 [`CREDITS.md`](./CREDITS.md)。
 - 本專案為公開專案，提交前請確認內容不含個人隱私資料。
 
 ---
@@ -302,3 +308,4 @@ Vite + React + TypeScript 靜態前端
 
 - GitHub：<https://github.com/chanhingchak460-tech/Trip-Spark>
 - 協作手冊：[`skill.md`](./skill.md)
+- 圖片來源與授權：[`CREDITS.md`](./CREDITS.md)

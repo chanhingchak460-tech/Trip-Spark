@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { BRAND } from '../data/options'
 import { scrollToId } from '../lib/planner'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { HeroGallery } from './HeroGallery'
 import './Hero.css'
 
 export function Hero() {
@@ -72,6 +73,8 @@ export function Hero() {
           </button>
         </div>
       </div>
+
+      <HeroGallery />
 
       <p className="hero__scroll-cue" aria-hidden="true">
         <span className="hero__scroll-line" />
