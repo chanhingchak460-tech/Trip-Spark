@@ -54,8 +54,6 @@ export function Hero() {
       </div>
 
       <div className="hero__inner container">
-        <p className="hero__eyebrow">香港首發 · HONG KONG</p>
-
         <h1 className="hero__brand" id="hero-title">
           <span className="hero__brand-name">{BRAND.name}</span>
           <span className="hero__brand-en">{BRAND.english}</span>
@@ -73,12 +71,6 @@ export function Hero() {
             <span aria-hidden="true">→</span>
           </button>
         </div>
-
-        <ul className="hero__chips" aria-label="網站特點">
-          <li>香港首發</li>
-          <li>靜態推薦</li>
-          <li>零 Token</li>
-        </ul>
       </div>
 
       <p className="hero__scroll-cue" aria-hidden="true">
