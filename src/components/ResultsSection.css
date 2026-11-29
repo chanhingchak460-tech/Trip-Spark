@@ -129,14 +129,24 @@
   font-size: 0.8rem;
 }
 
-.trip-cards {
+.results__note {
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.7rem;
+  border-left: 2px solid var(--gold);
+  background: rgba(233, 193, 122, 0.14);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.rec-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
   margin-top: 1.2rem;
 }
 
-.trip-card {
+.rec-card {
   display: flex;
   flex-direction: column;
   padding: 1.35rem;
@@ -150,7 +160,7 @@
     border-color 0.3s ease;
 }
 
-html.js .trip-card.is-visible {
+html.js .rec-card.is-visible {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -158,7 +168,7 @@ html.js .trip-card.is-visible {
 }
 
 @media (hover: hover) {
-  .trip-card:hover {
+  .rec-card:hover {
     border-color: rgba(194, 64, 43, 0.32);
     box-shadow:
       var(--shadow-card-hover),
@@ -167,14 +177,14 @@ html.js .trip-card.is-visible {
   }
 }
 
-.trip-card__top {
+.rec-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.trip-card__badge {
+.rec-card__badge {
   padding: 0.16rem 0.55rem;
   border-radius: 999px;
   background: #fbeae4;
@@ -184,13 +194,23 @@ html.js .trip-card.is-visible {
   letter-spacing: 0.08em;
 }
 
-.trip-card__area {
+.rec-card--attraction .rec-card__badge {
+  background: rgba(233, 193, 122, 0.32);
+  color: #7a5a1c;
+}
+
+.rec-card--restaurant .rec-card__badge {
+  background: #fbeae4;
+  color: var(--coral);
+}
+
+.rec-card__area {
   color: var(--muted);
   font-size: 0.74rem;
   letter-spacing: 0.06em;
 }
 
-.trip-card__title {
+.rec-card__title {
   margin-top: 0.9rem;
   font-size: 1.18rem;
   font-weight: 700;
@@ -198,7 +218,7 @@ html.js .trip-card.is-visible {
   line-height: 1.4;
 }
 
-.trip-card__summary {
+.rec-card__summary {
   flex: 1 1 auto;
   margin-top: 0.55rem;
   color: var(--ink-soft);
@@ -207,7 +227,7 @@ html.js .trip-card.is-visible {
   text-wrap: pretty;
 }
 
-.trip-card__meta {
+.rec-card__meta {
   display: grid;
   gap: 0.3rem;
   margin-top: 1rem;
@@ -216,30 +236,30 @@ html.js .trip-card.is-visible {
   font-size: 0.79rem;
 }
 
-.trip-card__meta li {
+.rec-card__meta li {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.trip-card__meta span {
+.rec-card__meta span {
   flex: 0 0 auto;
   color: var(--muted);
 }
 
-.trip-card__meta strong {
+.rec-card__meta strong {
   font-weight: 600;
   text-align: right;
 }
 
-.trip-card__tags {
+.rec-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-top: 0.9rem;
 }
 
-.trip-card__tags li {
+.rec-card__tags li {
   padding: 0.18rem 0.55rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -248,11 +268,68 @@ html.js .trip-card.is-visible {
   letter-spacing: 0.06em;
 }
 
-.trip-card__highlights {
-  margin-top: 0.8rem;
+.rec-card__name-en {
+  margin-top: 0.15rem;
   color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
+.rec-card__reason {
+  margin-top: 0.65rem;
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid var(--gold);
+  background: rgba(233, 193, 122, 0.14);
+  color: var(--ink-soft);
   font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.rec-card__meta strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rec-card__note {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.74rem;
   line-height: 1.7;
+}
+
+.rec-card__hours {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.7;
+}
+
+.rec-card__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.95rem;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--teal-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.rec-card__link:hover {
+  border-color: rgba(194, 64, 43, 0.35);
+  background: var(--coral-soft);
+}
+
+.rec-card__link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -276,11 +353,11 @@ html.js .trip-card.is-visible {
 /* -------------------------------------------------------------------------- */
 
 @media (max-width: 980px) {
-  .trip-cards {
+  .rec-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .trip-card:last-child:nth-child(odd) {
+  .rec-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }
@@ -297,11 +374,11 @@ html.js .trip-card.is-visible {
 }
 
 @media (max-width: 680px) {
-  .trip-cards {
+  .rec-cards {
     grid-template-columns: 1fr;
   }
 
-  .trip-card:last-child:nth-child(odd) {
+  .rec-card:last-child:nth-child(odd) {
     grid-column: auto;
   }
 
@@ -317,7 +394,7 @@ html.js .trip-card.is-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trip-card:hover {
+  .rec-card:hover {
     transform: none;
   }
 }

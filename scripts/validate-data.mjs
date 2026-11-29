@@ -1,0 +1,626 @@
+#!/usr/bin/env node
+/**
+ * 驗證 data/hk/*.json 是否符合凍結的靜態資料契約。
+ *
+ * 用法：
+ *   node scripts/validate-data.mjs                # 離線結構檢查
+ *   node scripts/validate-data.mjs --check-links  # 另加外部連結 HTTP 檢查
+ *
+ * 設計原則：零依賴、只讀取 repo 內檔案、不以 runtime API 取得任何資料。
+ */
+
+import { existsSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
+import { execFile } from 'node:child_process'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
+
+const execFileAsync = promisify(execFile)
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const DATA_DIR = path.join(ROOT, 'data', 'hk')
+
+const CHECK_LINKS = process.argv.includes('--check-links')
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+
+const HK_BBOX = { minLat: 22.15, maxLat: 22.58, minLng: 113.83, maxLng: 114.44 }
+
+const CATEGORIES = [
+  '歷史文化',
+  '自然生態',
+  '打卡地標',
+  '博物館',
+  '市集',
+  '宗教場所',
+  '親子場所',
+  '購物區',
+  '表演場地',
+  '其他',
+]
+const PRICE_LEVELS = ['免費', '$', '$$', '$$$', '$$$$']
+const MEAL_TYPES = ['早餐', '午餐', '下午茶', '晚餐', '宵夜']
+const MAP_TYPES = ['pdf', 'image', 'interactive']
+
+const METADATA_KEYS = [
+  'schema_version',
+  'region',
+  'locale',
+  'last_updated',
+  'source_policy',
+  'disclaimer',
+]
+
+const ACCESSIBILITY_KEYS = ['step_free', 'elderly_friendly', 'stroller_friendly', 'note']
+
+const ATTRACTION_KEYS = [
+  'id',
+  'name_zh',
+  'name_en',
+  'category',
+  'district',
+  'area',
+  'coordinates',
+  'description_short',
+  'tags',
+  'recommended_duration_minutes',
+  'price_level',
+  'opening_hours_note',
+  'accessibility',
+  'official_url',
+  'source_urls',
+  'last_verified',
+]
+
+const RESTAURANT_KEYS = [
+  'id',
+  'name_zh',
+  'name_en',
+  'cuisine',
+  'district',
+  'area',
+  'coordinates',
+  'description_short',
+  'price_range_hkd',
+  'meal_types',
+  'dietary_options',
+  'tags',
+  'opening_hours_note',
+  'reservation_required',
+  'accessibility',
+  'official_url',
+  'source_urls',
+  'last_verified',
+]
+
+const OPERATOR_KEYS = [
+  'operator_id',
+  'operator_name_zh',
+  'operator_name_en',
+  'operator_type',
+  'coverage_note',
+  'maps',
+]
+
+const MAP_KEYS = [
+  'map_id',
+  'map_name_zh',
+  'map_type',
+  'map_url',
+  'source_name',
+  'source_url',
+  'includes',
+  'notes',
+]
+
+const IMAGE_KEYS = ['src', 'width', 'height', 'alt', 'license_note']
+
+const OPERATOR_IDS = ['mtr', 'hktramways', 'peak_tram', 'ngong_ping_360']
+
+const errors = []
+const warnings = []
+const notes = []
+const links = new Set()
+
+function fail(message) {
+  errors.push(message)
+}
+
+function warn(message) {
+  warnings.push(message)
+}
+
+function isPlainObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isHttpUrl(value) {
+  if (typeof value !== 'string') return false
+  try {
+    const url = new URL(value)
+    return url.protocol === 'http:' || url.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+function isIsoDate(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+}
+
+function checkKeys(label, value, expectedKeys) {
+  if (!isPlainObject(value)) {
+    fail(`${label}：必須是物件`)
+    return false
+  }
+  const actual = Object.keys(value).sort()
+  const expected = [...expectedKeys].sort()
+  const missing = expected.filter((key) => !actual.includes(key))
+  const extra = actual.filter((key) => !expected.includes(key))
+  if (missing.length > 0) fail(`${label}：缺少欄位 ${missing.join('、')}`)
+  if (extra.length > 0) fail(`${label}：存在契約外欄位 ${extra.join('、')}`)
+  return missing.length === 0 && extra.length === 0
+}
+
+function checkString(label, value, { allowEmpty = false } = {}) {
+  if (typeof value !== 'string') {
+    fail(`${label}：必須是字串`)
+    return
+  }
+  if (!allowEmpty && value.trim() === '') fail(`${label}：不可為空字串`)
+}
+
+function checkStringArray(label, value, { allowEmpty = true } = {}) {
+  if (!Array.isArray(value)) {
+    fail(`${label}：必須是陣列`)
+    return
+  }
+  if (!allowEmpty && value.length === 0) fail(`${label}：不可為空陣列`)
+  value.forEach((item, index) => {
+    if (typeof item !== 'string' || item.trim() === '') {
+      fail(`${label}[${index}]：必須是非空字串`)
+    }
+  })
+}
+
+function checkUrl(label, value, { nullable = false } = {}) {
+  if (nullable && value === null) return
+  if (!isHttpUrl(value)) {
+    fail(`${label}：必須是 http(s) URL${nullable ? ' 或 null' : ''}`)
+    return
+  }
+  links.add(value)
+}
+
+function checkUrlArray(label, value) {
+  if (!Array.isArray(value) || value.length === 0) {
+    fail(`${label}：至少要有 1 個來源 URL`)
+    return
+  }
+  value.forEach((url, index) => checkUrl(`${label}[${index}]`, url))
+}
+
+function checkCoordinates(label, value) {
+  if (value === null) return
+  if (!isPlainObject(value)) {
+    fail(`${label}：必須是 {lat, lng} 或 null`)
+    return
+  }
+  checkKeys(label, value, ['lat', 'lng'])
+  const { lat, lng } = value
+  if (typeof lat !== 'number' || typeof lng !== 'number') {
+    fail(`${label}：lat／lng 必須是數字`)
+    return
+  }
+  if (lat < HK_BBOX.minLat || lat > HK_BBOX.maxLat) {
+    fail(`${label}：lat ${lat} 不在香港範圍`)
+  }
+  if (lng < HK_BBOX.minLng || lng > HK_BBOX.maxLng) {
+    fail(`${label}：lng ${lng} 不在香港範圍`)
+  }
+}
+
+function checkAccessibility(label, value) {
+  if (!checkKeys(label, value, ACCESSIBILITY_KEYS)) return
+  for (const key of ['step_free', 'elderly_friendly', 'stroller_friendly']) {
+    const flag = value[key]
+    if (flag !== null && typeof flag !== 'boolean') {
+      fail(`${label}.${key}：必須是 true／false／null`)
+    }
+  }
+  checkString(`${label}.note`, value.note, { allowEmpty: true })
+}
+
+function checkMetadata(label, metadata) {
+  if (!checkKeys(label, metadata, METADATA_KEYS)) return
+  if (metadata.schema_version !== '1.0.0') fail(`${label}.schema_version：必須是 1.0.0`)
+  if (metadata.region !== 'HK') fail(`${label}.region：必須是 HK`)
+  if (metadata.locale !== 'zh-HK') fail(`${label}.locale：必須是 zh-HK`)
+  if (!isIsoDate(metadata.last_updated)) fail(`${label}.last_updated：必須是 YYYY-MM-DD`)
+  checkString(`${label}.source_policy`, metadata.source_policy)
+  checkString(`${label}.disclaimer`, metadata.disclaimer)
+}
+
+function checkId(label, id, prefix) {
+  checkString(`${label}.id`, id)
+  if (typeof id !== 'string') return
+  if (!new RegExp(`^${prefix}_hk_[a-z0-9_]+$`).test(id)) {
+    fail(`${label}.id：格式必須是 ${prefix}_hk_{area_slug}_{slug}`)
+  }
+}
+
+function checkIdUniqueness(label, items) {
+  const seen = new Map()
+  for (const item of items) {
+    if (typeof item?.id !== 'string') continue
+    if (seen.has(item.id)) {
+      fail(`${label}：id 重複 ${item.id}（${seen.get(item.id)} 與 ${item.area}）`)
+    } else {
+      seen.set(item.id, item.area)
+    }
+  }
+}
+
+function checkAttraction(item, index) {
+  const label = `attractions.items[${index}]`
+  if (!checkKeys(label, item, ATTRACTION_KEYS)) return
+  checkId(label, item.id, 'attraction')
+  checkString(`${label}.name_zh`, item.name_zh)
+  checkString(`${label}.name_en`, item.name_en)
+  if (!CATEGORIES.includes(item.category)) {
+    fail(`${label}.category：不在固定枚舉（${CATEGORIES.join('／')}）`)
+  }
+  checkString(`${label}.district`, item.district)
+  checkString(`${label}.area`, item.area)
+  checkCoordinates(`${label}.coordinates`, item.coordinates)
+  checkString(`${label}.description_short`, item.description_short)
+  checkStringArray(`${label}.tags`, item.tags)
+  if (
+    typeof item.recommended_duration_minutes !== 'number' ||
+    !Number.isFinite(item.recommended_duration_minutes) ||
+    item.recommended_duration_minutes <= 0
+  ) {
+    fail(`${label}.recommended_duration_minutes：必須是正數`)
+  }
+  if (!PRICE_LEVELS.includes(item.price_level)) {
+    fail(`${label}.price_level：必須是 ${PRICE_LEVELS.join('／')}`)
+  }
+  checkString(`${label}.opening_hours_note`, item.opening_hours_note)
+  checkAccessibility(`${label}.accessibility`, item.accessibility)
+  checkUrl(`${label}.official_url`, item.official_url, { nullable: true })
+  checkUrlArray(`${label}.source_urls`, item.source_urls)
+  if (!isIsoDate(item.last_verified)) fail(`${label}.last_verified：必須是 YYYY-MM-DD`)
+}
+
+function checkRestaurant(item, index) {
+  const label = `restaurants.items[${index}]`
+  if (!checkKeys(label, item, RESTAURANT_KEYS)) return
+  checkId(label, item.id, 'restaurant')
+  checkString(`${label}.name_zh`, item.name_zh)
+  checkString(`${label}.name_en`, item.name_en)
+  checkStringArray(`${label}.cuisine`, item.cuisine, { allowEmpty: false })
+  checkString(`${label}.district`, item.district)
+  checkString(`${label}.area`, item.area)
+  checkCoordinates(`${label}.coordinates`, item.coordinates)
+  checkString(`${label}.description_short`, item.description_short)
+
+  if (!checkKeys(`${label}.price_range_hkd`, item.price_range_hkd, ['min', 'max'])) {
+    // 繼續檢查其他欄位
+  } else {
+    const { min, max } = item.price_range_hkd
+    const validMin = typeof min === 'number' && Number.isInteger(min) && min >= 0
+    const validMax = typeof max === 'number' && Number.isInteger(max) && max >= 0
+    if (!validMin) fail(`${label}.price_range_hkd.min：必須是 0 或正整數`)
+    if (!validMax) fail(`${label}.price_range_hkd.max：必須是 0 或正整數`)
+    if (validMin && validMax && min > max) {
+      fail(`${label}.price_range_hkd：min 不可大於 max`)
+    }
+  }
+
+  checkStringArray(`${label}.meal_types`, item.meal_types, { allowEmpty: false })
+  for (const meal of item.meal_types ?? []) {
+    if (!MEAL_TYPES.includes(meal)) {
+      fail(`${label}.meal_types：${meal} 不在 ${MEAL_TYPES.join('／')}`)
+    }
+  }
+  checkStringArray(`${label}.dietary_options`, item.dietary_options)
+  checkStringArray(`${label}.tags`, item.tags)
+  checkString(`${label}.opening_hours_note`, item.opening_hours_note)
+
+  if (typeof item.reservation_required !== 'boolean' && item.reservation_required !== null) {
+    fail(`${label}.reservation_required：必須是 true／false／null`)
+  }
+  checkAccessibility(`${label}.accessibility`, item.accessibility)
+  checkUrl(`${label}.official_url`, item.official_url, { nullable: true })
+  checkUrlArray(`${label}.source_urls`, item.source_urls)
+  if (!isIsoDate(item.last_verified)) fail(`${label}.last_verified：必須是 YYYY-MM-DD`)
+}
+
+function checkRailMap(map, operatorLabel, index) {
+  const label = `${operatorLabel}.maps[${index}]`
+  if (!isPlainObject(map)) {
+    fail(`${label}：必須是物件`)
+    return
+  }
+  const missing = MAP_KEYS.filter((key) => !(key in map))
+  const extra = Object.keys(map).filter(
+    (key) => !MAP_KEYS.includes(key) && key !== 'image',
+  )
+  if (missing.length > 0) fail(`${label}：缺少欄位 ${missing.join('、')}`)
+  if (extra.length > 0) fail(`${label}：存在契約外欄位 ${extra.join('、')}`)
+  if (missing.length > 0 || extra.length > 0) return
+  checkString(`${label}.map_id`, map.map_id)
+  checkString(`${label}.map_name_zh`, map.map_name_zh)
+  if (!MAP_TYPES.includes(map.map_type)) {
+    fail(`${label}.map_type：必須是 ${MAP_TYPES.join('／')}`)
+  }
+  checkUrl(`${label}.map_url`, map.map_url)
+  checkString(`${label}.source_name`, map.source_name)
+  checkUrl(`${label}.source_url`, map.source_url)
+  checkStringArray(`${label}.includes`, map.includes, { allowEmpty: false })
+  checkString(`${label}.notes`, map.notes, { allowEmpty: true })
+  if (map.image !== undefined) {
+    const imageLabel = `${label}.image`
+    if (!checkKeys(imageLabel, map.image, IMAGE_KEYS)) return
+    checkString(`${imageLabel}.alt`, map.image.alt)
+    checkString(`${imageLabel}.license_note`, map.image.license_note)
+    if (!/^rail\/[A-Za-z0-9._-]+$/.test(map.image.src ?? '')) {
+      fail(`${imageLabel}.src：必須是 rail/ 下的檔名`)
+    } else if (!existsSync(path.join(ROOT, 'public', map.image.src))) {
+      fail(`${imageLabel}.src：找不到檔案 public/${map.image.src}`)
+    }
+    for (const key of ['width', 'height']) {
+      if (!Number.isInteger(map.image[key]) || map.image[key] <= 0) {
+        fail(`${imageLabel}.${key}：必須是正整數`)
+      }
+    }
+    if (map.map_type !== 'image') {
+      fail(`${label}：有 image 的 map_type 必須是 image`)
+    }
+  }
+}
+
+function countNulls(items, keyPath) {
+  let count = 0
+  for (const item of items) {
+    let value = item
+    for (const key of keyPath) {
+      value = value?.[key]
+    }
+    if (value === null || value === undefined) count += 1
+  }
+  return count
+}
+
+async function loadJson(filename) {
+  const filePath = path.join(DATA_DIR, filename)
+  try {
+    const text = await readFile(filePath, 'utf8')
+    return JSON.parse(text)
+  } catch (error) {
+    fail(`${filename}：無法讀取或 JSON 語法錯誤（${error.message}）`)
+    return null
+  }
+}
+
+function checkAreas(attractions, restaurants) {
+  const attractionAreas = new Map()
+  for (const item of attractions) {
+    attractionAreas.set(item.area, (attractionAreas.get(item.area) ?? 0) + 1)
+  }
+  const restaurantAreas = new Map()
+  for (const item of restaurants) {
+    restaurantAreas.set(item.area, (restaurantAreas.get(item.area) ?? 0) + 1)
+  }
+
+  if (attractionAreas.size < 6) {
+    fail(`attractions：至少需覆蓋 6 個旅遊區，現有 ${attractionAreas.size} 個`)
+  }
+  for (const [area, count] of attractionAreas) {
+    if (count < 3) fail(`attractions：${area} 只有 ${count} 個景點（每個旅遊區至少 3 個）`)
+  }
+  for (const [area, count] of restaurantAreas) {
+    if (count < 3) warn(`restaurants：${area} 只有 ${count} 間餐廳（建議至少 3 間，可如實註明）`)
+  }
+  if (restaurants.length < 18) {
+    fail(`restaurants：至少需 18 間餐廳，現有 ${restaurants.length} 間`)
+  }
+
+  notes.push(
+    `觀光點旅遊區：${[...attractionAreas.entries()]
+      .map(([area, count]) => `${area}(${count})`)
+      .join('、')}`,
+  )
+  notes.push(
+    `餐廳旅遊區：${[...restaurantAreas.entries()]
+      .map(([area, count]) => `${area}(${count})`)
+      .join('、')}`,
+  )
+  return { attractionAreas, restaurantAreas }
+}
+
+async function statusWithCurl(url) {
+  const { stdout } = await execFileAsync(
+    'curl',
+    [
+      '-sS',
+      '-o',
+      '/dev/null',
+      '-m',
+      '20',
+      '-L',
+      '-A',
+      BROWSER_UA,
+      '-w',
+      '%{http_code}',
+      url,
+    ],
+    { timeout: 30000, maxBuffer: 1024 * 1024 },
+  )
+  return Number(stdout.trim())
+}
+
+async function statusWithFetch(url) {
+  const response = await fetch(url, {
+    method: 'GET',
+    redirect: 'follow',
+    headers: {
+      'user-agent': BROWSER_UA,
+      accept: 'text/html,application/xhtml+xml,application/pdf,image/*,*/*;q=0.8',
+      'accept-language': 'zh-HK,zh;q=0.9,en;q=0.8',
+    },
+    signal: AbortSignal.timeout(15000),
+  })
+  return response.status
+}
+
+/**
+ * 以 curl 模擬瀏覽器檢查（部分網站會以 TLS fingerprint 或精簡 UA 擋 undici），
+ * 系統沒有 curl 時才退回 fetch。回傳 0 代表連線失敗。
+ */
+async function checkStatus(url) {
+  try {
+    return await statusWithCurl(url)
+  } catch (error) {
+    if (error.code !== 'ENOENT') return 0
+    try {
+      return await statusWithFetch(url)
+    } catch {
+      return 0
+    }
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+async function checkLinks() {
+  const urls = [...links]
+  notes.push(`連結檢查：共 ${urls.length} 個 URL（--check-links，序列檢查避免被限流）`)
+  const failures = []
+
+  for (const url of urls) {
+    let code = await checkStatus(url)
+    if (code === 0 || code === 403 || code === 429) {
+      await sleep(2000)
+      code = await checkStatus(url)
+    }
+    if (code < 200 || code >= 400) {
+      failures.push(`${code === 0 ? 'ERR' : code} ${url}`)
+    }
+    await sleep(150)
+  }
+
+  failures.forEach((failure) => fail(`連結無法公開存取：${failure}`))
+}
+
+async function main() {
+  const attractionsFile = await loadJson('attractions.json')
+  const restaurantsFile = await loadJson('restaurants.json')
+  const railFile = await loadJson('rail_operators.json')
+
+  if (!attractionsFile || !restaurantsFile || !railFile) {
+    report()
+    return
+  }
+
+  checkMetadata('attractions.metadata', attractionsFile.metadata)
+  checkMetadata('restaurants.metadata', restaurantsFile.metadata)
+  checkMetadata('rail_operators.metadata', railFile.metadata)
+
+  if (!checkKeys('attractions', attractionsFile, ['metadata', 'items'])) {
+    // 繼續
+  }
+  if (!checkKeys('restaurants', restaurantsFile, ['metadata', 'items'])) {
+    // 繼續
+  }
+  if (!checkKeys('rail_operators', railFile, ['metadata', 'operators'])) {
+    // 繼續
+  }
+
+  const attractions = Array.isArray(attractionsFile.items) ? attractionsFile.items : []
+  const restaurants = Array.isArray(restaurantsFile.items) ? restaurantsFile.items : []
+  const operators = Array.isArray(railFile.operators) ? railFile.operators : []
+
+  if (!Array.isArray(attractionsFile.items)) fail('attractions.items：必須是陣列')
+  if (!Array.isArray(restaurantsFile.items)) fail('restaurants.items：必須是陣列')
+  if (!Array.isArray(railFile.operators)) fail('rail_operators.operators：必須是陣列')
+
+  attractions.forEach(checkAttraction)
+  restaurants.forEach(checkRestaurant)
+  checkIdUniqueness('attractions', attractions)
+  checkIdUniqueness('restaurants', restaurants)
+
+  if (operators.length !== 4) {
+    fail(`rail_operators：必須恰好 4 個營運商，現有 ${operators.length} 個`)
+  }
+  const operatorIds = operators.map((operator) => operator?.operator_id)
+  for (const id of OPERATOR_IDS) {
+    if (!operatorIds.includes(id)) fail(`rail_operators：缺少營運商 ${id}`)
+  }
+  for (const id of operatorIds) {
+    if (!OPERATOR_IDS.includes(id)) {
+      fail(`rail_operators：不支援的營運商 ${id}（只限 ${OPERATOR_IDS.join('／')}）`)
+    }
+  }
+  if (new Set(operatorIds).size !== operatorIds.length) {
+    fail('rail_operators：operator_id 重複')
+  }
+
+  operators.forEach((operator, index) => {
+    const label = `rail_operators.operators[${index}]`
+    if (!checkKeys(label, operator, OPERATOR_KEYS)) return
+    checkString(`${label}.operator_id`, operator.operator_id)
+    checkString(`${label}.operator_name_zh`, operator.operator_name_zh)
+    checkString(`${label}.operator_name_en`, operator.operator_name_en)
+    checkString(`${label}.operator_type`, operator.operator_type)
+    checkString(`${label}.coverage_note`, operator.coverage_note)
+    if (!Array.isArray(operator.maps) || operator.maps.length === 0) {
+      fail(`${label}.maps：每個營運商至少要有 1 張路線圖`)
+      return
+    }
+    operator.maps.forEach((map, mapIndex) => checkRailMap(map, label, mapIndex))
+  })
+
+  const { attractionAreas } = checkAreas(attractions, restaurants)
+
+  notes.push(
+    `觀光點：${attractions.length} 項（${attractionAreas.size} 個旅遊區）；` +
+      `餐廳：${restaurants.length} 項；營運商：${operators.length} 個，` +
+      `maps 共 ${operators.reduce((total, operator) => total + (operator.maps?.length ?? 0), 0)} 張`,
+  )
+  notes.push(
+    `null 統計：coordinates ${countNulls(attractions, ['coordinates']) + countNulls(restaurants, ['coordinates'])}、` +
+      `step_free ${countNulls(attractions, ['accessibility', 'step_free']) + countNulls(restaurants, ['accessibility', 'step_free'])}、` +
+      `official_url ${countNulls(attractions, ['official_url']) + countNulls(restaurants, ['official_url'])}`,
+  )
+
+  if (CHECK_LINKS) {
+    await checkLinks()
+  }
+
+  report()
+}
+
+function report() {
+  if (warnings.length > 0) {
+    console.log('\n⚠️  警告：')
+    warnings.forEach((warning) => console.log(`   - ${warning}`))
+  }
+  if (notes.length > 0) {
+    console.log('\nℹ️  統計：')
+    notes.forEach((note) => console.log(`   - ${note}`))
+  }
+  if (errors.length > 0) {
+    console.error(`\n❌ 驗證失敗：${errors.length} 個問題`)
+    errors.forEach((error) => console.error(`   - ${error}`))
+    process.exitCode = 1
+    return
+  }
+  console.log('\n✅ 資料驗證通過：data/hk/*.json 符合契約。')
+}
+
+main().catch((error) => {
+  console.error('❌ 驗證腳本異常：', error)
+  process.exitCode = 1
+})

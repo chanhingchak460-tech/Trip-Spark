@@ -29,19 +29,8 @@ export interface PlannerRequest {
   travelers: number
   needsSupport: boolean
   budget: number
+  travelModeId: string
   travelModeLabel: string
-}
-
-export interface SampleTrip {
-  id: string
-  title: string
-  area: string
-  duration: string
-  pace: string
-  estimatedBudgetHkd: number
-  summary: string
-  highlights: string[]
-  tags: string[]
 }
 
 /* -------------------------------------------------------------------------- */
@@ -205,6 +194,7 @@ export function buildPlannerRequest(
     travelers: values.travelers,
     needsSupport: values.needsSupport,
     budget: Number(values.budget),
+    travelModeId: mode.id,
     travelModeLabel: mode.label,
   }
 }

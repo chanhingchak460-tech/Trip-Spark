@@ -24,7 +24,9 @@
 - [x] 四項導航母按鈕與兩組下拉（旅遊建議、鐵路路線圖）的展開／收起、鍵盤與外部點擊。
 - [x] 旅遊資料表單：國家、城市、日期、人數＋同行需要、預算、旅遊模式。
 - [x] 前端驗證、錯誤訊息、聚焦第一個錯誤、成功後輸入摘要。
-- [x] 3 張香港靜態示例推薦卡與「示例資料」標示。
+- [x] 香港靜態資料庫：`data/hk/` 的 18 個觀光點、18 間餐廳、4 個鐵路營運商 JSON，以及 `pnpm validate:data` 驗證腳本。
+- [x] 「出發！」後由 `data/hk/*.json` 排序的景點／餐廳推薦卡（取代硬編碼示例卡）。
+- [x] 鐵路路線圖下拉改為「營運商 → 全網絡路線圖」，只保留四個營運商，移除地區分組與港鐵分綫。
 - [x] 滾動進度條、IntersectionObserver reveal、視差、hover、`prefers-reduced-motion`。
 - [x] 響應式版面（手機／平板／桌面）。
 - [x] `README.md`、`skill.md` 品牌與範圍同步。
@@ -32,8 +34,8 @@
 **本階段明確不做**：
 
 - 不建立旅遊建議、鐵路路線圖或關於我們的內頁。
-- 不接真實鐵路路線資料、不建立推薦引擎、不建立後端。
-- 不準備其他國家／地區的城市、景點或行程資料。
+- 不建立個人化推薦引擎或後端；推薦只做前端靜態排序。
+- 不準備其他國家／地區的城市、景點、餐廳或路線圖資料。
 - 不加入 runtime LLM/API、帳號、追蹤分析或付費服務。
 - 不設定 CI/CD 或正式部署（屬下一階段）。
 
@@ -42,7 +44,7 @@
 網站公開給公眾使用時，**不得消耗專案擁有者的 token**。此原則適用於本階段與後續所有階段：
 
 1. 公開使用時不得呼叫任何按次計費的 LLM/API（包括但不限於 DeepSeek、OpenAI、Grok 等）。
-2. 推薦結果為靜態 JSON（`src/data/sampleTrips.json`）；前端只讀取靜態資料。
+2. 推薦結果為靜態 JSON（`data/hk/attractions.json`、`restaurants.json`、`rail_operators.json`）；前端只讀取靜態資料。
 3. 前端不得包含任何 API key、secret 或個人 token。
 4. 優先採用免費靜態託管，例如 GitHub Pages、Cloudflare Pages。
 5. 若未來需要後端，必須使用免費額度，且不得綁定個人 token；並在 `README.md` 標明成本模型。
@@ -136,7 +138,7 @@
 4. **A 有最終決定權**：涉及技術可行性、範圍與成本時，由 A 決定並說明理由。
 5. **每次交付需附驗收方式**：A 交付功能時，說明如何驗證（建議指令：`pnpm build`、`pnpm preview`，再檢查桌面與手機版面）；B 回饋時，說明重現步驟。
 6. **文件同步**：範圍或架構變更時，同步更新 `README.md` 與本文件。
-7. **凍結契約**：本階段的資料契約為 `src/data/options.ts`（國家、城市、模式、導航、鐵路佔位）、`src/data/sampleTrips.json`（示例卡）與 `src/lib/planner.ts`（表單型別、驗證、格式工具）。B 可依此離線準備資料或測試，不需觸碰 UI。
+7. **凍結契約**：本階段的資料契約為 `data/hk/attractions.json`、`data/hk/restaurants.json`、`data/hk/rail_operators.json`（schema 見 `src/lib/catalog.ts` 與 `scripts/validate-data.mjs`）、`src/data/options.ts`（國家、城市、模式、導航）、`src/lib/recommend.ts`（推薦排序）與 `src/lib/planner.ts`（表單型別、驗證、格式工具）。B 可依此離線準備資料或測試，不需觸碰 UI；提交前先跑 `pnpm validate:data`。
 8. **小範圍交付**：B 對 A 以「小範圍 PR＋可重現測試步驟＋缺陷描述」交付，降低整合成本。
 
 ---
@@ -154,11 +156,16 @@
   - [ ] 前端無 API key／secret／個人 token。
   - [ ] 推薦資料為靜態檔案，前端不即時生成。
   - [ ] 互動功能以純前端實作。
+- [ ] **資料檢查**：
+  - [ ] `pnpm validate:data` 通過（schema、枚舉、id 唯一、數量、座標範圍）。
+  - [ ] 需要時以 `node scripts/validate-data.mjs --check-links` 確認所有來源 URL 可公開存取。
+  - [ ] 觀光點與餐廳分開檔案，鐵路路線圖只保留四個營運商、港鐵未按路線拆分。
 - [ ] **本階段首頁檢查**：
   - [ ] 品牌名稱「旅朋友 TRIP SPARK」正確，無舊品牌殘留。
   - [ ] 四項導航、兩組下拉、關於我們與開始規劃行為符合規格。
   - [ ] 表單驗證（含預算過濾、日期先後、聚焦第一個錯誤）正常。
-  - [ ] 成功提交顯示輸入摘要、3 張示例卡與零 token 說明。
+  - [ ] 成功提交顯示輸入摘要、至少 3 張由 JSON 排序的推薦卡與零 token 說明。
+  - [ ] 鐵路下拉只列 4 個營運商，可展開路線圖卡，外部連結新分頁開啟。
   - [ ] `prefers-reduced-motion` 與鍵盤操作正常。
 - [ ] **審核**：成員A已審核，必要時成員B完成複核。
 

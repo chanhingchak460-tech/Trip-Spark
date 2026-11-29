@@ -115,65 +115,11 @@ export const TRAVEL_MODES: TravelMode[] = [
 export const TRAVELER_OPTIONS: number[] = Array.from({ length: 10 }, (_, index) => index + 1)
 
 /* -------------------------------------------------------------------------- */
-/* 鐵路路線圖下拉（現階段只有香港佔位資料，不接真實路線）                       */
+/* 鐵路路線圖                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export interface RailwayOperator {
-  id: string
-  name: string
-}
-
-export interface RailwayRegion {
-  id: string
-  name: string
-  operators: RailwayOperator[]
-}
-
-export interface RailwayNetwork {
-  id: string
-  name: string
-  enabled: boolean
-  regions: RailwayRegion[]
-}
-
-export const RAILWAY_NETWORKS: RailwayNetwork[] = [
-  {
-    id: 'hk',
-    name: '香港',
-    enabled: true,
-    regions: [
-      {
-        id: 'hk-island',
-        name: '香港島',
-        operators: [
-          { id: 'mtr-island', name: '港鐵（港島綫）' },
-          { id: 'tram', name: '香港電車' },
-          { id: 'peak-tram', name: '山頂纜車' },
-        ],
-      },
-      {
-        id: 'kowloon',
-        name: '九龍',
-        operators: [
-          { id: 'mtr-kowloon', name: '港鐵（觀塘綫／荃灣綫）' },
-          { id: 'hsr', name: '高鐵（西九龍站）' },
-        ],
-      },
-      {
-        id: 'new-territories',
-        name: '新界',
-        operators: [
-          { id: 'mtr-nt', name: '港鐵（東鐵綫／屯馬綫）' },
-          { id: 'lrt', name: '輕鐵' },
-          { id: 'ngong-ping', name: '昂坪 360' },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'coming-soon',
-    name: '其他國家',
-    enabled: false,
-    regions: [],
-  },
-]
+/*
+ * 鐵路路線圖已改由 `data/hk/rail_operators.json` 提供：以「營運商 → 全網絡
+ * 路線圖」組織，只保留港鐵、香港電車、山頂纜車、昂坪360 四個營運商，不再按
+ * 地區或單一路線拆分。相關型別與載入見 `src/lib/catalog.ts` 與 `src/data/hk.ts`。
+ */

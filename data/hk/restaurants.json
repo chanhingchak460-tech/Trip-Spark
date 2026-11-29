@@ -1,0 +1,501 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "region": "HK",
+    "locale": "zh-HK",
+    "last_updated": "2026-11-30",
+    "source_policy": "只使用公開、免費、可標註來源的資料；不使用付費 API。",
+    "disclaimer": "資料僅供行程參考，出發前請向官方來源確認。"
+  },
+  "items": [
+    {
+      "id": "restaurant_hk_central_yung_kee",
+      "name_zh": "鏞記酒家",
+      "name_en": "Yung Kee Restaurant",
+      "cuisine": ["粵菜", "燒味"],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": null,
+      "description_short": "1942 年創立的中環老牌粵菜酒家，以燒鵝聞名。",
+      "price_range_hkd": { "min": 200, "max": 500 },
+      "meal_types": ["午餐", "晚餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["老字號", "燒鵝", "商務"],
+      "opening_hours_note": "一般為 11:00–22:30，出發前請查閱官網或致電確認。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "樓上座位需經樓梯或升降機，未確認無障礙安排。"
+      },
+      "official_url": "https://www.yungkee.com.hk/",
+      "source_urls": [
+        "https://www.yungkee.com.hk/",
+        "https://zh.wikipedia.org/wiki/鏞記酒家"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_central_lan_fong_yuen",
+      "name_zh": "蘭芳園",
+      "name_en": "Lan Fong Yuen",
+      "cuisine": ["港式", "茶餐廳"],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": null,
+      "description_short": "1952 年創辦的大牌檔茶餐廳，以絲襪奶茶與撈丁聞名。",
+      "price_range_hkd": { "min": 40, "max": 90 },
+      "meal_types": ["早餐", "午餐", "下午茶"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["茶餐廳", "奶茶", "大牌檔"],
+      "opening_hours_note": "一般為 07:00–22:00，星期日及公眾假期或休息，出發前請確認。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": false,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "街邊檔口及舊店通道狹窄，入口有梯級。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/蘭芳園"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_central_luk_yu_tea_house",
+      "name_zh": "陸羽茶室",
+      "name_en": "Luk Yu Tea House",
+      "cuisine": ["粵菜", "點心", "茶樓"],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": null,
+      "description_short": "1933 年創辦的傳統粵式茶室，以懷舊裝潢與手工點心聞名。",
+      "price_range_hkd": { "min": 150, "max": 350 },
+      "meal_types": ["早餐", "午餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["老字號", "點心", "懷舊"],
+      "opening_hours_note": "一般為 09:00–20:00，出發前請致電確認。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "地下入口及樓梯較窄，未確認無障礙通道。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/陸羽茶室"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_tsui_wah",
+      "name_zh": "翠華餐廳",
+      "name_en": "Tsui Wah Restaurant",
+      "cuisine": ["港式", "茶餐廳"],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": null,
+      "description_short": "香港連鎖茶餐廳，供應奶茶、菠蘿油、碟頭飯等港式餐點。",
+      "price_range_hkd": { "min": 60, "max": 150 },
+      "meal_types": ["早餐", "午餐", "下午茶", "晚餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["連鎖", "茶餐廳", "方便"],
+      "opening_hours_note": "一般為 07:00–00:00，各分店時間不同，出發前請查閱官網。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "多數分店設於商場或地面，一般可輪椅進入；實際情況按分店而異。"
+      },
+      "official_url": "https://www.tsuiwah.com/",
+      "source_urls": [
+        "https://www.tsuiwah.com/",
+        "https://zh.wikipedia.org/wiki/翠華餐廳"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_din_tai_fung",
+      "name_zh": "鼎泰豐",
+      "name_en": "Din Tai Fung",
+      "cuisine": ["台灣菜", "點心", "小籠包"],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": null,
+      "description_short": "源自台北的點心餐廳，以小籠包與中式麵點聞名。",
+      "price_range_hkd": { "min": 150, "max": 300 },
+      "meal_types": ["午餐", "晚餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["小籠包", "連鎖", "家庭"],
+      "opening_hours_note": "一般為 11:00–22:00，出發前請查閱官網或分店資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "多設於商場，設升降機及無障礙洗手間。"
+      },
+      "official_url": "https://www.dintaifung.com.hk/",
+      "source_urls": [
+        "https://www.dintaifung.com.hk/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_sweet_dynasty",
+      "name_zh": "糖朝",
+      "name_en": "The Sweet Dynasty",
+      "cuisine": ["甜品", "粵菜"],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": null,
+      "description_short": "1991 年創立的甜品與粵菜餐廳，以木桶豆腐花及糖水聞名。",
+      "price_range_hkd": { "min": 60, "max": 150 },
+      "meal_types": ["午餐", "下午茶", "晚餐", "宵夜"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["甜品", "糖水", "宵夜"],
+      "opening_hours_note": "一般為 10:00–00:00，分店位置與營業情況或有變動，出發前請確認。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "店舖曾位於商場地庫，未確認現時無障礙路線。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/糖朝"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_fat_jei",
+      "name_zh": "肥姐小食店",
+      "name_en": "Fat Jei Snack Shop",
+      "cuisine": ["港式", "街頭小食"],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": null,
+      "description_short": "旺角街頭小食店，以鹵味串、生腸與墨魚聞名，常有人龍。",
+      "price_range_hkd": { "min": 20, "max": 60 },
+      "meal_types": ["下午茶", "宵夜"],
+      "dietary_options": [],
+      "tags": ["街頭小食", "排隊", "平價"],
+      "opening_hours_note": "一般下午至晚上營業，約 14:00–23:00，售完即止。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": false,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "路邊檔口，需站立或外賣，無堂食座位。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/r-肥姐小食店-旺角-港式-r18013/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_chrisly_cafe",
+      "name_zh": "華星冰室",
+      "name_en": "Chrisly Cafe",
+      "cuisine": ["港式", "冰室"],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": null,
+      "description_short": "以 1980 年代情懷為主題的冰室，招牌為黑松露炒蛋多士。",
+      "price_range_hkd": { "min": 50, "max": 100 },
+      "meal_types": ["早餐", "午餐", "下午茶"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["冰室", "炒蛋", "懷舊"],
+      "opening_hours_note": "一般為 07:00–22:00，各分店時間不同。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "旺角分店位於地舖，實際無障礙情況未確認。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/華星冰室"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_tam_jai_sam_gor",
+      "name_zh": "譚仔三哥米線",
+      "name_en": "TamJai SamGor Mixian",
+      "cuisine": ["雲南米線", "川辣"],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": null,
+      "description_short": "香港米線連鎖店，以自選配料與麻辣湯底聞名。",
+      "price_range_hkd": { "min": 50, "max": 90 },
+      "meal_types": ["午餐", "晚餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["米線", "平價", "快速"],
+      "opening_hours_note": "一般為 11:00–22:30，各分店時間不同。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "多數分店設於商場或地舖，一般可輪椅進入；按分店而異。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/譚仔三哥米線"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_ho_hung_kei",
+      "name_zh": "何洪記",
+      "name_en": "Ho Hung Kee",
+      "cuisine": ["粵菜", "粥麵"],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": null,
+      "description_short": "銅鑼灣老牌粥麵店，以雲吞麵、粥品與乾炒牛河聞名。",
+      "price_range_hkd": { "min": 80, "max": 200 },
+      "meal_types": ["午餐", "晚餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["雲吞麵", "粥品", "老字號"],
+      "opening_hours_note": "一般為 11:00–23:00，出發前請確認。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "位於商場樓層，未確認無障礙路線。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/r-何洪記-銅鑼灣-粵菜-廣東-粥品-r114105/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_ichiran",
+      "name_zh": "一蘭拉麵",
+      "name_en": "Ichiran Ramen",
+      "cuisine": ["日本菜", "拉麵"],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": null,
+      "description_short": "源自福岡的豚骨拉麵連鎖店，以個人座位與自選口味聞名。",
+      "price_range_hkd": { "min": 80, "max": 150 },
+      "meal_types": ["午餐", "晚餐", "宵夜"],
+      "dietary_options": [],
+      "tags": ["拉麵", "連鎖", "宵夜"],
+      "opening_hours_note": "一般為 11:00–翌日 02:00，出發前請查閱官網或分店資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "店內通道較窄，但一般可輪椅進入；按分店而異。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/一蘭拉麵"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_honeymoon_dessert",
+      "name_zh": "滿記甜品",
+      "name_en": "Honeymoon Dessert",
+      "cuisine": ["甜品", "糖水"],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": null,
+      "description_short": "1995 年源於西貢的甜品連鎖店，以芒果、榴槤等手造甜品聞名。",
+      "price_range_hkd": { "min": 40, "max": 90 },
+      "meal_types": ["下午茶", "宵夜"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["甜品", "連鎖", "芒果"],
+      "opening_hours_note": "一般為 12:00–23:00，各分店時間不同。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "多設於商場，一般可輪椅進入；按分店而異。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/滿記甜品"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_tim_ho_wan",
+      "name_zh": "添好運點心專門店",
+      "name_en": "Tim Ho Wan",
+      "cuisine": ["粵菜", "點心"],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": null,
+      "description_short": "由前酒店點心主管創辦的點心店，以酥皮焗叉燒包聞名。",
+      "price_range_hkd": { "min": 60, "max": 120 },
+      "meal_types": ["早餐", "午餐", "下午茶"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["點心", "米芝蓮", "排隊"],
+      "opening_hours_note": "一般為 10:00–21:30，出發前請查閱官網或分店資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "深水埗店為地舖，店內通道較窄，未確認無障礙安排。"
+      },
+      "official_url": "https://www.timhowan.com/",
+      "source_urls": [
+        "https://www.timhowan.com/",
+        "https://zh.wikipedia.org/wiki/添好運點心專門店"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_lau_sum_kee",
+      "name_zh": "劉森記麵家",
+      "name_en": "Lau Sum Kee Noodle",
+      "cuisine": ["港式", "竹昇麵"],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": null,
+      "description_short": "深水埗老字號麵家，以竹昇麵、蝦子撈麵與牛腩聞名。",
+      "price_range_hkd": { "min": 40, "max": 90 },
+      "meal_types": ["午餐", "下午茶", "晚餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["竹昇麵", "老字號", "平價"],
+      "opening_hours_note": "一般為 12:00–22:00，出發前請確認。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "地舖小店，通道較窄，未確認無障礙安排。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/r-劉森記麵家-深水埗-港式-粉麵-米線-r10414/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_hop_yick_tai",
+      "name_zh": "合益泰小食",
+      "name_en": "Hop Yick Tai",
+      "cuisine": ["港式", "腸粉"],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": null,
+      "description_short": "深水埗街坊小食店，以布拉腸粉、豆漿與油器聞名。",
+      "price_range_hkd": { "min": 20, "max": 50 },
+      "meal_types": ["早餐", "午餐", "下午茶"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["腸粉", "平價", "街坊"],
+      "opening_hours_note": "一般為 06:30–20:00，售完即止。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": false,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "地舖小店，座位擠迫，入口或有門檻。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/r-合益泰小食-深水埗-港式-中式包點-r11291/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_mido_cafe",
+      "name_zh": "美都餐室",
+      "name_en": "Mido Cafe",
+      "cuisine": ["港式", "茶餐廳"],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": { "lat": 22.31024, "lng": 114.17032 },
+      "description_short": "1950 年開業的舊式街角茶餐廳，保留卡座與馬賽克地磚。",
+      "price_range_hkd": { "min": 50, "max": 110 },
+      "meal_types": ["早餐", "午餐", "下午茶"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["懷舊", "茶餐廳", "打卡"],
+      "opening_hours_note": "一般為 11:00–21:00，營業情況或有變動，出發前請確認。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "位於唐樓，入口有梯級，未確認無障礙通道。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/美都餐室"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_hing_kee",
+      "name_zh": "興記煲仔飯",
+      "name_en": "Hing Kee Claypot Rice",
+      "cuisine": ["粵菜", "煲仔飯"],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": null,
+      "description_short": "1980 年開業的廟街煲仔飯名店，以平價煲仔飯與煎蠔餅聞名。",
+      "price_range_hkd": { "min": 60, "max": 150 },
+      "meal_types": ["晚餐", "宵夜"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["煲仔飯", "廟街", "宵夜"],
+      "opening_hours_note": "一般為 17:00–00:00，各分店時間不同。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "多為戶外座位，路面平坦但人多。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/興記煲仔飯"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_tai_ping_koon",
+      "name_zh": "太平館餐廳",
+      "name_en": "Tai Ping Koon Restaurant",
+      "cuisine": ["豉油西餐", "粵式西餐"],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": null,
+      "description_short": "1860 年源於廣州的豉油西餐廳，招牌菜包括燒乳鴿與瑞士汁雞翼。",
+      "price_range_hkd": { "min": 150, "max": 350 },
+      "meal_types": ["午餐", "晚餐"],
+      "dietary_options": ["素食可詢問"],
+      "tags": ["老字號", "豉油西餐", "家庭"],
+      "opening_hours_note": "一般為 11:30–22:00，出發前請確認分店時間。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "未確認油麻地分店的無障礙安排。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/太平館餐廳"
+      ],
+      "last_verified": "2026-11-30"
+    }
+  ]
+}

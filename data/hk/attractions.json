@@ -1,0 +1,477 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "region": "HK",
+    "locale": "zh-HK",
+    "last_updated": "2026-11-30",
+    "source_policy": "只使用公開、免費、可標註來源的資料；不使用付費 API。",
+    "disclaimer": "資料僅供行程參考，出發前請向官方來源確認。"
+  },
+  "items": [
+    {
+      "id": "attraction_hk_central_central_market",
+      "name_zh": "中環街市",
+      "name_en": "Central Market",
+      "category": "歷史文化",
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": { "lat": 22.284116, "lng": 114.155481 },
+      "description_short": "1939 年落成的摩登流線型室內街市，經活化後結合餐飲、文創與展覽。",
+      "tags": ["打卡", "室內", "免費入場", "親子"],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "一般為 10:00–22:00，各店舖時間略有不同，出發前請查閱官方資料。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "活化後設升降機及無障礙洗手間，商場地面平坦。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/central-market.html",
+        "https://zh.wikipedia.org/wiki/中環街市"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_central_taikwun",
+      "name_zh": "大館",
+      "name_en": "Tai Kwun",
+      "category": "歷史文化",
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": null,
+      "description_short": "由舊中區警署、前域多利監獄與前中央裁判司署組成的法定古蹟建築群，2018 年起對外開放。",
+      "tags": ["歷史", "藝術", "免費入場", "室內外"],
+      "recommended_duration_minutes": 120,
+      "price_level": "免費",
+      "opening_hours_note": "一般為 11:00–23:00，部分展覽場地時間不同，出發前請查閱官網。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": null,
+        "note": "主要展廳設升降機；戶外廣場有斜路及石板路，嬰兒車通行情況未確認。"
+      },
+      "official_url": "https://www.taikwun.hk/",
+      "source_urls": [
+        "https://www.taikwun.hk/",
+        "https://zh.wikipedia.org/wiki/大館"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_central_pmq",
+      "name_zh": "PMQ 元創方",
+      "name_en": "PMQ",
+      "category": "市集",
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": null,
+      "description_short": "由前荷李活道已婚警察宿舍活化而成的文創中心，聚集設計師工作室、小店與期間限定活動。",
+      "tags": ["文創", "設計", "室內", "打卡"],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "一般為 12:00–20:00，各店舖時間不同，出發前請查閱官網。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "設升降機連接各層，地面入口平坦。"
+      },
+      "official_url": "https://www.pmq.org.hk/",
+      "source_urls": [
+        "https://www.pmq.org.hk/"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_tsim_sha_tsui_avenue_of_stars",
+      "name_zh": "星光大道",
+      "name_en": "Avenue of Stars",
+      "category": "打卡地標",
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": null,
+      "description_short": "沿海濱花園鋪設的電影主題步道，可近距離看維港與香港島天際線。",
+      "tags": ["打卡", "海景", "免費", "夜景"],
+      "recommended_duration_minutes": 45,
+      "price_level": "免費",
+      "opening_hours_note": "戶外海濱長廊，一般全日開放；維修或活動期間部分路段或會封閉。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "海濱步道平坦，設無障礙通道。"
+      },
+      "official_url": "https://www.avenueofstars.com.hk/",
+      "source_urls": [
+        "https://www.avenueofstars.com.hk/",
+        "https://zh.wikipedia.org/wiki/星光大道_(香港)"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_tsim_sha_tsui_hk_museum_of_art",
+      "name_zh": "香港藝術館",
+      "name_en": "Hong Kong Museum of Art",
+      "category": "博物館",
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": { "lat": 22.2936, "lng": 114.172 },
+      "description_short": "位於尖沙咀海旁的公共藝術博物館，館藏涵蓋中國書畫、現代藝術與香港藝術。",
+      "tags": ["藝術", "室內", "博物館", "海景"],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "一般為 10:00–18:00（星期六、日及公眾假期至 19:00），逢星期四休館（公眾假期除外）；專題展或另收費，出發前請查閱官網。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "博物館設升降機及無障礙洗手間。"
+      },
+      "official_url": "https://hk.art.museum/",
+      "source_urls": [
+        "https://hk.art.museum/",
+        "https://zh.wikipedia.org/wiki/香港藝術館"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_tsim_sha_tsui_kowloon_park",
+      "name_zh": "九龍公園",
+      "name_en": "Kowloon Park",
+      "category": "自然生態",
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": { "lat": 22.300759, "lng": 114.170003 },
+      "description_short": "前身是威菲路軍營，1970 年闢作公園，園內有鳥湖、雕塑徑與室內游泳池。",
+      "tags": ["公園", "親子", "免費", "戶外"],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "一般為 05:00–24:00；游泳池等設施有固定時間，出發前請查閱康文署資料。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "園內主要步道平坦，設無障礙通道。"
+      },
+      "official_url": "https://www.lcsd.gov.hk/tc/parks/kp/index.html",
+      "source_urls": [
+        "https://www.lcsd.gov.hk/tc/parks/kp/index.html",
+        "https://zh.wikipedia.org/wiki/九龍公園"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_mong_kok_ladies_market",
+      "name_zh": "女人街",
+      "name_en": "Ladies' Market",
+      "category": "市集",
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": null,
+      "description_short": "通菜街一段的露天排檔夜市，售賣服飾、飾品與紀念品，是旺角最具代表性的逛街場景。",
+      "tags": ["夜市", "購物", "街頭"],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "一般下午至晚上營業，約 12:00–23:00，各攤檔時間不同。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "路面平坦但人流密集、攤檔佔路，嬰兒車較難通行。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/ladies-market.html",
+        "https://zh.wikipedia.org/wiki/女人街"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_mong_kok_flower_market",
+      "name_zh": "花園街",
+      "name_en": "Fa Yuen Street",
+      "category": "市集",
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": { "lat": 22.320167, "lng": 114.170972 },
+      "description_short": "旺角著名購物街，南段是「波鞋街」，北段為排檔區，售賣成衣、蔬果與日用品。",
+      "tags": ["購物", "波鞋街", "街頭"],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "一般約 10:00–22:00，各店舖時間不同。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "街道平坦，但排檔區通道狹窄。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/flower-market.html",
+        "https://zh.wikipedia.org/wiki/花園街"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_mong_kok_langham_place",
+      "name_zh": "朗豪坊",
+      "name_en": "Langham Place",
+      "category": "購物區",
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": { "lat": 22.31862, "lng": 114.16857 },
+      "description_short": "旺角地標商場，集購物、餐飲與戲院於一身，上蓋為辦公大樓與酒店。",
+      "tags": ["購物", "室內", "商場", "親子"],
+      "recommended_duration_minutes": 90,
+      "price_level": "$$",
+      "opening_hours_note": "一般為 11:00–23:00，各店舖時間不同。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場設多部升降機及無障礙洗手間。"
+      },
+      "official_url": "https://www.langhamplace.com.hk/",
+      "source_urls": [
+        "https://www.langhamplace.com.hk/",
+        "https://zh.wikipedia.org/wiki/朗豪坊"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_causeway_bay_victoria_park",
+      "name_zh": "維多利亞公園",
+      "name_en": "Victoria Park",
+      "category": "自然生態",
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": { "lat": 22.2829, "lng": 114.1891 },
+      "description_short": "港島面積最大的公園，設足球場、游泳池、緩跑徑與兒童遊樂場，也是大型節慶活動場地。",
+      "tags": ["公園", "親子", "免費", "戶外"],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "一般全日開放；游泳池等設施有固定時間，出發前請查閱康文署資料。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "園內主要通道平坦，設無障礙設施。"
+      },
+      "official_url": "https://www.lcsd.gov.hk/tc/parks/vp/index.html",
+      "source_urls": [
+        "https://www.lcsd.gov.hk/tc/parks/vp/index.html",
+        "https://zh.wikipedia.org/wiki/維多利亞公園"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_causeway_bay_times_square",
+      "name_zh": "時代廣場",
+      "name_en": "Times Square",
+      "category": "購物區",
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": null,
+      "description_short": "銅鑼灣地標商場與商業大廈，設多層購物空間、食肆與戲院。",
+      "tags": ["購物", "室內", "商場"],
+      "recommended_duration_minutes": 90,
+      "price_level": "$$",
+      "opening_hours_note": "一般為 10:00–22:00，各店舖時間不同。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場設升降機及無障礙洗手間。"
+      },
+      "official_url": "https://www.timessquare.com.hk/",
+      "source_urls": [
+        "https://www.timessquare.com.hk/",
+        "https://zh.wikipedia.org/wiki/時代廣場_(香港)"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_causeway_bay_tin_hau_temple",
+      "name_zh": "銅鑼灣天后廟",
+      "name_en": "Tin Hau Temple, Causeway Bay",
+      "category": "宗教場所",
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": { "lat": 22.282419, "lng": 114.192832 },
+      "description_short": "始建於清朝初年的天后古廟，由戴氏族人管理，是港島少數仍由家族打理的廟宇。",
+      "tags": ["廟宇", "歷史", "免費"],
+      "recommended_duration_minutes": 30,
+      "price_level": "免費",
+      "opening_hours_note": "一般為 07:00–17:00，出發前請查閱華人廟宇委員會資料。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "廟宇依山而建，入口有梯級；未確認無障礙通道。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/tin-hau-temple-causeway-bay.html",
+        "https://zh.wikipedia.org/wiki/銅鑼灣天后廟"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_sham_shui_po_mei_ho_house",
+      "name_zh": "美荷樓",
+      "name_en": "Mei Ho House",
+      "category": "歷史文化",
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": null,
+      "description_short": "1954 年建成的 H 形徙置大廈，是石硤尾邨僅存的早期公屋，現為青年旅舍與生活館。",
+      "tags": ["歷史", "博物館", "室內"],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "生活館一般 10:00–18:00（逢星期一休館），出發前請查閱官方資料。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "部分展區位於舊式樓層，未確認全程無障礙。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/美荷樓"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_sham_shui_po_ap_liu_street",
+      "name_zh": "鴨寮街",
+      "name_en": "Ap Liu Street",
+      "category": "市集",
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": { "lat": 22.328972, "lng": 114.163583 },
+      "description_short": "深水埗著名露天市集，以電子零件、二手音響、五金與雜貨聞名。",
+      "tags": ["市集", "電子", "街頭"],
+      "recommended_duration_minutes": 45,
+      "price_level": "免費",
+      "opening_hours_note": "一般約 12:00–21:00，各攤檔時間不同。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "街道平坦但人多，部分攤檔佔用行人路。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/ap-liu-street.html",
+        "https://zh.wikipedia.org/wiki/鴨寮街"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_sham_shui_po_tai_nan_street",
+      "name_zh": "大南街",
+      "name_en": "Tai Nan Street",
+      "category": "市集",
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": null,
+      "description_short": "近十年聚集咖啡店、手作店、畫廊與唱片行，是深水埗的文青小店街。",
+      "tags": ["咖啡", "文創", "打卡"],
+      "recommended_duration_minutes": 60,
+      "price_level": "$$",
+      "opening_hours_note": "各店舖時間不同，一般約 11:00–20:00。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": null,
+        "note": "街道平坦，惟部分小店入口有門檻。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/大南街"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_yau_ma_tei_temple_street",
+      "name_zh": "廟街",
+      "name_en": "Temple Street",
+      "category": "市集",
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": null,
+      "description_short": "油麻地著名夜市街道，以平價貨品、街頭小食與歌座聞名，有「平民夜總會」之稱。",
+      "tags": ["夜市", "街頭", "小食"],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "一般晚上至深夜較熱鬧，約 18:00–00:00。",
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": null,
+        "stroller_friendly": false,
+        "note": "街道平坦但夜市人多，部分路段擠迫。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/temple-street-night-market.html",
+        "https://zh.wikipedia.org/wiki/廟街_(香港)"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_yau_ma_tei_fruit_market",
+      "name_zh": "油麻地果欄",
+      "name_en": "Yau Ma Tei Fruit Market",
+      "category": "歷史文化",
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": { "lat": 22.312222, "lng": 114.168611 },
+      "description_short": "香港主要水果批發市場，保留戰前建築與夜間批發作業場景。",
+      "tags": ["歷史", "市集", "攝影"],
+      "recommended_duration_minutes": 45,
+      "price_level": "免費",
+      "opening_hours_note": "批發時段以深夜至清晨為主；日間部分店舖營業，參觀前請留意現場情況。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "通道狹窄且有手推車進出，未確認無障礙。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/yau-ma-tei-fruit-market.html",
+        "https://zh.wikipedia.org/wiki/油麻地果欄"
+      ],
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "attraction_hk_yau_ma_tei_tin_hau_temple",
+      "name_zh": "油麻地天后廟",
+      "name_en": "Yau Ma Tei Tin Hau Temple",
+      "category": "宗教場所",
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": null,
+      "description_short": "九龍規模最大的天后廟，現列法定古蹟，由東華三院委託華人廟宇委員會管理。",
+      "tags": ["廟宇", "歷史", "免費"],
+      "recommended_duration_minutes": 30,
+      "price_level": "免費",
+      "opening_hours_note": "一般為 09:00–17:00，出發前請查閱華人廟宇委員會資料。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "廟宇範圍有石階，未確認無障礙通道。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.discoverhongkong.com/tc/explore/attractions/yau-ma-tei-tin-hau-temple.html",
+        "https://zh.wikipedia.org/wiki/油麻地天后廟"
+      ],
+      "last_verified": "2026-11-30"
+    }
+  ]
+}
