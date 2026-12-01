@@ -7,15 +7,21 @@
  */
 
 import attractionsJson from '../../data/hk/attractions.json'
+import eventsJson from '../../data/hk/events.json'
 import railOperatorsJson from '../../data/hk/rail_operators.json'
 import restaurantsJson from '../../data/hk/restaurants.json'
+import transitRulesJson from '../../data/hk/transit_rules.json'
 import type {
   Attraction,
   AttractionFile,
+  EventFile,
+  HkEvent,
   RailOperator,
   RailOperatorFile,
   Restaurant,
   RestaurantFile,
+  TransitRule,
+  TransitRuleFile,
 } from '../lib/catalog'
 
 export const HK_ATTRACTIONS_FILE = attractionsJson as AttractionFile
@@ -25,6 +31,12 @@ export const HK_RAIL_OPERATORS_FILE = railOperatorsJson as RailOperatorFile
 export const HK_ATTRACTIONS: Attraction[] = HK_ATTRACTIONS_FILE.items
 export const HK_RESTAURANTS: Restaurant[] = HK_RESTAURANTS_FILE.items
 export const HK_RAIL_OPERATORS: RailOperator[] = HK_RAIL_OPERATORS_FILE.operators
+
+export const HK_EVENTS_FILE = eventsJson as EventFile
+export const HK_EVENTS: HkEvent[] = HK_EVENTS_FILE.events
+
+export const HK_TRANSIT_RULES_FILE = transitRulesJson as TransitRuleFile
+export const HK_TRANSIT_RULES: TransitRule[] = HK_TRANSIT_RULES_FILE.rules
 
 /** 三份檔案共用同一份 metadata；以景點檔為準。 */
 export const HK_CONTENT_METADATA = HK_ATTRACTIONS_FILE.metadata

@@ -1,344 +1,233 @@
-import { useEffect, useMemo, useRef } from 'react'
-import type { CSSProperties } from 'react'
-import { HK_ATTRACTIONS, HK_CONTENT_METADATA, HK_RESTAURANTS } from '../data/hk'
-import { accessibilitySummary, formatDuration, formatPriceRange } from '../lib/catalog'
-import type { Attraction, Restaurant } from '../lib/catalog'
-import { formatDateZh, formatHkd } from '../lib/planner'
+import { useEffect, useMemo, useState } from 'react'
+import {
+  HK_ATTRACTIONS,
+  HK_CONTENT_METADATA,
+  HK_EVENTS,
+  HK_RESTAURANTS,
+  HK_TRANSIT_RULES,
+} from '../data/hk'
+import { formatHkd } from '../lib/planner'
+import { generateItinerary, shouldShowDayTabs } from '../lib/itinerary'
+import type { ItineraryEvent, ItineraryDay } from '../lib/itinerary'
 import type { PlannerRequest } from '../lib/planner'
-import { recommendFor, hasKnownArea } from '../lib/recommend'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
-import { useReveal } from '../hooks/useReveal'
 import './ResultsSection.css'
-
-const RECOMMENDATION_LIMIT = 6
 
 interface ResultsSectionProps {
   request: PlannerRequest | null
 }
 
-function revealDelay(index: number): CSSProperties {
-  return { '--reveal-delay': `${index * 90}ms` } as CSSProperties
+const EVENT_LABEL: Record<ItineraryEvent['type'], string> = {
+  attraction: '景點',
+  restaurant: '餐廳',
+  transit: '交通',
+  festival: '節慶活動',
 }
 
-function AttractionCard({
-  item,
-  reason,
-  index,
-}: {
-  item: Attraction
-  reason: string
-  index: number
-}) {
-  return (
-    <li
-      className="rec-card rec-card--attraction"
-      data-reveal
-      style={revealDelay(index)}
-    >
-      <div className="rec-card__top">
-        <span className="rec-card__badge">景點</span>
-        <span className="rec-card__area">{item.area}</span>
-      </div>
-
-      <h4 className="rec-card__title">{item.name_zh}</h4>
-      <p className="rec-card__name-en">{item.name_en}</p>
-      <p className="rec-card__summary">{item.description_short}</p>
-      <p className="rec-card__reason">✦ {reason}</p>
-
-      <ul className="rec-card__meta">
-        <li>
-          <span>類別</span>
-          <strong>{item.category}</strong>
-        </li>
-        <li>
-          <span>建議停留</span>
-          <strong>{formatDuration(item.recommended_duration_minutes)}</strong>
-        </li>
-        <li>
-          <span>價格</span>
-          <strong>{item.price_level}</strong>
-        </li>
-        <li>
-          <span>無障礙</span>
-          <strong>{accessibilitySummary(item.accessibility)}</strong>
-        </li>
-      </ul>
-
-      {item.accessibility.note && (
-        <p className="rec-card__note">{item.accessibility.note}</p>
-      )}
-
-      <ul className="rec-card__tags" aria-label={`${item.name_zh}標籤`}>
-        {item.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
-
-      <p className="rec-card__hours">開放時間：{item.opening_hours_note}</p>
-
-      {item.official_url && (
-        <a
-          className="rec-card__link"
-          href={item.official_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${item.name_zh}官方網站（新分頁）`}
-        >
-          官方網站 <span aria-hidden="true">↗</span>
-        </a>
-      )}
-    </li>
-  )
+function formatShortDate(iso: string): string {
+  const [, month, day] = iso.split('-')
+  return `${Number(month)}/${Number(day)}`
 }
 
-function RestaurantCard({
-  item,
-  reason,
-  index,
-}: {
-  item: Restaurant
-  reason: string
-  index: number
-}) {
-  return (
-    <li
-      className="rec-card rec-card--restaurant"
-      data-reveal
-      style={revealDelay(index)}
-    >
-      <div className="rec-card__top">
-        <span className="rec-card__badge">餐廳</span>
-        <span className="rec-card__area">{item.area}</span>
-      </div>
+function groupStops(day: ItineraryDay): Array<{
+  stop: ItineraryEvent
+  transit: ItineraryEvent | null
+}> {
+  const groups: Array<{ stop: ItineraryEvent; transit: ItineraryEvent | null }> = []
+  let current: { stop: ItineraryEvent; transit: ItineraryEvent | null } | null = null
 
-      <h4 className="rec-card__title">{item.name_zh}</h4>
-      <p className="rec-card__name-en">{item.name_en}</p>
-      <p className="rec-card__summary">{item.description_short}</p>
-      <p className="rec-card__reason">✦ {reason}</p>
-
-      <ul className="rec-card__meta">
-        <li>
-          <span>菜式</span>
-          <strong>{item.cuisine.join('、')}</strong>
-        </li>
-        <li>
-          <span>人均</span>
-          <strong>{formatPriceRange(item.price_range_hkd)}</strong>
-        </li>
-        <li>
-          <span>餐段</span>
-          <strong>{item.meal_types.join('、')}</strong>
-        </li>
-        <li>
-          <span>飲食選項</span>
-          <strong>
-            {item.dietary_options.length > 0
-              ? item.dietary_options.join('、')
-              : '未提供'}
-          </strong>
-        </li>
-        <li>
-          <span>訂位</span>
-          <strong>
-            {item.reservation_required === true
-              ? '建議訂位'
-              : item.reservation_required === false
-                ? '一般毋須訂位'
-                : '未確認'}
-          </strong>
-        </li>
-        <li>
-          <span>無障礙</span>
-          <strong>{accessibilitySummary(item.accessibility)}</strong>
-        </li>
-      </ul>
-
-      {item.accessibility.note && (
-        <p className="rec-card__note">{item.accessibility.note}</p>
-      )}
-
-      <ul className="rec-card__tags" aria-label={`${item.name_zh}標籤`}>
-        {item.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
-
-      <p className="rec-card__hours">營業時間：{item.opening_hours_note}</p>
-
-      {item.official_url && (
-        <a
-          className="rec-card__link"
-          href={item.official_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${item.name_zh}官方網站（新分頁）`}
-        >
-          官方網站 <span aria-hidden="true">↗</span>
-        </a>
-      )}
-    </li>
-  )
+  for (const event of day.events) {
+    if (event.type === 'transit') {
+      if (current) current.transit = event
+      continue
+    }
+    current = { stop: event, transit: null }
+    groups.push(current)
+  }
+  return groups
 }
 
 export function ResultsSection({ request }: ResultsSectionProps) {
-  const revealRef = useReveal<HTMLElement>([request])
-  const headingRef = useRef<HTMLHeadingElement | null>(null)
-  const reducedMotion = usePrefersReducedMotion()
+  const [activeDay, setActiveDay] = useState(0)
 
-  const recommendations = useMemo(
-    () =>
-      request
-        ? recommendFor(
-            request,
-            { attractions: HK_ATTRACTIONS, restaurants: HK_RESTAURANTS },
-            RECOMMENDATION_LIMIT,
-          )
-        : [],
-    [request],
-  )
-
-  /* 輸入的區域未收錄或留空時，如實說明目前顯示的是全港精選。 */
-  const areaNote = useMemo(() => {
-    if (!request) return null
-    const city = request.city.trim()
-    const catalogue = { attractions: HK_ATTRACTIONS, restaurants: HK_RESTAURANTS }
-    if (hasKnownArea(city, catalogue)) return null
-    return city
-      ? `暫未收錄「${city}」的資料，先顯示全港精選。`
-      : '未指定區域，顯示全港精選。'
+  useEffect(() => {
+    setActiveDay(0)
   }, [request])
 
-  /* 成功提交後：捲到結果區並把焦點移到標題，方便鍵盤與讀屏使用者。 */
-  useEffect(() => {
-    if (!request) return
+  const itinerary = useMemo(() => {
+    if (!request) return null
+    return generateItinerary(
+      request,
+      { attractions: HK_ATTRACTIONS, restaurants: HK_RESTAURANTS },
+      { events: HK_EVENTS, transitRules: HK_TRANSIT_RULES },
+    )
+  }, [request])
 
-    const frame = window.requestAnimationFrame(() => {
-      headingRef.current?.focus({ preventScroll: true })
-      document.getElementById('results')?.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      })
-    })
-
-    return () => window.cancelAnimationFrame(frame)
-  }, [request, reducedMotion])
-
-  return (
-    <section
-      ref={revealRef}
-      id="results"
-      className="results section"
-      aria-labelledby="results-title"
-    >
-      <div className="container">
-        <div className="section-head results__head" data-reveal>
-          <p className="section-eyebrow">推薦結果</p>
-          <h2
-            ref={headingRef}
-            className="section-title results__title"
-            id="results-title"
-            tabIndex={-1}
-          >
-            你的香港行程起點
-          </h2>
-          <p className="section-lead">
-            從本地靜態景點與餐廳資料中，按你揀選的區域、旅遊模式與同行需要排序。
-          </p>
-        </div>
-
-        {!request ? (
-          <div className="results__guide" data-reveal>
+  if (!request || !itinerary) {
+    return (
+      <section className="results section" id="results" aria-labelledby="results-title">
+        <div className="container">
+          <div className="results__guide">
             <span className="results__guide-mark" aria-hidden="true">
               ✦
             </span>
             <div>
-              <p className="results__guide-title">填好資料後按「出發！」</p>
+              <h2 className="results__guide-title" id="results-title">
+                填好資料後按「出發！」
+              </h2>
               <p className="results__guide-text">
-                這裡會顯示本次輸入摘要與香港景點、餐廳推薦卡。推薦內容全部來自本地靜態
-                JSON，不呼叫任何外部 API，亦不消耗 token。
+                這裡會按你輸入的日期、人數、預算、旅遊模式與同行需要，用本地靜態資料排出每日
+                09:00–21:00 的行程時間軸；不呼叫任何 API，亦不消耗 token。
               </p>
             </div>
           </div>
-        ) : (
-          <div className="results__content">
-            <div className="results__summary" data-reveal>
-              <p className="results__summary-title">本次輸入摘要</p>
-              <dl className="summary-grid">
-                <div>
-                  <dt>國家</dt>
-                  <dd>{request.countryName}</dd>
-                </div>
-                <div>
-                  <dt>城市</dt>
-                  <dd>{request.city || '全香港'}</dd>
-                </div>
-                <div>
-                  <dt>人數</dt>
-                  <dd>{request.travelers} 人</dd>
-                </div>
-                <div>
-                  <dt>旅遊模式</dt>
-                  <dd>{request.travelModeLabel}</dd>
-                </div>
-                <div className="summary-grid__wide">
-                  <dt>日期</dt>
-                  <dd>
-                    {formatDateZh(request.startDate)} — {formatDateZh(request.endDate)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>同行需要</dt>
-                  <dd>
-                    {request.needsSupport
-                      ? '有（幼童／長者／行動不便者）'
-                      : '無'}
-                  </dd>
-                </div>
-                <div>
-                  <dt>每人每日預算</dt>
-                  <dd>{formatHkd(request.budget)}</dd>
-                </div>
-              </dl>
-            </div>
+        </div>
+      </section>
+    )
+  }
 
-            <div className="results__cards-head" data-reveal>
-              <h3>{recommendations.length} 個香港景點與餐廳推薦</h3>
-              <p>按區域、旅遊模式與同行需要排序；內容為靜態資料。</p>
-            </div>
+  const days = itinerary.days
+  const currentDay = days[Math.min(activeDay, days.length - 1)]
+  const showTabs = shouldShowDayTabs(days)
+  const summary = itinerary.input_summary
 
-            {areaNote && (
-              <p className="results__note" data-reveal>
-                {areaNote}
-              </p>
-            )}
+  return (
+    <section className="results section" id="results" aria-labelledby="results-title">
+      <div className="container">
+        <div className="results__head">
+          <div>
+            <p className="section-eyebrow">行程建議</p>
+            <h2 className="results__title" id="results-title">
+              {summary.city} · {days.length} 天行程
+            </h2>
+          </div>
+          <p className="results__badge">靜態規則 · 零 token</p>
+        </div>
 
-            <ul className="rec-cards">
-              {recommendations.map((recommendation, index) =>
-                recommendation.kind === 'attraction' ? (
-                  <AttractionCard
-                    key={recommendation.data.id}
-                    item={recommendation.data}
-                    reason={recommendation.reason}
-                    index={index}
-                  />
-                ) : (
-                  <RestaurantCard
-                    key={recommendation.data.id}
-                    item={recommendation.data}
-                    reason={recommendation.reason}
-                    index={index}
-                  />
-                ),
-              )}
-            </ul>
+        <dl className="trip-summary" aria-label="你的輸入摘要">
+          <div>
+            <dt>國家／城市</dt>
+            <dd>
+              {summary.country} · {summary.city}
+            </dd>
+          </div>
+          <div>
+            <dt>日期</dt>
+            <dd>
+              {summary.start_date} 至 {summary.end_date}
+            </dd>
+          </div>
+          <div>
+            <dt>人數</dt>
+            <dd>{summary.pax} 人</dd>
+          </div>
+          <div>
+            <dt>每人每日預算</dt>
+            <dd>{formatHkd(summary.budget_per_person_per_day_hkd)}</dd>
+          </div>
+          <div>
+            <dt>旅遊模式</dt>
+            <dd>{summary.travel_mode}</dd>
+          </div>
+          <div>
+            <dt>同行需要</dt>
+            <dd>{summary.has_child_elderly_or_mobility_need ? '有（幼童／長者／行動不便者）' : '無'}</dd>
+          </div>
+        </dl>
 
-            <p className="results__disclaimer" data-reveal>
-              資料最後核實 {HK_CONTENT_METADATA.last_updated}，全部來自本地靜態
-              JSON（景點、餐廳、鐵路路線圖分開維護）。推薦過程只在前端排序，不呼叫任何
-              外部 API，亦不消耗 token；出發前請向官方來源確認最新資訊。
-            </p>
+        {showTabs && (
+          <div className="itinerary-tabs" role="tablist" aria-label="分日行程">
+            {days.map((day, index) => (
+              <button
+                key={day.date}
+                type="button"
+                role="tab"
+                id={`day-tab-${index}`}
+                aria-selected={index === activeDay}
+                aria-controls={`day-panel-${index}`}
+                className={`itinerary-tab${index === activeDay ? ' is-active' : ''}`}
+                onClick={() => setActiveDay(index)}
+              >
+                <span className="itinerary-tab__label">{day.day_label}</span>
+                <span className="itinerary-tab__date">({formatShortDate(day.date)})</span>
+              </button>
+            ))}
           </div>
         )}
+
+        <div
+          className="itinerary-day"
+          role="tabpanel"
+          id={`day-panel-${activeDay}`}
+          aria-labelledby={showTabs ? `day-tab-${activeDay}` : undefined}
+        >
+          <div className="itinerary-day__head">
+            <h3>
+              {currentDay.day_label}
+              <span className="itinerary-day__date">（{formatShortDate(currentDay.date)}）</span>
+            </h3>
+            <p className="itinerary-day__meta">
+              09:00 出發 · 21:00 結束 · {currentDay.stop_count} 個停留點
+            </p>
+          </div>
+
+          {currentDay.day_notes.length > 0 && (
+            <ul className="itinerary-notes" aria-label="當日備註">
+              {currentDay.day_notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          )}
+
+          <ol className="itinerary-list">
+            {groupStops(currentDay).map((group) => {
+              const { stop, transit } = group
+              return (
+                <li className="itinerary-stop" key={stop.event_id}>
+                  <div className="itinerary-stop__time">
+                    <span>{stop.start_time}</span>
+                    <span aria-hidden="true">–</span>
+                    <span>{stop.end_time}</span>
+                  </div>
+
+                  <article className="itinerary-card">
+                    <div className="itinerary-card__head">
+                      <span className={`itinerary-card__type type-${stop.type}`}>
+                        {EVENT_LABEL[stop.type]}
+                      </span>
+                      <h4 className="itinerary-card__name">{stop.name_zh}</h4>
+                    </div>
+
+                    {stop.note && <p className="itinerary-card__note">{stop.note}</p>}
+
+                    {transit && (
+                      <div className="transit-box">
+                        <p className="transit-box__head">
+                          <span className="transit-box__mode">{transit.mode}</span>
+                          <span>{transit.duration_minutes} 分鐘</span>
+                          {transit.distance_m !== null && (
+                            <span>約 {transit.distance_m} 米</span>
+                          )}
+                          <span className="transit-box__tag">
+                            {transit.is_estimated ? '靜態估算' : '靜態建議'}
+                          </span>
+                        </p>
+                        <p className="transit-box__route">
+                          前往下一站：{transit.route_summary}
+                        </p>
+                        <p className="transit-box__meta">未包含班次、等車與票價。</p>
+                      </div>
+                    )}
+                  </article>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+
+        <p className="results__footnote">
+          行程由本地靜態資料與規則生成，只供參考；節慶與交通時間或有變動，出發前請以官方公布為準。
+          {HK_CONTENT_METADATA.last_updated && ` 資料更新：${HK_CONTENT_METADATA.last_updated}。`}
+        </p>
       </div>
     </section>
   )

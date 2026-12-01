@@ -1,400 +1,341 @@
 .results {
-  background:
-    radial-gradient(50% 60% at 100% 0%, rgba(233, 193, 122, 0.12), transparent 70%),
-    radial-gradient(45% 55% at 0% 100%, rgba(227, 86, 63, 0.06), transparent 70%),
-    var(--bg);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 8vw, 6rem);
 }
 
-.results__title:focus {
-  outline: none;
+.results__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Guide                                                                       */
-/* -------------------------------------------------------------------------- */
+.results__title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-brand);
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  line-height: 1.2;
+  color: var(--teal-deep);
+}
+
+.results__badge {
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Guide / empty state ------------------------------------------------------ */
 
 .results__guide {
   display: flex;
-  align-items: flex-start;
   gap: 1.1rem;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: rgba(255, 253, 249, 0.7);
+  align-items: flex-start;
+  padding: clamp(1.4rem, 4vw, 2.2rem);
+  border: 1px dashed var(--line);
+  border-radius: 1rem;
+  background: #fffdf7;
 }
 
 .results__guide-mark {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: 50%;
-  background: var(--coral-soft);
   color: var(--coral);
-  font-size: 1.1rem;
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .results__guide-title {
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--teal-deep);
 }
 
 .results__guide-text {
-  max-width: 44rem;
-  margin-top: 0.4rem;
+  margin: 0;
+  max-width: 60ch;
   color: var(--muted);
-  font-size: 0.86rem;
   line-height: 1.75;
+  font-size: 0.9rem;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Summary                                                                     */
-/* -------------------------------------------------------------------------- */
+/* Input summary ------------------------------------------------------------ */
 
-.results__summary {
-  padding: clamp(1.25rem, 3.5vw, 2rem);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(60% 80% at 90% 10%, rgba(227, 86, 63, 0.22), transparent 70%),
-    linear-gradient(135deg, #10343c 0%, var(--teal-deep) 100%);
-  color: var(--cream);
-  box-shadow: 0 18px 40px rgba(8, 29, 38, 0.16);
-}
-
-.results__summary-title {
-  color: var(--gold);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-}
-
-.summary-grid {
+.trip-summary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.1rem 0;
-  margin-top: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 0 0 2rem;
 }
 
-.summary-grid > div {
-  min-width: 0;
-  padding-left: 1rem;
-  border-left: 1px solid rgba(248, 240, 226, 0.18);
+.trip-summary > div {
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
 }
 
-.summary-grid > div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.summary-grid__wide {
-  grid-column: span 2;
-}
-
-.summary-grid dt {
-  color: rgba(248, 240, 226, 0.56);
+.trip-summary dt {
+  color: var(--muted);
   font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.summary-grid dd {
-  margin-top: 0.22rem;
-  font-size: 0.94rem;
-  font-weight: 500;
-  line-height: 1.55;
+.trip-summary dd {
+  margin: 0.3rem 0 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Cards                                                                       */
-/* -------------------------------------------------------------------------- */
+/* Day tabs ----------------------------------------------------------------- */
 
-.results__cards-head {
+.itinerary-tabs {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.itinerary-tab {
+  display: inline-flex;
+  gap: 0.35rem;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1.5rem;
-  margin-top: clamp(2.2rem, 5vw, 3rem);
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.results__cards-head h3 {
-  font-size: 1.12rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+.itinerary-tab:hover {
+  border-color: var(--teal-deep);
 }
 
-.results__cards-head p {
+.itinerary-tab.is-active {
+  border-color: var(--teal-deep);
+  background: var(--teal-deep);
+  color: #fff;
+}
+
+.itinerary-tab__date {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+/* Day panel ---------------------------------------------------------------- */
+
+.itinerary-day__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  align-items: baseline;
+  margin-bottom: 0.8rem;
+}
+
+.itinerary-day__head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--teal-deep);
+}
+
+.itinerary-day__date {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.itinerary-day__meta {
+  margin: 0;
   color: var(--muted);
   font-size: 0.8rem;
 }
 
-.results__note {
-  margin-top: 0.55rem;
-  padding: 0.45rem 0.7rem;
-  border-left: 2px solid var(--gold);
-  background: rgba(233, 193, 122, 0.14);
-  color: var(--ink-soft);
-  font-size: 0.78rem;
-  line-height: 1.6;
+.itinerary-notes {
+  margin: 0 0 1.2rem;
+  padding: 0.7rem 1rem 0.7rem 2rem;
+  border-left: 3px solid var(--gold, #c9a227);
+  border-radius: 0.4rem;
+  background: #fffbea;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.65;
 }
 
-.rec-cards {
+/* Timeline ----------------------------------------------------------------- */
+
+.itinerary-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
-  margin-top: 1.2rem;
+  gap: 0.9rem;
 }
 
-.rec-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.35rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: 0 6px 20px rgba(20, 35, 47, 0.05);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-html.js .rec-card.is-visible {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-@media (hover: hover) {
-  .rec-card:hover {
-    border-color: rgba(194, 64, 43, 0.32);
-    box-shadow:
-      var(--shadow-card-hover),
-      0 0 0 1px rgba(227, 86, 63, 0.12);
-    transform: translateY(-6px);
-  }
-}
-
-.rec-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.rec-card__badge {
-  padding: 0.16rem 0.55rem;
-  border-radius: 999px;
-  background: #fbeae4;
-  color: var(--coral);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.rec-card--attraction .rec-card__badge {
-  background: rgba(233, 193, 122, 0.32);
-  color: #7a5a1c;
-}
-
-.rec-card--restaurant .rec-card__badge {
-  background: #fbeae4;
-  color: var(--coral);
-}
-
-.rec-card__area {
-  color: var(--muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
-}
-
-.rec-card__title {
-  margin-top: 0.9rem;
-  font-size: 1.18rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.4;
-}
-
-.rec-card__summary {
-  flex: 1 1 auto;
-  margin-top: 0.55rem;
-  color: var(--ink-soft);
-  font-size: 0.87rem;
-  line-height: 1.75;
-  text-wrap: pretty;
-}
-
-.rec-card__meta {
+.itinerary-stop {
   display: grid;
-  gap: 0.3rem;
-  margin-top: 1rem;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.itinerary-stop__time {
+  display: flex;
+  gap: 0.15rem;
   padding-top: 0.85rem;
-  border-top: 1px dashed var(--line);
-  font-size: 0.79rem;
+  color: var(--teal-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.rec-card__meta li {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
+.itinerary-card {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal-deep);
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(12, 43, 50, 0.05);
 }
 
-.rec-card__meta span {
-  flex: 0 0 auto;
-  color: var(--muted);
-}
-
-.rec-card__meta strong {
-  font-weight: 600;
-  text-align: right;
-}
-
-.rec-card__tags {
+.itinerary-card__head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.9rem;
+  gap: 0.5rem;
+  align-items: baseline;
 }
 
-.rec-card__tags li {
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--line);
+.itinerary-card__type {
+  padding: 0.14rem 0.5rem;
   border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.66rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-.rec-card__name-en {
-  margin-top: 0.15rem;
+.type-attraction {
+  background: #e3f2ee;
+  color: #14524a;
+}
+
+.type-restaurant {
+  background: #fdf0d8;
+  color: #7a4b12;
+}
+
+.type-festival {
+  background: #fde8e2;
+  color: #8a2f1c;
+}
+
+.itinerary-card__name {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.itinerary-card__note {
+  margin: 0.5rem 0 0;
   color: var(--muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-}
-
-.rec-card__reason {
-  margin-top: 0.65rem;
-  padding: 0.35rem 0.6rem;
-  border-left: 2px solid var(--gold);
-  background: rgba(233, 193, 122, 0.14);
-  color: var(--ink-soft);
-  font-size: 0.76rem;
-  line-height: 1.6;
-}
-
-.rec-card__meta strong {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.rec-card__note {
-  margin-top: 0.7rem;
-  color: var(--muted);
-  font-size: 0.74rem;
-  line-height: 1.7;
-}
-
-.rec-card__hours {
-  margin-top: 0.7rem;
-  color: var(--muted);
-  font-size: 0.74rem;
-  line-height: 1.7;
-}
-
-.rec-card__link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 0.3rem;
-  margin-top: 0.95rem;
-  padding: 0.42rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--teal-deep);
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.rec-card__link:hover {
-  border-color: rgba(194, 64, 43, 0.35);
-  background: var(--coral-soft);
-}
-
-.rec-card__link:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Disclaimer                                                                  */
-/* -------------------------------------------------------------------------- */
-
-.results__disclaimer {
-  max-width: 52rem;
-  margin-top: 1.5rem;
-  padding: 0.95rem 1.2rem;
-  border-left: 3px solid var(--gold);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: rgba(255, 253, 249, 0.72);
-  color: var(--ink-soft);
   font-size: 0.82rem;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Responsive                                                                  */
-/* -------------------------------------------------------------------------- */
+/* Transit box -------------------------------------------------------------- */
 
-@media (max-width: 980px) {
-  .rec-cards {
+.transit-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #f0dfa8;
+  border-radius: 0.6rem;
+  background: #fff8e1;
+}
+
+.transit-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  align-items: baseline;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b5314;
+}
+
+.transit-box__mode {
+  font-weight: 700;
+  color: #4c3a08;
+}
+
+.transit-box__tag {
+  margin-left: auto;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid #e3cf8f;
+  border-radius: 999px;
+  font-size: 0.66rem;
+}
+
+.transit-box__route {
+  margin: 0.4rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #4c3a08;
+}
+
+.transit-box__meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  color: #8a7433;
+}
+
+.results__footnote {
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+/* Mobile: single column, same DOM ----------------------------------------- */
+
+@media (max-width: 760px) {
+  .trip-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .rec-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .itinerary-stop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .itinerary-stop__time {
+    padding-top: 0;
+    font-size: 0.78rem;
+  }
+
+  .itinerary-card {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .transit-box {
+    padding: 0.75rem 0.8rem;
   }
 }
 
-@media (max-width: 860px) {
-  .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 0;
-  }
-
-  .summary-grid__wide {
-    grid-column: span 2;
-  }
-}
-
-@media (max-width: 680px) {
-  .rec-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .rec-card:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-
-  .results__guide {
-    gap: 0.85rem;
-  }
-
-  .results__guide-mark {
-    width: 2.2rem;
-    height: 2.2rem;
-    font-size: 0.95rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rec-card:hover {
-    transform: none;
+@media (max-width: 460px) {
+  .trip-summary {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

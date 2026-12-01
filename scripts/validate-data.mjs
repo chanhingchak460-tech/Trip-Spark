@@ -518,8 +518,10 @@ async function main() {
   const attractionsFile = await loadJson('attractions.json')
   const restaurantsFile = await loadJson('restaurants.json')
   const railFile = await loadJson('rail_operators.json')
+  const eventsFile = await loadJson('events.json')
+  const transitFile = await loadJson('transit_rules.json')
 
-  if (!attractionsFile || !restaurantsFile || !railFile) {
+  if (!attractionsFile || !restaurantsFile || !railFile || !eventsFile || !transitFile) {
     report()
     return
   }
@@ -527,6 +529,8 @@ async function main() {
   checkMetadata('attractions.metadata', attractionsFile.metadata)
   checkMetadata('restaurants.metadata', restaurantsFile.metadata)
   checkMetadata('rail_operators.metadata', railFile.metadata)
+  checkMetadata('events.metadata', eventsFile.metadata)
+  checkMetadata('transit_rules.metadata', transitFile.metadata)
 
   if (!checkKeys('attractions', attractionsFile, ['metadata', 'items'])) {
     // 繼續
@@ -535,6 +539,12 @@ async function main() {
     // 繼續
   }
   if (!checkKeys('rail_operators', railFile, ['metadata', 'operators'])) {
+    // 繼續
+  }
+  if (!checkKeys('events', eventsFile, ['metadata', 'events'])) {
+    // 繼續
+  }
+  if (!checkKeys('transit_rules', transitFile, ['metadata', 'rules'])) {
     // 繼續
   }
 
@@ -582,12 +592,64 @@ async function main() {
     operator.maps.forEach((map, mapIndex) => checkRailMap(map, label, mapIndex))
   })
 
+  const areaSet = new Set(attractions.map((item) => item.area).filter(Boolean))
+  const events = Array.isArray(eventsFile.events) ? eventsFile.events : []
+  const transitRules = Array.isArray(transitFile.rules) ? transitFile.rules : []
+  const EVENT_KEYS = [
+    'event_id', 'name_zh', 'months', 'period_note', 'description',
+    'area', 'start_time', 'duration_minutes', 'source_name', 'source_url',
+  ]
+  const RULE_KEYS = [
+    'from_area', 'to_area', 'mode', 'duration_minutes', 'distance_m', 'route_summary',
+  ]
+  const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/
+
+  if (!Array.isArray(eventsFile.events)) fail('events.events：必須是陣列')
+  if (!Array.isArray(transitFile.rules)) fail('transit_rules.rules：必須是陣列')
+
+  events.forEach((event, index) => {
+    const label = `events.events[${index}]`
+    if (!checkKeys(label, event, EVENT_KEYS)) return
+    checkString(`${label}.event_id`, event.event_id)
+    checkString(`${label}.name_zh`, event.name_zh)
+    checkString(`${label}.period_note`, event.period_note)
+    checkString(`${label}.description`, event.description)
+    checkString(`${label}.source_name`, event.source_name)
+    checkUrl(`${label}.source_url`, event.source_url)
+    if (!areaSet.has(event.area)) fail(`${label}.area：不支援的區域 ${event.area}`)
+    if (!Array.isArray(event.months) || event.months.length === 0) {
+      fail(`${label}.months：必須是非空陣列`)
+    } else if (!event.months.every((m) => Number.isInteger(m) && m >= 1 && m <= 12)) {
+      fail(`${label}.months：只接受 1–12 的整數`)
+    }
+    if (!TIME_PATTERN.test(event.start_time ?? '')) fail(`${label}.start_time：格式必須是 HH:MM`)
+    if (!Number.isInteger(event.duration_minutes) || event.duration_minutes <= 0) {
+      fail(`${label}.duration_minutes：必須是正整數`)
+    }
+  })
+
+  transitRules.forEach((rule, index) => {
+    const label = `transit_rules.rules[${index}]`
+    if (!checkKeys(label, rule, RULE_KEYS)) return
+    checkString(`${label}.mode`, rule.mode)
+    checkString(`${label}.route_summary`, rule.route_summary)
+    if (!areaSet.has(rule.from_area)) fail(`${label}.from_area：不支援的區域 ${rule.from_area}`)
+    if (!areaSet.has(rule.to_area)) fail(`${label}.to_area：不支援的區域 ${rule.to_area}`)
+    if (!Number.isInteger(rule.duration_minutes) || rule.duration_minutes <= 0 || rule.duration_minutes > 240) {
+      fail(`${label}.duration_minutes：必須是 1–240 的整數`)
+    }
+    if (!Number.isInteger(rule.distance_m) || rule.distance_m <= 0 || rule.distance_m > 50000) {
+      fail(`${label}.distance_m：必須是 1–50000 的整數`)
+    }
+  })
+
   const { attractionAreas } = checkAreas(attractions, restaurants)
 
   notes.push(
     `觀光點：${attractions.length} 項（${attractionAreas.size} 個旅遊區）；` +
       `餐廳：${restaurants.length} 項；營運商：${operators.length} 個，` +
-      `maps 共 ${operators.reduce((total, operator) => total + (operator.maps?.length ?? 0), 0)} 張`,
+      `maps 共 ${operators.reduce((total, operator) => total + (operator.maps?.length ?? 0), 0)} 張；` +
+      `節慶 ${events.length} 個；交通規則 ${transitRules.length} 條`,
   )
   notes.push(
     `null 統計：coordinates ${countNulls(attractions, ['coordinates']) + countNulls(restaurants, ['coordinates'])}、` +

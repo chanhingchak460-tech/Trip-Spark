@@ -1,0 +1,252 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "region": "HK",
+    "locale": "zh-HK",
+    "last_updated": "2026-12-01",
+    "source_policy": "只使用公開、免費、可標註來源的交通建議；不使用付費 API 或即時班次。",
+    "disclaimer": "交通時間與距離為靜態估算，未包含班次、等車、轉乘步行及票價；實際情況或有差異。"
+  },
+  "rules": [
+    {
+      "from_area": "中環",
+      "to_area": "尖沙咀",
+      "mode": "渡輪",
+      "duration_minutes": 15,
+      "distance_m": 1500,
+      "route_summary": "步行至中環碼頭，乘搭天星小輪前往尖沙咀碼頭。"
+    },
+    {
+      "from_area": "尖沙咀",
+      "to_area": "中環",
+      "mode": "渡輪",
+      "duration_minutes": 15,
+      "distance_m": 1500,
+      "route_summary": "步行至尖沙咀碼頭，乘搭天星小輪前往中環碼頭。"
+    },
+    {
+      "from_area": "中環",
+      "to_area": "銅鑼灣",
+      "mode": "港鐵",
+      "duration_minutes": 15,
+      "distance_m": 3000,
+      "route_summary": "乘搭港鐵港島綫（中環站至銅鑼灣站）。"
+    },
+    {
+      "from_area": "銅鑼灣",
+      "to_area": "中環",
+      "mode": "港鐵",
+      "duration_minutes": 15,
+      "distance_m": 3000,
+      "route_summary": "乘搭港鐵港島綫（銅鑼灣站至中環站）。"
+    },
+    {
+      "from_area": "中環",
+      "to_area": "旺角",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 7000,
+      "route_summary": "乘搭港鐵荃灣綫（中環站至旺角站）。"
+    },
+    {
+      "from_area": "旺角",
+      "to_area": "中環",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 7000,
+      "route_summary": "乘搭港鐵荃灣綫（旺角站至中環站）。"
+    },
+    {
+      "from_area": "中環",
+      "to_area": "油麻地",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵荃灣綫（中環站至油麻地站）。"
+    },
+    {
+      "from_area": "油麻地",
+      "to_area": "中環",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵荃灣綫（油麻地站至中環站）。"
+    },
+    {
+      "from_area": "中環",
+      "to_area": "深水埗",
+      "mode": "港鐵",
+      "duration_minutes": 25,
+      "distance_m": 8000,
+      "route_summary": "乘搭港鐵荃灣綫（中環站至深水埗站）。"
+    },
+    {
+      "from_area": "深水埗",
+      "to_area": "中環",
+      "mode": "港鐵",
+      "duration_minutes": 25,
+      "distance_m": 8000,
+      "route_summary": "乘搭港鐵荃灣綫（深水埗站至中環站）。"
+    },
+    {
+      "from_area": "尖沙咀",
+      "to_area": "旺角",
+      "mode": "港鐵",
+      "duration_minutes": 10,
+      "distance_m": 3500,
+      "route_summary": "乘搭港鐵荃灣綫（尖沙咀站至旺角站）。"
+    },
+    {
+      "from_area": "旺角",
+      "to_area": "尖沙咀",
+      "mode": "港鐵",
+      "duration_minutes": 10,
+      "distance_m": 3500,
+      "route_summary": "乘搭港鐵荃灣綫（旺角站至尖沙咀站）。"
+    },
+    {
+      "from_area": "尖沙咀",
+      "to_area": "銅鑼灣",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 5000,
+      "route_summary": "乘搭港鐵荃灣綫轉港島綫（尖沙咀站至銅鑼灣站）。"
+    },
+    {
+      "from_area": "銅鑼灣",
+      "to_area": "尖沙咀",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 5000,
+      "route_summary": "乘搭港鐵港島綫轉荃灣綫（銅鑼灣站至尖沙咀站）。"
+    },
+    {
+      "from_area": "尖沙咀",
+      "to_area": "油麻地",
+      "mode": "港鐵",
+      "duration_minutes": 12,
+      "distance_m": 2500,
+      "route_summary": "乘搭港鐵荃灣綫（尖沙咀站至油麻地站）。"
+    },
+    {
+      "from_area": "油麻地",
+      "to_area": "尖沙咀",
+      "mode": "港鐵",
+      "duration_minutes": 12,
+      "distance_m": 2500,
+      "route_summary": "乘搭港鐵荃灣綫（油麻地站至尖沙咀站）。"
+    },
+    {
+      "from_area": "尖沙咀",
+      "to_area": "深水埗",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵荃灣綫（尖沙咀站至深水埗站）。"
+    },
+    {
+      "from_area": "深水埗",
+      "to_area": "尖沙咀",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵荃灣綫（深水埗站至尖沙咀站）。"
+    },
+    {
+      "from_area": "旺角",
+      "to_area": "油麻地",
+      "mode": "步行",
+      "duration_minutes": 15,
+      "distance_m": 1200,
+      "route_summary": "沿彌敦道步行前往，沿途可欣賞街景。"
+    },
+    {
+      "from_area": "油麻地",
+      "to_area": "旺角",
+      "mode": "步行",
+      "duration_minutes": 15,
+      "distance_m": 1200,
+      "route_summary": "沿彌敦道步行前往，沿途可欣賞街景。"
+    },
+    {
+      "from_area": "旺角",
+      "to_area": "深水埗",
+      "mode": "港鐵",
+      "duration_minutes": 10,
+      "distance_m": 2500,
+      "route_summary": "乘搭港鐵荃灣綫（旺角站至深水埗站）。"
+    },
+    {
+      "from_area": "深水埗",
+      "to_area": "旺角",
+      "mode": "港鐵",
+      "duration_minutes": 10,
+      "distance_m": 2500,
+      "route_summary": "乘搭港鐵荃灣綫（深水埗站至旺角站）。"
+    },
+    {
+      "from_area": "旺角",
+      "to_area": "銅鑼灣",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵荃灣綫轉港島綫（旺角站至銅鑼灣站）。"
+    },
+    {
+      "from_area": "銅鑼灣",
+      "to_area": "旺角",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵港島綫轉荃灣綫（銅鑼灣站至旺角站）。"
+    },
+    {
+      "from_area": "銅鑼灣",
+      "to_area": "油麻地",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵港島綫轉荃灣綫（銅鑼灣站至油麻地站）。"
+    },
+    {
+      "from_area": "油麻地",
+      "to_area": "銅鑼灣",
+      "mode": "港鐵",
+      "duration_minutes": 20,
+      "distance_m": 6000,
+      "route_summary": "乘搭港鐵荃灣綫轉港島綫（油麻地站至銅鑼灣站）。"
+    },
+    {
+      "from_area": "銅鑼灣",
+      "to_area": "深水埗",
+      "mode": "港鐵",
+      "duration_minutes": 25,
+      "distance_m": 8000,
+      "route_summary": "乘搭港鐵港島綫轉荃灣綫（銅鑼灣站至深水埗站）。"
+    },
+    {
+      "from_area": "深水埗",
+      "to_area": "銅鑼灣",
+      "mode": "港鐵",
+      "duration_minutes": 25,
+      "distance_m": 8000,
+      "route_summary": "乘搭港鐵荃灣綫轉港島綫（深水埗站至銅鑼灣站）。"
+    },
+    {
+      "from_area": "油麻地",
+      "to_area": "深水埗",
+      "mode": "步行",
+      "duration_minutes": 12,
+      "distance_m": 1000,
+      "route_summary": "沿彌敦道向北步行前往，沿途可欣賞街景。"
+    },
+    {
+      "from_area": "深水埗",
+      "to_area": "油麻地",
+      "mode": "步行",
+      "duration_minutes": 12,
+      "distance_m": 1000,
+      "route_summary": "沿彌敦道向南步行前往，沿途可欣賞街景。"
+    }
+  ]
+}

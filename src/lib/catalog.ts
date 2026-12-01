@@ -133,6 +133,46 @@ export interface RailOperator {
 }
 
 /* -------------------------------------------------------------------------- */
+/* 節慶活動                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export interface HkEvent {
+  event_id: string
+  name_zh: string
+  months: number[]
+  period_note: string
+  description: string
+  area: string
+  start_time: string
+  duration_minutes: number
+  source_name: string
+  source_url: string
+}
+
+export interface EventFile {
+  metadata: ContentMetadata
+  events: HkEvent[]
+}
+
+/* -------------------------------------------------------------------------- */
+/* 靜態交通規則                                                                */
+/* -------------------------------------------------------------------------- */
+
+export interface TransitRule {
+  from_area: string
+  to_area: string
+  mode: string
+  duration_minutes: number
+  distance_m: number
+  route_summary: string
+}
+
+export interface TransitRuleFile {
+  metadata: ContentMetadata
+  rules: TransitRule[]
+}
+
+/* -------------------------------------------------------------------------- */
 /* 檔案層                                                                      */
 /* -------------------------------------------------------------------------- */
 
