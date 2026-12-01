@@ -1,0 +1,146 @@
+{
+  "trip_id": "sample_hk_city_sightseeing_2d",
+  "format": "stop_based_segments",
+  "region": "HK",
+  "input_summary": {
+    "country": "香港",
+    "city": "中環／尖沙咀",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-02",
+    "pax": 2,
+    "has_child_elderly_or_mobility_need": false,
+    "budget_per_person_per_day_hkd": 800,
+    "travel_mode": "觀光遊（打卡遊）"
+  },
+  "days": [
+    {
+      "day_index": 1,
+      "date": "2026-12-01",
+      "day_label": "第 1 天",
+      "day_type": "standard",
+      "stop_count": 3,
+      "first_arrival_time": "09:30",
+      "day_notes": [],
+      "stops": [
+        {
+          "stop_index": 1,
+          "kind": "attraction",
+          "ref_id": "attraction_hk_central_central_market",
+          "name_zh": "中環街市",
+          "meal_type": null,
+          "is_theme_park": false,
+          "arrive_time": "09:30",
+          "leave_time": "10:30",
+          "note": "設升降機及無障礙洗手間；step_free／elderly_friendly／stroller_friendly 均為 true。",
+          "transit_to_next": {
+            "mode": "步行",
+            "duration_minutes": 8,
+            "distance_m": 550,
+            "route_summary": "以中環區內位置估算，直線距離約 550 米；實際步行路線含斜路及街道轉折，或有差異。",
+            "is_estimated": true,
+            "depart_time": "10:30",
+            "arrive_time": "10:38"
+          }
+        },
+        {
+          "stop_index": 2,
+          "kind": "attraction",
+          "ref_id": "attraction_hk_central_taikwun",
+          "name_zh": "大館",
+          "meal_type": null,
+          "is_theme_park": false,
+          "arrive_time": "10:38",
+          "leave_time": "12:38",
+          "note": "主要展廳設升降機；戶外廣場有斜路，stroller_friendly 未確認（null）；step_free／elderly_friendly 為 true。",
+          "transit_to_next": {
+            "mode": "步行",
+            "duration_minutes": 9,
+            "distance_m": 700,
+            "route_summary": "以中環區內位置估算，直線距離約 700 米；實際步行路線或有差異。",
+            "is_estimated": true,
+            "depart_time": "12:38",
+            "arrive_time": "12:47"
+          }
+        },
+        {
+          "stop_index": 3,
+          "kind": "restaurant",
+          "ref_id": "restaurant_hk_central_luk_yu_tea_house",
+          "name_zh": "陸羽茶室",
+          "meal_type": "午餐",
+          "is_theme_park": false,
+          "arrive_time": "12:47",
+          "leave_time": "13:47",
+          "note": "餐廳建議提前訂位（reservation_required: true）；accessibility 三項均為 null（未確認）；午餐人均 HKD 150–350。",
+          "transit_to_next": null
+        }
+      ]
+    },
+    {
+      "day_index": 2,
+      "date": "2026-12-02",
+      "day_label": "第 2 天",
+      "day_type": "standard",
+      "stop_count": 3,
+      "first_arrival_time": "09:30",
+      "day_notes": [],
+      "stops": [
+        {
+          "stop_index": 1,
+          "kind": "attraction",
+          "ref_id": "attraction_hk_tsim_sha_tsui_avenue_of_stars",
+          "name_zh": "星光大道",
+          "meal_type": null,
+          "is_theme_park": false,
+          "arrive_time": "09:30",
+          "leave_time": "10:15",
+          "note": "海濱步道平坦；step_free／elderly_friendly／stroller_friendly 均為 true。",
+          "transit_to_next": {
+            "mode": "步行",
+            "duration_minutes": 12,
+            "distance_m": 900,
+            "route_summary": "以尖沙咀海濱一帶位置估算，直線距離約 900 米；實際步行路線或有差異。",
+            "is_estimated": true,
+            "depart_time": "10:15",
+            "arrive_time": "10:27"
+          }
+        },
+        {
+          "stop_index": 2,
+          "kind": "attraction",
+          "ref_id": "attraction_hk_tsim_sha_tsui_hk_museum_of_art",
+          "name_zh": "香港藝術館",
+          "meal_type": null,
+          "is_theme_park": false,
+          "arrive_time": "10:27",
+          "leave_time": "11:57",
+          "note": "設升降機及無障礙洗手間；step_free／elderly_friendly／stroller_friendly 均為 true。",
+          "transit_to_next": {
+            "mode": "步行",
+            "duration_minutes": 10,
+            "distance_m": 750,
+            "route_summary": "以尖沙咀區內位置估算，直線距離約 750 米；實際步行路線或有差異。",
+            "is_estimated": true,
+            "depart_time": "11:57",
+            "arrive_time": "12:07"
+          }
+        },
+        {
+          "stop_index": 3,
+          "kind": "restaurant",
+          "ref_id": "restaurant_hk_tsim_sha_tsui_tsui_wah",
+          "name_zh": "翠華餐廳",
+          "meal_type": "午餐",
+          "is_theme_park": false,
+          "arrive_time": "12:07",
+          "leave_time": "13:07",
+          "note": "一般毋須訂位；三項無障礙欄位均為 true（實際按分店而異）；午餐人均 HKD 60–150。",
+          "transit_to_next": null
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-01T20:00:00+08:00",
+  "generation_mode": "static_rule_based_sample",
+  "disclaimer": "示例資料，僅供格式比較；未接入網站，不會在瀏覽時呼叫任何 API。"
+}

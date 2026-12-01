@@ -1,0 +1,137 @@
+{
+  "trip_id": "sample_hk_slow_travel_3d",
+  "format": "stop_based_segments",
+  "region": "HK",
+  "input_summary": {
+    "country": "香港",
+    "city": "大嶼山／旺角",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-07",
+    "pax": 4,
+    "has_child_elderly_or_mobility_need": true,
+    "budget_per_person_per_day_hkd": 600,
+    "travel_mode": "慢旅行"
+  },
+  "days": [
+    {
+      "day_index": 1,
+      "date": "2026-12-05",
+      "day_label": "第 1 天",
+      "day_type": "standard",
+      "stop_count": 2,
+      "first_arrival_time": "10:00",
+      "day_notes": [
+        "「大嶼山」暫未收錄於現有資料庫，本行程只使用「旺角」的景點與餐廳。",
+        "同行有幼童及長者；女人街的 stroller_friendly 為 false，已在停留點備註說明並提供替代建議。"
+      ],
+      "stops": [
+        {
+          "stop_index": 1,
+          "kind": "attraction",
+          "ref_id": "attraction_hk_mong_kok_ladies_market",
+          "name_zh": "女人街",
+          "meal_type": null,
+          "is_theme_park": false,
+          "arrive_time": "10:00",
+          "leave_time": "11:30",
+          "note": "慢旅行預留 90 分鐘（資料建議 60 分鐘，微調 +30 分鐘）。女人街為露天排檔，stroller_friendly=false（人流密集、攤檔佔路），嬰兒車較難通行；長者同行宜慢行。替代建議：朗豪坊室內商場（step_free／elderly_friendly／stroller_friendly 均為 true）。",
+          "transit_to_next": {
+            "mode": "步行",
+            "duration_minutes": 6,
+            "distance_m": 400,
+            "route_summary": "以旺角區內位置估算，直線距離約 400 米；實際步行路線或有差異。",
+            "is_estimated": true,
+            "depart_time": "11:30",
+            "arrive_time": "11:36"
+          }
+        },
+        {
+          "stop_index": 2,
+          "kind": "restaurant",
+          "ref_id": "restaurant_hk_mong_kok_tam_jai_sam_gor",
+          "name_zh": "譚仔三哥米線",
+          "meal_type": "午餐",
+          "is_theme_park": false,
+          "arrive_time": "11:36",
+          "leave_time": "12:36",
+          "note": "step_free／elderly_friendly／stroller_friendly 均為 true（品牌一般情況，實際按分店而異）；一般毋須訂位，4 人建議避開午市高峰。",
+          "transit_to_next": null
+        }
+      ]
+    },
+    {
+      "day_index": 2,
+      "date": "2026-12-06",
+      "day_label": "第 2 天",
+      "day_type": "standard",
+      "stop_count": 2,
+      "first_arrival_time": "10:00",
+      "day_notes": [
+        "花園街的 stroller_friendly 為 false，已在停留點備註說明並提供替代建議。"
+      ],
+      "stops": [
+        {
+          "stop_index": 1,
+          "kind": "attraction",
+          "ref_id": "attraction_hk_mong_kok_flower_market",
+          "name_zh": "花園街",
+          "meal_type": null,
+          "is_theme_park": false,
+          "arrive_time": "10:00",
+          "leave_time": "11:30",
+          "note": "慢旅行預留 90 分鐘（資料建議 60 分鐘，微調 +30 分鐘）。花園街排檔區通道狹窄，stroller_friendly=false；長者及嬰兒車宜改用朗豪坊室內商場（三項無障礙欄位均為 true）。",
+          "transit_to_next": {
+            "mode": "步行",
+            "duration_minutes": 6,
+            "distance_m": 450,
+            "route_summary": "以花園街與旺角區內位置估算，直線距離約 450 米；實際步行路線或有差異。",
+            "is_estimated": true,
+            "depart_time": "11:30",
+            "arrive_time": "11:36"
+          }
+        },
+        {
+          "stop_index": 2,
+          "kind": "restaurant",
+          "ref_id": "restaurant_hk_mong_kok_chrisly_cafe",
+          "name_zh": "華星冰室",
+          "meal_type": "午餐",
+          "is_theme_park": false,
+          "arrive_time": "11:36",
+          "leave_time": "12:36",
+          "note": "accessibility 三項均為 null（未確認）；建議出發前致電分店確認入口及座位安排。一般毋須訂位。",
+          "transit_to_next": null
+        }
+      ]
+    },
+    {
+      "day_index": 3,
+      "date": "2026-12-07",
+      "day_label": "第 3 天",
+      "day_type": "single_stop_day",
+      "stop_count": 1,
+      "first_arrival_time": "10:00",
+      "day_notes": [
+        "資料庫暫無主題樂園條目，此日用單停留日驗證規則；主題樂園規則待資料補齊。",
+        "輕鬆日只安排一個室內停留點，方便幼童與長者休息。"
+      ],
+      "stops": [
+        {
+          "stop_index": 1,
+          "kind": "attraction",
+          "ref_id": "attraction_hk_mong_kok_langham_place",
+          "name_zh": "朗豪坊",
+          "meal_type": null,
+          "is_theme_park": false,
+          "arrive_time": "10:00",
+          "leave_time": "11:30",
+          "note": "輕鬆日唯一停留點；商場設升降機及無障礙洗手間，step_free／elderly_friendly／stroller_friendly 均為 true；停留 90 分鐘與資料建議一致。",
+          "transit_to_next": null
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-01T20:00:00+08:00",
+  "generation_mode": "static_rule_based_sample",
+  "disclaimer": "示例資料，僅供格式比較；未接入網站，不會在瀏覽時呼叫任何 API。"
+}

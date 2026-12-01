@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>行程示例對照｜Format A vs Format B</title>
+<style>
+  :root {
+    --ink: #14232f;
+    --ink-soft: #344a58;
+    --muted: #5b6c77;
+    --bg: #f4f0e8;
+    --surface: #fffdf9;
+    --line: rgba(20, 35, 47, 0.14);
+    --teal: #0c2b32;
+    --teal-deep: #081d26;
+    --coral: #c2402b;
+    --coral-soft: #fbeae4;
+    --gold: #e9c17a;
+    --gold-soft: #f6e7c8;
+    --focus: #0f6f7a;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC",
+      "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  code { font-family: var(--mono); font-size: 0.94em; }
+
+  .top {
+    background:
+      radial-gradient(60% 90% at 100% 0%, rgba(227, 86, 63, 0.28), transparent 60%),
+      linear-gradient(135deg, #10343c 0%, var(--teal-deep) 100%);
+    color: #f8f0e2;
+    padding: 30px 24px 22px;
+  }
+
+  .top__inner { max-width: 1480px; margin: 0 auto; }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin-top: 8px;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .lead {
+    margin-top: 8px;
+    max-width: 62rem;
+    color: rgba(248, 240, 226, 0.78);
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .tabs, .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .tabs button {
+    padding: 8px 16px;
+    border: 1px solid rgba(248, 240, 226, 0.28);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(248, 240, 226, 0.82);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tabs button:hover { background: rgba(248, 240, 226, 0.12); }
+
+  .tabs button[aria-selected="true"] {
+    background: #f8f0e2;
+    border-color: #f8f0e2;
+    color: var(--teal-deep);
+  }
+
+  .seg {
+    padding: 3px;
+    border: 1px solid rgba(248, 240, 226, 0.24);
+    border-radius: 999px;
+  }
+
+  .seg button {
+    padding: 6px 13px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(248, 240, 226, 0.78);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .seg button.is-on { background: var(--gold); color: var(--teal-deep); }
+
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 22px 24px 40px; }
+
+  .summary {
+    display: grid;
+    gap: 8px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 8px 22px rgba(20, 35, 47, 0.05);
+    font-size: 13px;
+  }
+
+  .summary__row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+
+  .summary .k {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .summary .ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 7px 12px;
+    border-left: 3px solid #2f7d5b;
+    border-radius: 0 8px 8px 0;
+    background: #e8f3ec;
+    color: #1d5b40;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .summary .bad {
+    border-left-color: var(--coral);
+    background: var(--coral-soft);
+    color: #8d2c1c;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .grid.mode-a > [data-col="b"],
+  .grid.mode-b > [data-col="a"] { display: none; }
+
+  .grid.mode-a, .grid.mode-b { grid-template-columns: minmax(0, 1fr); }
+
+  .col {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 10px 28px rgba(20, 35, 47, 0.06);
+    overflow: hidden;
+  }
+
+  .col__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    background: #faf5ea;
+  }
+
+  .col__head h2 { font-size: 17px; letter-spacing: 0.06em; }
+
+  .col__head p {
+    margin-top: 1px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .pill {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(12, 43, 50, 0.08);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .col__body { padding: 16px 18px; }
+
+  .day {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  .day + .day { margin-top: 16px; }
+
+  .day__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .day__head h3 { font-size: 16px; letter-spacing: 0.04em; }
+
+  .day__date {
+    margin-left: 8px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .chip {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .chip--type {
+    border-color: transparent;
+    background: var(--gold-soft);
+    color: #7a5a1c;
+    font-weight: 700;
+  }
+
+  .notes {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-left: 3px solid var(--gold);
+    background: #fbf6ea;
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+
+  .notes li + li { margin-top: 4px; }
+
+  .a-cards {
+    display: grid;
+    gap: 18px;
+    margin-top: 6px;
+  }
+
+  .a-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  .a-card__top {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .a-card__time {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .a-card__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .a-card__title { font-weight: 700; }
+
+  .a-card__ref {
+    margin-top: 2px;
+    color: #7d8b94;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    word-break: break-all;
+  }
+
+  .a-card__note {
+    margin-top: 6px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .a-leg {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    background: #fbf6ea;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .a-leg__line { font-weight: 600; }
+
+  .a-leg__mode { color: #7a5a1c; font-weight: 700; }
+
+  .a-leg__route {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+
+  .a-leg__refs {
+    margin-top: 5px;
+    color: #8a949a;
+    font-family: var(--mono);
+    font-size: 10px;
+    word-break: break-all;
+  }
+
+  .badge {
+    flex: 0 0 auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .badge--attraction { background: var(--gold-soft); color: #7a5a1c; }
+  .badge--restaurant { background: var(--coral-soft); color: var(--coral); }
+  .badge--transit { background: #e2eef0; color: var(--focus); }
+
+  .meta { color: var(--muted); font-size: 12px; }
+
+  .stop__ref {
+    margin-top: 2px;
+    color: #7d8b94;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    word-break: break-all;
+  }
+
+  .stop__note {
+    margin-top: 5px;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  .leg__route {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+
+  .stop {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .stop:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+  .stop__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .stop__idx {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #f8f0e2;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .stop__time {
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .stop__meal {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  .leg {
+    margin-top: 9px;
+    padding: 8px 10px;
+    border-left: 3px solid var(--gold);
+    background: #fbf6ea;
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+
+  .leg__mode { font-weight: 700; color: #7a5a1c; }
+
+  .leg--end {
+    border-left-color: #c9d0d3;
+    background: #f4f4f1;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .raw { margin: 0 18px 18px; }
+
+  .raw summary {
+    cursor: pointer;
+    padding: 8px 0;
+    color: var(--focus);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .raw summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .raw pre {
+    max-height: 320px;
+    margin: 0;
+    padding: 12px 14px;
+    overflow: auto;
+    border-radius: 9px;
+    background: var(--teal-deep);
+    color: #e9e4d8;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.55;
+  }
+
+  .foot {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 24px 36px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .top { padding: 24px 16px 18px; }
+    .wrap, .foot { padding-left: 16px; padding-right: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tabs button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__inner">
+    <p class="eyebrow">Trip Spark · Static sample viewer</p>
+    <h1>行程建議格式對照</h1>
+    <p class="lead">
+      同一場景、同一份停留點與交通內容，左邊是 Format A（時間線事件流），右邊是 Format B（停留點分段）。
+      純靜態檔案檢視，未接入網站，不會呼叫任何 API。
+    </p>
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="選擇場景" id="tabs"></div>
+      <div class="seg" role="group" aria-label="檢視模式">
+        <button type="button" data-layout="split" class="is-on">並排</button>
+        <button type="button" data-layout="a">只看 A</button>
+        <button type="button" data-layout="b">只看 B</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="summary" id="summary" aria-live="polite"></section>
+
+  <div class="grid mode-split" id="grid">
+    <section class="col" data-col="a" aria-labelledby="title-a">
+      <div class="col__head">
+        <div>
+          <h2 id="title-a">Format A</h2>
+          <p>timeline_event_stream</p>
+        </div>
+        <span class="pill">events 攤平</span>
+      </div>
+      <div class="col__body" id="col-a"></div>
+      <details class="raw">
+        <summary>展開原始 JSON（Format A）</summary>
+        <pre id="raw-a"></pre>
+      </details>
+    </section>
+
+    <section class="col" data-col="b" aria-labelledby="title-b">
+      <div class="col__head">
+        <div>
+          <h2 id="title-b">Format B</h2>
+          <p>stop_based_segments</p>
+        </div>
+        <span class="pill">stops 嵌套</span>
+      </div>
+      <div class="col__body" id="col-b"></div>
+      <details class="raw">
+        <summary>展開原始 JSON（Format B）</summary>
+        <pre id="raw-b"></pre>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  示例檔案：data/hk/sample_itineraries/ · 生成時間 <span id="generated"></span> ·
+  A／B 由同一份行程資料產生，只改變封裝方式。
+</footer>
+
+<script id="data" type="application/json">{"generated_at":"2026-12-01T20:00:00+08:00","scenarios":[{"id":"s1","label":"場景 1 · 兩日市區觀光","a":{"trip_id":"sample_hk_city_sightseeing_2d","format":"timeline_event_stream","region":"HK","input_summary":{"country":"香港","city":"中環／尖沙咀","start_date":"2026-12-01","end_date":"2026-12-02","pax":2,"has_child_elderly_or_mobility_need":false,"budget_per_person_per_day_hkd":800,"travel_mode":"觀光遊（打卡遊）"},"days":[{"day_index":1,"date":"2026-12-01","day_label":"第 1 天","day_type":"standard","stop_count":3,"first_arrival_time":"09:30","day_notes":[],"events":[{"event_id":"d1_e1","type":"attraction","start_time":"09:30","end_time":"10:30","ref_id":"attraction_hk_central_central_market","name_zh":"中環街市","note":"設升降機及無障礙洗手間；step_free／elderly_friendly／stroller_friendly 均為 true。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false},{"event_id":"d1_e2","type":"transit","start_time":"10:30","end_time":"10:38","ref_id":null,"name_zh":null,"note":"","from_ref_id":"attraction_hk_central_central_market","to_ref_id":"attraction_hk_central_taikwun","mode":"步行","duration_minutes":8,"distance_m":550,"route_summary":"以中環區內位置估算，直線距離約 550 米；實際步行路線含斜路及街道轉折，或有差異。","is_estimated":true,"is_theme_park":false},{"event_id":"d1_e3","type":"attraction","start_time":"10:38","end_time":"12:38","ref_id":"attraction_hk_central_taikwun","name_zh":"大館","note":"主要展廳設升降機；戶外廣場有斜路，stroller_friendly 未確認（null）；step_free／elderly_friendly 為 true。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false},{"event_id":"d1_e4","type":"transit","start_time":"12:38","end_time":"12:47","ref_id":null,"name_zh":null,"note":"","from_ref_id":"attraction_hk_central_taikwun","to_ref_id":"restaurant_hk_central_luk_yu_tea_house","mode":"步行","duration_minutes":9,"distance_m":700,"route_summary":"以中環區內位置估算，直線距離約 700 米；實際步行路線或有差異。","is_estimated":true,"is_theme_park":false},{"event_id":"d1_e5","type":"restaurant","start_time":"12:47","end_time":"13:47","ref_id":"restaurant_hk_central_luk_yu_tea_house","name_zh":"陸羽茶室","note":"餐廳建議提前訂位（reservation_required: true）；accessibility 三項均為 null（未確認）；午餐人均 HKD 150–350。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false}]},{"day_index":2,"date":"2026-12-02","day_label":"第 2 天","day_type":"standard","stop_count":3,"first_arrival_time":"09:30","day_notes":[],"events":[{"event_id":"d2_e1","type":"attraction","start_time":"09:30","end_time":"10:15","ref_id":"attraction_hk_tsim_sha_tsui_avenue_of_stars","name_zh":"星光大道","note":"海濱步道平坦；step_free／elderly_friendly／stroller_friendly 均為 true。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false},{"event_id":"d2_e2","type":"transit","start_time":"10:15","end_time":"10:27","ref_id":null,"name_zh":null,"note":"","from_ref_id":"attraction_hk_tsim_sha_tsui_avenue_of_stars","to_ref_id":"attraction_hk_tsim_sha_tsui_hk_museum_of_art","mode":"步行","duration_minutes":12,"distance_m":900,"route_summary":"以尖沙咀海濱一帶位置估算，直線距離約 900 米；實際步行路線或有差異。","is_estimated":true,"is_theme_park":false},{"event_id":"d2_e3","type":"attraction","start_time":"10:27","end_time":"11:57","ref_id":"attraction_hk_tsim_sha_tsui_hk_museum_of_art","name_zh":"香港藝術館","note":"設升降機及無障礙洗手間；step_free／elderly_friendly／stroller_friendly 均為 true。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false},{"event_id":"d2_e4","type":"transit","start_time":"11:57","end_time":"12:07","ref_id":null,"name_zh":null,"note":"","from_ref_id":"attraction_hk_tsim_sha_tsui_hk_museum_of_art","to_ref_id":"restaurant_hk_tsim_sha_tsui_tsui_wah","mode":"步行","duration_minutes":10,"distance_m":750,"route_summary":"以尖沙咀區內位置估算，直線距離約 750 米；實際步行路線或有差異。","is_estimated":true,"is_theme_park":false},{"event_id":"d2_e5","type":"restaurant","start_time":"12:07","end_time":"13:07","ref_id":"restaurant_hk_tsim_sha_tsui_tsui_wah","name_zh":"翠華餐廳","note":"一般毋須訂位；三項無障礙欄位均為 true（實際按分店而異）；午餐人均 HKD 60–150。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false}]}],"generated_at":"2026-12-01T20:00:00+08:00","generation_mode":"static_rule_based_sample","disclaimer":"示例資料，僅供格式比較；未接入網站，不會在瀏覽時呼叫任何 API。"},"b":{"trip_id":"sample_hk_city_sightseeing_2d","format":"stop_based_segments","region":"HK","input_summary":{"country":"香港","city":"中環／尖沙咀","start_date":"2026-12-01","end_date":"2026-12-02","pax":2,"has_child_elderly_or_mobility_need":false,"budget_per_person_per_day_hkd":800,"travel_mode":"觀光遊（打卡遊）"},"days":[{"day_index":1,"date":"2026-12-01","day_label":"第 1 天","day_type":"standard","stop_count":3,"first_arrival_time":"09:30","day_notes":[],"stops":[{"stop_index":1,"kind":"attraction","ref_id":"attraction_hk_central_central_market","name_zh":"中環街市","meal_type":null,"is_theme_park":false,"arrive_time":"09:30","leave_time":"10:30","note":"設升降機及無障礙洗手間；step_free／elderly_friendly／stroller_friendly 均為 true。","transit_to_next":{"mode":"步行","duration_minutes":8,"distance_m":550,"route_summary":"以中環區內位置估算，直線距離約 550 米；實際步行路線含斜路及街道轉折，或有差異。","is_estimated":true,"depart_time":"10:30","arrive_time":"10:38"}},{"stop_index":2,"kind":"attraction","ref_id":"attraction_hk_central_taikwun","name_zh":"大館","meal_type":null,"is_theme_park":false,"arrive_time":"10:38","leave_time":"12:38","note":"主要展廳設升降機；戶外廣場有斜路，stroller_friendly 未確認（null）；step_free／elderly_friendly 為 true。","transit_to_next":{"mode":"步行","duration_minutes":9,"distance_m":700,"route_summary":"以中環區內位置估算，直線距離約 700 米；實際步行路線或有差異。","is_estimated":true,"depart_time":"12:38","arrive_time":"12:47"}},{"stop_index":3,"kind":"restaurant","ref_id":"restaurant_hk_central_luk_yu_tea_house","name_zh":"陸羽茶室","meal_type":"午餐","is_theme_park":false,"arrive_time":"12:47","leave_time":"13:47","note":"餐廳建議提前訂位（reservation_required: true）；accessibility 三項均為 null（未確認）；午餐人均 HKD 150–350。","transit_to_next":null}]},{"day_index":2,"date":"2026-12-02","day_label":"第 2 天","day_type":"standard","stop_count":3,"first_arrival_time":"09:30","day_notes":[],"stops":[{"stop_index":1,"kind":"attraction","ref_id":"attraction_hk_tsim_sha_tsui_avenue_of_stars","name_zh":"星光大道","meal_type":null,"is_theme_park":false,"arrive_time":"09:30","leave_time":"10:15","note":"海濱步道平坦；step_free／elderly_friendly／stroller_friendly 均為 true。","transit_to_next":{"mode":"步行","duration_minutes":12,"distance_m":900,"route_summary":"以尖沙咀海濱一帶位置估算，直線距離約 900 米；實際步行路線或有差異。","is_estimated":true,"depart_time":"10:15","arrive_time":"10:27"}},{"stop_index":2,"kind":"attraction","ref_id":"attraction_hk_tsim_sha_tsui_hk_museum_of_art","name_zh":"香港藝術館","meal_type":null,"is_theme_park":false,"arrive_time":"10:27","leave_time":"11:57","note":"設升降機及無障礙洗手間；step_free／elderly_friendly／stroller_friendly 均為 true。","transit_to_next":{"mode":"步行","duration_minutes":10,"distance_m":750,"route_summary":"以尖沙咀區內位置估算，直線距離約 750 米；實際步行路線或有差異。","is_estimated":true,"depart_time":"11:57","arrive_time":"12:07"}},{"stop_index":3,"kind":"restaurant","ref_id":"restaurant_hk_tsim_sha_tsui_tsui_wah","name_zh":"翠華餐廳","meal_type":"午餐","is_theme_park":false,"arrive_time":"12:07","leave_time":"13:07","note":"一般毋須訂位；三項無障礙欄位均為 true（實際按分店而異）；午餐人均 HKD 60–150。","transit_to_next":null}]}],"generated_at":"2026-12-01T20:00:00+08:00","generation_mode":"static_rule_based_sample","disclaimer":"示例資料，僅供格式比較；未接入網站，不會在瀏覽時呼叫任何 API。"},"check":{"ok":true,"day_total":2,"stop_total":6,"transit_total":4}},{"id":"s2","label":"場景 2 · 三日慢旅行","a":{"trip_id":"sample_hk_slow_travel_3d","format":"timeline_event_stream","region":"HK","input_summary":{"country":"香港","city":"大嶼山／旺角","start_date":"2026-12-05","end_date":"2026-12-07","pax":4,"has_child_elderly_or_mobility_need":true,"budget_per_person_per_day_hkd":600,"travel_mode":"慢旅行"},"days":[{"day_index":1,"date":"2026-12-05","day_label":"第 1 天","day_type":"standard","stop_count":2,"first_arrival_time":"10:00","day_notes":["「大嶼山」暫未收錄於現有資料庫，本行程只使用「旺角」的景點與餐廳。","同行有幼童及長者；女人街的 stroller_friendly 為 false，已在停留點備註說明並提供替代建議。"],"events":[{"event_id":"d1_e1","type":"attraction","start_time":"10:00","end_time":"11:30","ref_id":"attraction_hk_mong_kok_ladies_market","name_zh":"女人街","note":"慢旅行預留 90 分鐘（資料建議 60 分鐘，微調 +30 分鐘）。女人街為露天排檔，stroller_friendly=false（人流密集、攤檔佔路），嬰兒車較難通行；長者同行宜慢行。替代建議：朗豪坊室內商場（step_free／elderly_friendly／stroller_friendly 均為 true）。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false},{"event_id":"d1_e2","type":"transit","start_time":"11:30","end_time":"11:36","ref_id":null,"name_zh":null,"note":"","from_ref_id":"attraction_hk_mong_kok_ladies_market","to_ref_id":"restaurant_hk_mong_kok_tam_jai_sam_gor","mode":"步行","duration_minutes":6,"distance_m":400,"route_summary":"以旺角區內位置估算，直線距離約 400 米；實際步行路線或有差異。","is_estimated":true,"is_theme_park":false},{"event_id":"d1_e3","type":"restaurant","start_time":"11:36","end_time":"12:36","ref_id":"restaurant_hk_mong_kok_tam_jai_sam_gor","name_zh":"譚仔三哥米線","note":"step_free／elderly_friendly／stroller_friendly 均為 true（品牌一般情況，實際按分店而異）；一般毋須訂位，4 人建議避開午市高峰。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false}]},{"day_index":2,"date":"2026-12-06","day_label":"第 2 天","day_type":"standard","stop_count":2,"first_arrival_time":"10:00","day_notes":["花園街的 stroller_friendly 為 false，已在停留點備註說明並提供替代建議。"],"events":[{"event_id":"d2_e1","type":"attraction","start_time":"10:00","end_time":"11:30","ref_id":"attraction_hk_mong_kok_flower_market","name_zh":"花園街","note":"慢旅行預留 90 分鐘（資料建議 60 分鐘，微調 +30 分鐘）。花園街排檔區通道狹窄，stroller_friendly=false；長者及嬰兒車宜改用朗豪坊室內商場（三項無障礙欄位均為 true）。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false},{"event_id":"d2_e2","type":"transit","start_time":"11:30","end_time":"11:36","ref_id":null,"name_zh":null,"note":"","from_ref_id":"attraction_hk_mong_kok_flower_market","to_ref_id":"restaurant_hk_mong_kok_chrisly_cafe","mode":"步行","duration_minutes":6,"distance_m":450,"route_summary":"以花園街與旺角區內位置估算，直線距離約 450 米；實際步行路線或有差異。","is_estimated":true,"is_theme_park":false},{"event_id":"d2_e3","type":"restaurant","start_time":"11:36","end_time":"12:36","ref_id":"restaurant_hk_mong_kok_chrisly_cafe","name_zh":"華星冰室","note":"accessibility 三項均為 null（未確認）；建議出發前致電分店確認入口及座位安排。一般毋須訂位。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false}]},{"day_index":3,"date":"2026-12-07","day_label":"第 3 天","day_type":"single_stop_day","stop_count":1,"first_arrival_time":"10:00","day_notes":["資料庫暫無主題樂園條目，此日用單停留日驗證規則；主題樂園規則待資料補齊。","輕鬆日只安排一個室內停留點，方便幼童與長者休息。"],"events":[{"event_id":"d3_e1","type":"attraction","start_time":"10:00","end_time":"11:30","ref_id":"attraction_hk_mong_kok_langham_place","name_zh":"朗豪坊","note":"輕鬆日唯一停留點；商場設升降機及無障礙洗手間，step_free／elderly_friendly／stroller_friendly 均為 true；停留 90 分鐘與資料建議一致。","from_ref_id":null,"to_ref_id":null,"mode":null,"duration_minutes":null,"distance_m":null,"route_summary":null,"is_estimated":false,"is_theme_park":false}]}],"generated_at":"2026-12-01T20:00:00+08:00","generation_mode":"static_rule_based_sample","disclaimer":"示例資料，僅供格式比較；未接入網站，不會在瀏覽時呼叫任何 API。"},"b":{"trip_id":"sample_hk_slow_travel_3d","format":"stop_based_segments","region":"HK","input_summary":{"country":"香港","city":"大嶼山／旺角","start_date":"2026-12-05","end_date":"2026-12-07","pax":4,"has_child_elderly_or_mobility_need":true,"budget_per_person_per_day_hkd":600,"travel_mode":"慢旅行"},"days":[{"day_index":1,"date":"2026-12-05","day_label":"第 1 天","day_type":"standard","stop_count":2,"first_arrival_time":"10:00","day_notes":["「大嶼山」暫未收錄於現有資料庫，本行程只使用「旺角」的景點與餐廳。","同行有幼童及長者；女人街的 stroller_friendly 為 false，已在停留點備註說明並提供替代建議。"],"stops":[{"stop_index":1,"kind":"attraction","ref_id":"attraction_hk_mong_kok_ladies_market","name_zh":"女人街","meal_type":null,"is_theme_park":false,"arrive_time":"10:00","leave_time":"11:30","note":"慢旅行預留 90 分鐘（資料建議 60 分鐘，微調 +30 分鐘）。女人街為露天排檔，stroller_friendly=false（人流密集、攤檔佔路），嬰兒車較難通行；長者同行宜慢行。替代建議：朗豪坊室內商場（step_free／elderly_friendly／stroller_friendly 均為 true）。","transit_to_next":{"mode":"步行","duration_minutes":6,"distance_m":400,"route_summary":"以旺角區內位置估算，直線距離約 400 米；實際步行路線或有差異。","is_estimated":true,"depart_time":"11:30","arrive_time":"11:36"}},{"stop_index":2,"kind":"restaurant","ref_id":"restaurant_hk_mong_kok_tam_jai_sam_gor","name_zh":"譚仔三哥米線","meal_type":"午餐","is_theme_park":false,"arrive_time":"11:36","leave_time":"12:36","note":"step_free／elderly_friendly／stroller_friendly 均為 true（品牌一般情況，實際按分店而異）；一般毋須訂位，4 人建議避開午市高峰。","transit_to_next":null}]},{"day_index":2,"date":"2026-12-06","day_label":"第 2 天","day_type":"standard","stop_count":2,"first_arrival_time":"10:00","day_notes":["花園街的 stroller_friendly 為 false，已在停留點備註說明並提供替代建議。"],"stops":[{"stop_index":1,"kind":"attraction","ref_id":"attraction_hk_mong_kok_flower_market","name_zh":"花園街","meal_type":null,"is_theme_park":false,"arrive_time":"10:00","leave_time":"11:30","note":"慢旅行預留 90 分鐘（資料建議 60 分鐘，微調 +30 分鐘）。花園街排檔區通道狹窄，stroller_friendly=false；長者及嬰兒車宜改用朗豪坊室內商場（三項無障礙欄位均為 true）。","transit_to_next":{"mode":"步行","duration_minutes":6,"distance_m":450,"route_summary":"以花園街與旺角區內位置估算，直線距離約 450 米；實際步行路線或有差異。","is_estimated":true,"depart_time":"11:30","arrive_time":"11:36"}},{"stop_index":2,"kind":"restaurant","ref_id":"restaurant_hk_mong_kok_chrisly_cafe","name_zh":"華星冰室","meal_type":"午餐","is_theme_park":false,"arrive_time":"11:36","leave_time":"12:36","note":"accessibility 三項均為 null（未確認）；建議出發前致電分店確認入口及座位安排。一般毋須訂位。","transit_to_next":null}]},{"day_index":3,"date":"2026-12-07","day_label":"第 3 天","day_type":"single_stop_day","stop_count":1,"first_arrival_time":"10:00","day_notes":["資料庫暫無主題樂園條目，此日用單停留日驗證規則；主題樂園規則待資料補齊。","輕鬆日只安排一個室內停留點，方便幼童與長者休息。"],"stops":[{"stop_index":1,"kind":"attraction","ref_id":"attraction_hk_mong_kok_langham_place","name_zh":"朗豪坊","meal_type":null,"is_theme_park":false,"arrive_time":"10:00","leave_time":"11:30","note":"輕鬆日唯一停留點；商場設升降機及無障礙洗手間，step_free／elderly_friendly／stroller_friendly 均為 true；停留 90 分鐘與資料建議一致。","transit_to_next":null}]}],"generated_at":"2026-12-01T20:00:00+08:00","generation_mode":"static_rule_based_sample","disclaimer":"示例資料，僅供格式比較；未接入網站，不會在瀏覽時呼叫任何 API。"},"check":{"ok":true,"day_total":3,"stop_total":5,"transit_total":2}}]}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('data').textContent)
+  const state = { scenario: 0, layout: 'split' }
+
+  const $ = (selector) => document.querySelector(selector)
+  const esc = (value) =>
+    String(value).replace(/[&<>"']/g, (character) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character],
+    )
+
+  const tabs = $('#tabs')
+  DATA.scenarios.forEach((scenario, index) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = scenario.label
+    button.setAttribute('role', 'tab')
+    button.addEventListener('click', () => {
+      state.scenario = index
+      if (location.hash !== '#' + scenario.id) {
+        history.replaceState(null, '', '#' + scenario.id)
+      }
+      render()
+    })
+    tabs.appendChild(button)
+  })
+
+  document.querySelectorAll('.seg button').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.layout = button.dataset.layout
+      document.querySelectorAll('.seg button').forEach((item) => {
+        item.classList.toggle('is-on', item === button)
+      })
+      render()
+    })
+  })
+
+  const typeLabel = { attraction: '景點', restaurant: '餐廳' }
+
+  const renderNotes = (notes) =>
+    notes && notes.length > 0
+      ? '<ul class="notes">' + notes.map((note) => '<li>' + esc(note) + '</li>').join('') + '</ul>'
+      : ''
+
+  const dayHead = (day) =>
+    '<div class="day__head">' +
+    '<h3>' + esc(day.day_label) + '<span class="day__date">' + esc(day.date) + '</span></h3>' +
+    '<div class="chips">' +
+    '<span class="chip chip--type">' + esc(day.day_type) + '</span>' +
+    '<span class="chip">' + day.stop_count + ' 個停留點</span>' +
+    '<span class="chip">首站 ' + esc(day.first_arrival_time) + '</span>' +
+    '</div></div>'
+
+  const groupADay = (day) => {
+    const groups = []
+    let index = 0
+    while (index < day.events.length) {
+      const event = day.events[index]
+      if (event.type === 'transit') {
+        /* 沒有前導活動的 transit：不單獨成卡。 */
+        index += 1
+        continue
+      }
+      let transit = null
+      const next = day.events[index + 1]
+      if (next && next.type === 'transit') {
+        transit = next
+        index += 1
+      }
+      groups.push({ activity: event, transit })
+      index += 1
+    }
+    return groups
+  }
+
+  const renderACard = (group) => {
+    const { activity, transit } = group
+    const leg = transit
+      ? '<div class="a-leg">' +
+        '<div class="a-leg__line">' +
+        '<span class="a-leg__mode">↓ ' + esc(transit.mode) + '</span> ' +
+        transit.duration_minutes + ' 分鐘 · ' + transit.distance_m + ' 米 · 估算（' +
+        esc(transit.start_time) + ' → ' + esc(transit.end_time) + '）' +
+        '</div>' +
+        '<div class="a-leg__route">' + esc(transit.route_summary) + '</div>' +
+        '<div class="a-leg__refs">' + esc(transit.from_ref_id) + ' → ' + esc(transit.to_ref_id) + '</div>' +
+        '</div>'
+      : ''
+
+    return (
+      '<li class="a-card">' +
+      '<div class="a-card__top">' +
+      '<div class="a-card__time">' + esc(activity.start_time) + '<br>' + esc(activity.end_time) + '</div>' +
+      '<div class="a-card__body">' +
+      '<div class="a-card__line">' +
+      '<span class="badge badge--' + esc(activity.type) + '">' + (typeLabel[activity.type] || esc(activity.type)) + '</span>' +
+      '<strong class="a-card__title">' + esc(activity.name_zh) + '</strong>' +
+      '</div>' +
+      '<div class="a-card__ref">' + esc(activity.ref_id) + '</div>' +
+      '<div class="a-card__note">' + esc(activity.note) + '</div>' +
+      leg +
+      '</div></div></li>'
+    )
+  }
+
+  const renderADay = (day) =>
+    '<article class="day">' +
+    dayHead(day) +
+    renderNotes(day.day_notes) +
+    '<ol class="a-cards">' + groupADay(day).map(renderACard).join('') + '</ol>' +
+    '</article>'
+
+  const renderBStop = (stop) => {
+    const transit = stop.transit_to_next
+    const leg = transit
+      ? '<div class="leg">' +
+        '<span class="leg__mode">↓ ' + esc(transit.mode) + '</span> ' +
+        transit.duration_minutes + ' 分鐘 · ' + transit.distance_m + ' 米 ' +
+        '（' + esc(transit.depart_time) + ' → ' + esc(transit.arrive_time) + '）' +
+        '<div class="leg__route">' + esc(transit.route_summary) + '</div>' +
+        '</div>'
+      : '<div class="leg leg--end">↓ 行程結束（transit_to_next: null）</div>'
+
+    return (
+      '<li class="stop stop--' + esc(stop.kind) + '">' +
+      '<div class="stop__head">' +
+      '<span class="stop__idx">' + stop.stop_index + '</span>' +
+      '<span class="badge badge--' + esc(stop.kind) + '">' + (typeLabel[stop.kind] || esc(stop.kind)) + '</span>' +
+      '<strong>' + esc(stop.name_zh) + '</strong>' +
+      '<span class="stop__time">' + esc(stop.arrive_time) + '–' + esc(stop.leave_time) + '</span>' +
+      '</div>' +
+      (stop.meal_type ? '<div class="stop__meal">餐段：' + esc(stop.meal_type) + '</div>' : '') +
+      '<div class="stop__ref">' + esc(stop.ref_id) + '</div>' +
+      '<div class="stop__note">' + esc(stop.note) + '</div>' +
+      leg +
+      '</li>'
+    )
+  }
+
+  const renderBDay = (day) =>
+    '<article class="day">' +
+    dayHead(day) +
+    renderNotes(day.day_notes) +
+    '<ol class="stoplist">' + day.stops.map(renderBStop).join('') + '</ol>' +
+    '</article>'
+
+  const inputLine = (summary) => {
+    const support = summary.has_child_elderly_or_mobility_need ? '有（幼童／長者／行動不便）' : '無'
+    return [
+      '香港',
+      summary.city,
+      summary.start_date + ' → ' + summary.end_date,
+      summary.pax + ' 人',
+      'HKD ' + summary.budget_per_person_per_day_hkd + '／人／日',
+      summary.travel_mode,
+      '同行需要：' + support,
+    ].join('｜')
+  }
+
+  const renderSummary = (scenario) => {
+    const check = scenario.check
+    const badge = check.ok
+      ? '<div class="ok">✓ A/B 內容一致：' + check.day_total + ' 天、' + check.stop_total +
+        ' 個停留點、' + check.transit_total + ' 段交通；順序、時間與備註相同。</div>'
+      : '<div class="ok bad">⚠ A/B 內容有差異（請查看原始 JSON）</div>'
+    $('#summary').innerHTML =
+      '<div class="summary__row"><span class="k">場景</span>' + esc(scenario.label) + '</div>' +
+      '<div class="summary__row"><span class="k">輸入</span>' + esc(inputLine(scenario.a.input_summary)) + '</div>' +
+      '<div class="summary__row"><span class="k">格式</span>Format A：<code>timeline_event_stream</code>　·　' +
+      'Format B：<code>stop_based_segments</code></div>' +
+      badge
+  }
+
+  const render = () => {
+    const scenario = DATA.scenarios[state.scenario] || DATA.scenarios[0]
+
+    tabs.querySelectorAll('button').forEach((button, index) => {
+      button.setAttribute('aria-selected', String(index === state.scenario))
+    })
+
+    const grid = $('#grid')
+    grid.className = 'grid mode-' + state.layout
+
+    renderSummary(scenario)
+
+    $('#col-a').innerHTML = scenario.a.days.map(renderADay).join('')
+    $('#col-b').innerHTML = scenario.b.days.map(renderBDay).join('')
+    $('#raw-a').textContent = JSON.stringify(scenario.a, null, 2)
+    $('#raw-b').textContent = JSON.stringify(scenario.b, null, 2)
+    $('#generated').textContent = DATA.generated_at
+  }
+
+  const hash = location.hash.replace('#', '')
+  const initial = DATA.scenarios.findIndex((scenario) => scenario.id === hash)
+  state.scenario = initial >= 0 ? initial : 0
+  render()
+})()
+</script>
+</body>
+</html>
