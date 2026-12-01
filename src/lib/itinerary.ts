@@ -400,7 +400,13 @@ function stopNote(
     if (restaurant.reservation_required) parts.push('建議提前訂位')
   }
   parts.push(accessibilitySummary(item.accessibility))
-  if (reused) parts.push('由於行程天數較多，此景點為再次安排')
+  if (reused) {
+    parts.push(
+      kind === 'attraction'
+        ? '由於行程天數較多，此景點為再次安排'
+        : '由於行程天數較多，此餐廳為再次安排',
+    )
+  }
   return `${parts.join('；')}。`
 }
 
