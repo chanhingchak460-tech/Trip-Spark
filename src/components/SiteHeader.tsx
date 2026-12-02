@@ -4,6 +4,8 @@ import { ADVICE_ITEMS, BRAND, NAV_ITEMS } from '../data/options'
 import { RAIL_COUNTRIES } from '../data/rail'
 import type { ComprehensiveMap, RailMap, RailOperator } from '../lib/catalog'
 import { scrollToId } from '../lib/planner'
+import { MapPreviewModal } from './MapPreviewModal'
+import type { MapPreviewData } from './MapPreviewModal'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './SiteHeader.css'
 
@@ -19,61 +21,90 @@ function railMapHref(map: { map_url: string }): string {
   return `${import.meta.env.BASE_URL}${map.map_url}`
 }
 
-function RailMapCard({ map }: { map: RailMap }) {
-  const label =
-    map.map_type === 'pdf' ? '開啟 PDF' : map.map_type === 'image' ? '開啟圖片' : '開啟互動路線圖'
+function toMapPreview(map: RailMap): MapPreviewData {
+  const localImage = map.image?.src
+    ? `${import.meta.env.BASE_URL}${map.image.src}`
+    : null
+  return {
+    id: map.map_id,
+    name: map.map_name_zh,
+    type: map.map_type,
+    displayUrl: localImage ?? railMapHref(map),
+    openUrl: railMapHref(map),
+    sourceName: map.source_name,
+    sourceUrl: map.source_url,
+    note: map.notes || undefined,
+  }
+}
+
+function RailMapCard({
+  map,
+  onPreview,
+}: {
+  map: RailMap
+  onPreview: (data: MapPreviewData) => void
+}) {
   return (
     <li className="rail-map">
-      <div className="rail-map__head">
-        <span className={`rail-map__type rail-map__type--${map.map_type}`}>
-          {map.map_type === 'pdf' ? 'PDF' : map.map_type === 'image' ? '圖片' : '互動'}
+      <button
+        type="button"
+        className="rail-map__button"
+        onClick={() => onPreview(toMapPreview(map))}
+        aria-haspopup="dialog"
+      >
+        <span className="rail-map__head">
+          <span className={`rail-map__type rail-map__type--${map.map_type}`}>
+            {map.map_type === 'pdf' ? 'PDF' : map.map_type === 'image' ? '圖片' : '互動'}
+          </span>
+          <span className="rail-map__source">{map.source_name}</span>
         </span>
-        <span className="rail-map__source">{map.source_name}</span>
-      </div>
-      <p className="rail-map__title">{map.map_name_zh}</p>
-      <div className="rail-map__links">
-        <a
-          className="rail-map__link"
-          href={railMapHref(map)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {label} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+        <span className="rail-map__title">{map.map_name_zh}</span>
+        <span className="rail-map__open">預覽路線圖 ↗</span>
+      </button>
     </li>
   )
 }
 
-function mapTypeLabel(mapType: RailMap['map_type']): string {
-  return mapType === 'pdf' ? '開啟 PDF' : mapType === 'image' ? '開啟圖片' : '開啟互動路線圖'
+function toComprehensivePreview(
+  map: ComprehensiveMap,
+  regionName: string,
+): MapPreviewData {
+  return {
+    id: `comprehensive_${regionName}`,
+    name: `${regionName}綜合路線圖`,
+    type: map.map_type,
+    displayUrl: railMapHref(map),
+    openUrl: railMapHref(map),
+    sourceName: map.source_name,
+    note: map.notes || undefined,
+  }
 }
 
 function ComprehensiveMapCard({
   map,
   regionName,
+  onPreview,
 }: {
   map: ComprehensiveMap
   regionName: string
+  onPreview: (data: MapPreviewData) => void
 }) {
   return (
     <div className="rail-map rail-map--comprehensive">
-      <div className="rail-map__head">
-        <span className="rail-map__type rail-map__type--image">綜合圖</span>
-        <span className="rail-map__source">{map.source_name}</span>
-      </div>
-      <p className="rail-map__title">{regionName}綜合路線圖</p>
-      {map.notes && <p className="rail-map__note">{map.notes}</p>}
-      <div className="rail-map__links">
-        <a
-          className="rail-map__link"
-          href={railMapHref(map)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {mapTypeLabel(map.map_type)} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <button
+        type="button"
+        className="rail-map__button"
+        onClick={() => onPreview(toComprehensivePreview(map, regionName))}
+        aria-haspopup="dialog"
+      >
+        <span className="rail-map__head">
+          <span className="rail-map__type rail-map__type--image">綜合圖</span>
+          <span className="rail-map__source">{map.source_name}</span>
+        </span>
+        <span className="rail-map__title">{regionName}綜合路線圖</span>
+        {map.notes && <span className="rail-map__note">{map.notes}</span>}
+        <span className="rail-map__open">預覽綜合圖 ↗</span>
+      </button>
     </div>
   )
 }
@@ -94,6 +125,7 @@ export function SiteHeader() {
   })
   const [expandedRegions, setExpandedRegions] = useState<Set<string>>(new Set())
   const [expandedOperators, setExpandedOperators] = useState<Set<string>>(new Set())
+  const [previewMap, setPreviewMap] = useState<MapPreviewData | null>(null)
 
   const headerRef = useRef<HTMLElement | null>(null)
   const triggerRefs = useRef<Record<MenuKey, HTMLButtonElement | null>>({
@@ -294,6 +326,7 @@ export function SiteHeader() {
     countryId: string,
     regionId: string,
     operators: RailOperator[],
+    onPreview: (data: MapPreviewData) => void,
   ) => (
     <ul className="rail-list">
       {operators.map((operator) => {
@@ -327,7 +360,11 @@ export function SiteHeader() {
                 {operator.maps.length > 0 ? (
                   <ul className="rail-maps">
                     {operator.maps.map((map) => (
-                      <RailMapCard key={map.map_id} map={map} />
+                      <RailMapCard
+                        key={map.map_id}
+                        map={map}
+                        onPreview={onPreview}
+                      />
                     ))}
                   </ul>
                 ) : (
@@ -389,6 +426,7 @@ export function SiteHeader() {
                     country.country_id,
                     country.regions[0].region_id,
                     country.regions[0].operators,
+                    setPreviewMap,
                   )
                 ) : (
                   <ul className="rail-region-list">
@@ -430,12 +468,14 @@ export function SiteHeader() {
                                 <ComprehensiveMapCard
                                   map={region.comprehensive_map}
                                   regionName={region.region_name_zh}
+                                  onPreview={setPreviewMap}
                                 />
                               )}
                               {renderOperatorList(
                                 country.country_id,
                                 region.region_id,
                                 region.operators,
+                                setPreviewMap,
                               )}
                             </div>
                           )}
@@ -541,6 +581,8 @@ export function SiteHeader() {
       >
         {toast ?? ''}
       </div>
+
+      <MapPreviewModal data={previewMap} onClose={() => setPreviewMap(null)} />
     </>
   )
 }
