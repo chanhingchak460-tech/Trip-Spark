@@ -119,10 +119,29 @@ export interface RailMap {
   map_type: MapType
   map_url: string
   source_name: string
-  source_url: string
+  source_url?: string
   includes: string[]
   notes: string
   image?: RailMapImage
+  original_filename?: string
+}
+
+export interface RailRegion {
+  region_id: string
+  region_name_zh: string
+  operators: RailOperator[]
+}
+
+export interface RailCountry {
+  country_id: string
+  country_name_zh: string
+  country_name_en?: string
+  regions: RailRegion[]
+}
+
+export interface JapanRailFile {
+  metadata: ContentMetadata
+  country: RailCountry
 }
 
 export interface RailOperator {

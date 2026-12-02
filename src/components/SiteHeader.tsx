@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { ADVICE_ITEMS, BRAND, NAV_ITEMS } from '../data/options'
-import { HK_RAIL_OPERATORS } from '../data/hk'
+import { RAIL_COUNTRIES } from '../data/rail'
+import type { RailMap, RailOperator } from '../lib/catalog'
 import { scrollToId } from '../lib/planner'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './SiteHeader.css'
@@ -13,11 +14,53 @@ const PANEL_IDS: Record<MenuKey, string> = {
   railway: 'railway-panel',
 }
 
+function railMapHref(map: RailMap): string {
+  if (/^https?:\/\//.test(map.map_url)) return map.map_url
+  return `${import.meta.env.BASE_URL}${map.map_url}`
+}
+
+function RailMapCard({ map }: { map: RailMap }) {
+  const label =
+    map.map_type === 'pdf' ? '開啟 PDF' : map.map_type === 'image' ? '開啟圖片' : '開啟互動路線圖'
+  return (
+    <li className="rail-map">
+      <div className="rail-map__head">
+        <span className={`rail-map__type rail-map__type--${map.map_type}`}>
+          {map.map_type === 'pdf' ? 'PDF' : map.map_type === 'image' ? '圖片' : '互動'}
+        </span>
+        <span className="rail-map__source">{map.source_name}</span>
+      </div>
+      <p className="rail-map__title">{map.map_name_zh}</p>
+      <div className="rail-map__links">
+        <a
+          className="rail-map__link"
+          href={railMapHref(map)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {label} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </li>
+  )
+}
+
 export function SiteHeader() {
   const reducedMotion = usePrefersReducedMotion()
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [expandedCountries, setExpandedCountries] = useState<Set<string>>(() => {
+    try {
+      const raw = window.sessionStorage.getItem('rail-open-countries')
+      if (raw) return new Set(JSON.parse(raw) as string[])
+    } catch {
+      /* 無法讀取 sessionStorage 時使用預設 */
+    }
+    return new Set(['hk'])
+  })
+  const [expandedRegions, setExpandedRegions] = useState<Set<string>>(new Set())
+  const [expandedOperators, setExpandedOperators] = useState<Set<string>>(new Set())
 
   const headerRef = useRef<HTMLElement | null>(null)
   const triggerRefs = useRef<Record<MenuKey, HTMLButtonElement | null>>({
@@ -74,6 +117,17 @@ export function SiteHeader() {
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current)
     }
   }, [])
+
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(
+        'rail-open-countries',
+        JSON.stringify([...expandedCountries]),
+      )
+    } catch {
+      /* 私密模式可能停用 sessionStorage */
+    }
+  }, [expandedCountries])
 
   /* Esc 收起並把焦點交回母按鈕；點擊導航外部亦收起。 */
   useEffect(() => {
@@ -176,10 +230,84 @@ export function SiteHeader() {
     </div>
   )
 
-  /**
-   * 鐵路路線圖：只列四個營運商，點擊即進入該營運商的路線圖內頁。
-   * 不按地區分組、港鐵不按路線拆分。
-   */
+  const toggleCountry = (countryId: string) => {
+    setExpandedCountries((previous) => {
+      const next = new Set(previous)
+      if (next.has(countryId)) next.delete(countryId)
+      else next.add(countryId)
+      return next
+    })
+  }
+
+  const toggleRegion = (regionKey: string) => {
+    setExpandedRegions((previous) => {
+      const next = new Set(previous)
+      if (next.has(regionKey)) next.delete(regionKey)
+      else next.add(regionKey)
+      return next
+    })
+  }
+
+  const toggleOperator = (operatorKey: string) => {
+    setExpandedOperators((previous) => {
+      const next = new Set(previous)
+      if (next.has(operatorKey)) next.delete(operatorKey)
+      else next.add(operatorKey)
+      return next
+    })
+  }
+
+  const renderOperatorList = (
+    countryId: string,
+    regionId: string,
+    operators: RailOperator[],
+  ) => (
+    <ul className="rail-list">
+      {operators.map((operator) => {
+        const operatorKey = `${countryId}:${regionId}:${operator.operator_id}`
+        const isOpen = expandedOperators.has(operatorKey)
+        const panelId = `rail-maps-${operatorKey.replace(/[^a-zA-Z0-9_-]/g, '-')}`
+        return (
+          <li key={operatorKey} className="rail-list__item">
+            <button
+              type="button"
+              className="rail-toggle"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={(event) => {
+                event.stopPropagation()
+                toggleOperator(operatorKey)
+              }}
+            >
+              <span className="rail-toggle__label">
+                {operator.operator_name_zh}
+                <span className="rail-toggle__type">{operator.operator_type}</span>
+              </span>
+              <span className="rail-toggle__mark" aria-hidden="true">
+                {isOpen ? '−' : '+'}
+              </span>
+            </button>
+
+            {isOpen && (
+              <div className="rail-body" id={panelId}>
+                <p className="rail-body__coverage">{operator.coverage_note}</p>
+                {operator.maps.length > 0 ? (
+                  <ul className="rail-maps">
+                    {operator.maps.map((map) => (
+                      <RailMapCard key={map.map_id} map={map} />
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="rail-body__empty">暫無路線圖檔案</p>
+                )}
+              </div>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+
   const renderRailwayPanel = () => (
     <div
       id={PANEL_IDS.railway}
@@ -191,29 +319,92 @@ export function SiteHeader() {
         <p className="nav-panel__title" id="railway-panel-title">
           鐵路路線圖
         </p>
-        <p className="nav-panel__hint">點擊營運商查看高清路線圖</p>
+        <p className="nav-panel__hint">國家 → 地區 → 營運商 → 路線圖</p>
       </div>
 
-      <p className="rail-group-label">香港</p>
-      <ul className="rail-list">
-        {HK_RAIL_OPERATORS.map((operator) => (
-          <li key={operator.operator_id} className="rail-list__item">
-            <a
-              className="rail-toggle rail-toggle--link"
-              href={`#/rail/${operator.operator_id}`}
-              onClick={() => setOpenMenu(null)}
-            >
-              <span className="rail-toggle__label">
-                {operator.operator_name_zh}
-                <span className="rail-toggle__type">{operator.operator_type}</span>
+      {RAIL_COUNTRIES.map((country) => {
+        const countryOpen = expandedCountries.has(country.country_id)
+        const isHongKong = country.country_id === 'hk'
+        return (
+          <section className="rail-country" key={country.country_id}>
+            <div className="rail-country__head">
+              <span className="rail-country__name">{country.country_name_zh}</span>
+              <span className="rail-country__count">
+                {isHongKong
+                  ? `${country.regions[0].operators.length} 個營運商`
+                  : `${country.regions.length} 個地區`}
               </span>
-              <span className="rail-toggle__mark" aria-hidden="true">
-                →
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+              <button
+                type="button"
+                className="rail-country__toggle"
+                aria-expanded={countryOpen}
+                aria-controls={`rail-country-${country.country_id}`}
+                aria-label={`${countryOpen ? '收起' : '展開'}${country.country_name_zh}`}
+                onClick={(event) => {
+                  event.stopPropagation()
+                  toggleCountry(country.country_id)
+                }}
+              >
+                <span aria-hidden="true">{countryOpen ? '▲' : '▼'}</span>
+              </button>
+            </div>
+
+            {countryOpen && (
+              <div className="rail-country__body" id={`rail-country-${country.country_id}`}>
+                {isHongKong ? (
+                  renderOperatorList(
+                    country.country_id,
+                    country.regions[0].region_id,
+                    country.regions[0].operators,
+                  )
+                ) : (
+                  <ul className="rail-region-list">
+                    {country.regions.map((region) => {
+                      const regionKey = `${country.country_id}:${region.region_id}`
+                      const regionOpen = expandedRegions.has(regionKey)
+                      return (
+                        <li key={regionKey} className="rail-region">
+                          <button
+                            type="button"
+                            className="rail-region__toggle"
+                            aria-expanded={regionOpen}
+                            aria-controls={`rail-region-${region.region_id}`}
+                            onClick={(event) => {
+                              event.stopPropagation()
+                              toggleRegion(regionKey)
+                            }}
+                          >
+                            <span className="rail-region__name">{region.region_name_zh}</span>
+                            <span className="rail-region__count">
+                              {region.operators.length} 個營運商
+                            </span>
+                            <span className="rail-region__mark" aria-hidden="true">
+                              {regionOpen ? '−' : '+'}
+                            </span>
+                          </button>
+
+                          {regionOpen && (
+                            <div
+                              className="rail-region__body"
+                              id={`rail-region-${region.region_id}`}
+                            >
+                              {renderOperatorList(
+                                country.country_id,
+                                region.region_id,
+                                region.operators,
+                              )}
+                            </div>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
+          </section>
+        )
+      })}
     </div>
   )
 

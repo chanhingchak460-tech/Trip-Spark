@@ -109,7 +109,6 @@ const MAP_KEYS = [
   'map_type',
   'map_url',
   'source_name',
-  'source_url',
   'includes',
   'notes',
 ]
@@ -235,7 +234,7 @@ function checkAccessibility(label, value) {
 function checkMetadata(label, metadata) {
   if (!checkKeys(label, metadata, METADATA_KEYS)) return
   if (metadata.schema_version !== '1.0.0') fail(`${label}.schema_version：必須是 1.0.0`)
-  if (metadata.region !== 'HK') fail(`${label}.region：必須是 HK`)
+  if (!['HK', 'JP'].includes(metadata.region)) fail(`${label}.region：必須是 HK 或 JP`)
   if (metadata.locale !== 'zh-HK') fail(`${label}.locale：必須是 zh-HK`)
   if (!isIsoDate(metadata.last_updated)) fail(`${label}.last_updated：必須是 YYYY-MM-DD`)
   checkString(`${label}.source_policy`, metadata.source_policy)
@@ -369,9 +368,10 @@ function checkRailMap(map, operatorLabel, index) {
     fail(`${label}：必須是物件`)
     return
   }
+  const optionalKeys = new Set(['source_url', 'image', 'original_filename'])
   const missing = MAP_KEYS.filter((key) => !(key in map))
   const extra = Object.keys(map).filter(
-    (key) => !MAP_KEYS.includes(key) && key !== 'image',
+    (key) => !MAP_KEYS.includes(key) && !optionalKeys.has(key),
   )
   if (missing.length > 0) fail(`${label}：缺少欄位 ${missing.join('、')}`)
   if (extra.length > 0) fail(`${label}：存在契約外欄位 ${extra.join('、')}`)
@@ -381,9 +381,12 @@ function checkRailMap(map, operatorLabel, index) {
   if (!MAP_TYPES.includes(map.map_type)) {
     fail(`${label}.map_type：必須是 ${MAP_TYPES.join('／')}`)
   }
-  checkUrl(`${label}.map_url`, map.map_url)
+  checkUrl(`${label}.map_url`, map.map_url, { allowRelative: true })
   checkString(`${label}.source_name`, map.source_name)
-  checkUrl(`${label}.source_url`, map.source_url)
+  if (map.source_url !== undefined) checkUrl(`${label}.source_url`, map.source_url)
+  if (map.original_filename !== undefined) {
+    checkString(`${label}.original_filename`, map.original_filename)
+  }
   checkStringArray(`${label}.includes`, map.includes, { allowEmpty: false })
   checkString(`${label}.notes`, map.notes, { allowEmpty: true })
   if (map.image !== undefined) {
@@ -581,12 +584,95 @@ async function checkLinks() {
   failures.forEach((failure) => fail(`連結無法公開存取：${failure}`))
 }
 
+function checkUrlLike(label, value) {
+  if (typeof value !== 'string' || value.trim() === '') {
+    fail(`${label}：必須是非空字串`)
+    return false
+  }
+  if (value.startsWith('http://') || value.startsWith('https://')) return true
+  if (/^rail\/japan\/[a-z0-9_-]+\/map-\d{3}\.(png|jpe?g|gif|webp|avif|pdf)$/.test(value)) {
+    if (!existsSync(path.join(ROOT, 'public', value))) {
+      fail(`${label}：找不到檔案 public/${value}`)
+    }
+    return true
+  }
+  fail(`${label}：只接受 https 網址或 public/rail/japan 下的相對路徑`)
+  return false
+}
+
+function checkJapanRail(japanFile) {
+  if (!isPlainObject(japanFile)) {
+    fail('japan.rail_operators：必須是物件')
+    return
+  }
+  if (!checkKeys('japan.rail_operators', japanFile, ['metadata', 'country'])) return
+  checkMetadata('japan.metadata', japanFile.metadata)
+  const country = japanFile.country
+  if (!checkKeys('japan.country', country, [
+    'country_id', 'country_name_zh', 'country_name_en', 'regions',
+  ])) return
+  checkString('japan.country.country_id', country.country_id)
+  checkString('japan.country.country_name_zh', country.country_name_zh)
+  if (!Array.isArray(country.regions) || country.regions.length === 0) {
+    fail('japan.country.regions：必須是非空陣列')
+    return
+  }
+  let operatorCount = 0
+  let mapCount = 0
+  for (const region of country.regions) {
+    const label = `japan.regions[${region?.region_id ?? '?'}]`
+    if (!checkKeys(label, region, ['region_id', 'region_name_zh', 'operators'])) continue
+    checkString(`${label}.region_id`, region.region_id)
+    checkString(`${label}.region_name_zh`, region.region_name_zh)
+    if (!Array.isArray(region.operators) || region.operators.length === 0) {
+      fail(`${label}.operators：必須是非空陣列`)
+      continue
+    }
+    for (const operator of region.operators) {
+      operatorCount += 1
+      const opLabel = `${label}.operators[${operator?.operator_id ?? '?'}]`
+      if (!checkKeys(opLabel, operator, OPERATOR_KEYS)) continue
+      checkString(`${opLabel}.operator_id`, operator.operator_id)
+      checkString(`${opLabel}.operator_name_zh`, operator.operator_name_zh)
+      checkString(`${opLabel}.operator_name_en`, operator.operator_name_en)
+      checkString(`${opLabel}.operator_type`, operator.operator_type)
+      checkString(`${opLabel}.coverage_note`, operator.coverage_note)
+      if (!Array.isArray(operator.maps) || operator.maps.length === 0) {
+        fail(`${opLabel}.maps：必須是非空陣列`)
+        continue
+      }
+      for (const map of operator.maps) {
+        mapCount += 1
+        const mapLabel = `${opLabel}.maps[${map?.map_id ?? '?'}]`
+        if (!checkKeys(mapLabel, map, [
+          'map_id', 'map_name_zh', 'map_type', 'map_url',
+          'source_name', 'includes', 'notes', 'original_filename',
+        ])) continue
+        if (!MAP_TYPES.includes(map.map_type)) fail(`${mapLabel}.map_type：不合法`)
+        checkUrlLike(`${mapLabel}.map_url`, map.map_url)
+        checkStringArray(`${mapLabel}.includes`, map.includes)
+        checkString(`${mapLabel}.notes`, map.notes, { allowEmpty: true })
+        checkString(`${mapLabel}.original_filename`, map.original_filename)
+      }
+    }
+  }
+  notes.push(`日本路線圖：${country.regions.length} 個地區、${operatorCount} 個營運商、${mapCount} 張路線圖`)
+}
+
 async function main() {
   const attractionsFile = await loadJson('attractions.json')
   const restaurantsFile = await loadJson('restaurants.json')
   const railFile = await loadJson('rail_operators.json')
   const eventsFile = await loadJson('events.json')
   const transitFile = await loadJson('transit_rules.json')
+  let japanFile = null
+  try {
+    japanFile = JSON.parse(
+      await readFile(path.join(ROOT, 'data', 'japan', 'rail_operators.json'), 'utf8'),
+    )
+  } catch (error) {
+    fail(`japan/rail_operators.json：無法讀取（${error.message}）`)
+  }
 
   if (!attractionsFile || !restaurantsFile || !railFile || !eventsFile || !transitFile) {
     report()
@@ -712,6 +798,7 @@ async function main() {
 
   const { attractionAreas } = checkAreas(attractions, restaurants)
   checkCoverage(attractions, restaurants, events)
+  if (japanFile) checkJapanRail(japanFile)
 
   notes.push(
     `觀光點：${attractions.length} 項（${attractionAreas.size} 個旅遊區）；` +
