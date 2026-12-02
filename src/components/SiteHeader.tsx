@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { ADVICE_ITEMS, BRAND, NAV_ITEMS } from '../data/options'
 import { RAIL_COUNTRIES } from '../data/rail'
-import type { ComprehensiveMap, RailMap, RailOperator } from '../lib/catalog'
+import type { RailMap, RailOperator } from '../lib/catalog'
 import { scrollToId } from '../lib/planner'
 import { MapPreviewModal } from './MapPreviewModal'
 import type { MapPreviewData } from './MapPreviewModal'
@@ -62,50 +62,6 @@ function RailMapCard({
         <span className="rail-map__open">預覽路線圖 ↗</span>
       </button>
     </li>
-  )
-}
-
-function toComprehensivePreview(
-  map: ComprehensiveMap,
-  regionName: string,
-): MapPreviewData {
-  return {
-    id: `comprehensive_${regionName}`,
-    name: `${regionName}綜合路線圖`,
-    type: map.map_type,
-    displayUrl: railMapHref(map),
-    openUrl: railMapHref(map),
-    sourceName: map.source_name,
-    note: map.notes || undefined,
-  }
-}
-
-function ComprehensiveMapCard({
-  map,
-  regionName,
-  onPreview,
-}: {
-  map: ComprehensiveMap
-  regionName: string
-  onPreview: (data: MapPreviewData) => void
-}) {
-  return (
-    <div className="rail-map rail-map--comprehensive">
-      <button
-        type="button"
-        className="rail-map__button"
-        onClick={() => onPreview(toComprehensivePreview(map, regionName))}
-        aria-haspopup="dialog"
-      >
-        <span className="rail-map__head">
-          <span className="rail-map__type rail-map__type--image">綜合圖</span>
-          <span className="rail-map__source">{map.source_name}</span>
-        </span>
-        <span className="rail-map__title">{regionName}綜合路線圖</span>
-        {map.notes && <span className="rail-map__note">{map.notes}</span>}
-        <span className="rail-map__open">預覽綜合圖 ↗</span>
-      </button>
-    </div>
   )
 }
 
@@ -332,6 +288,9 @@ export function SiteHeader() {
       {operators.map((operator) => {
         const operatorKey = `${countryId}:${regionId}:${operator.operator_id}`
         const isOpen = expandedOperators.has(operatorKey)
+        const routeMaps = operator.maps.filter(
+          (map) => map.map_type === 'image' || map.map_type === 'pdf',
+        )
         const panelId = `rail-maps-${operatorKey.replace(/[^a-zA-Z0-9_-]/g, '-')}`
         return (
           <li key={operatorKey} className="rail-list__item">
@@ -357,9 +316,9 @@ export function SiteHeader() {
             {isOpen && (
               <div className="rail-body" id={panelId}>
                 <p className="rail-body__coverage">{operator.coverage_note}</p>
-                {operator.maps.length > 0 ? (
+                {routeMaps.length > 0 ? (
                   <ul className="rail-maps">
-                    {operator.maps.map((map) => (
+                    {routeMaps.map((map) => (
                       <RailMapCard
                         key={map.map_id}
                         map={map}
@@ -463,13 +422,6 @@ export function SiteHeader() {
                                 <p className="rail-region__nearby">
                                   近郊：{region.nearby_areas.join('、')}
                                 </p>
-                              )}
-                              {region.comprehensive_map && (
-                                <ComprehensiveMapCard
-                                  map={region.comprehensive_map}
-                                  regionName={region.region_name_zh}
-                                  onPreview={setPreviewMap}
-                                />
                               )}
                               {renderOperatorList(
                                 country.country_id,

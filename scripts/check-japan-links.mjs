@@ -6,7 +6,7 @@
  * 任何非 2xx 連結都會令 exit code 為 1；輸出官方／第三方數量。
  */
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -41,8 +41,18 @@ for (const region of file.regions) {
 let failures = 0
 let official = 0
 let thirdParty = 0
+let local = 0
 
 for (const link of links) {
+  if (!/^https?:/.test(link.url)) {
+    local += 1
+    if (!existsSync(path.join(ROOT, 'public', link.url))) {
+      failures += 1
+      console.error(`❌ 缺少本地檔案 ${link.url}`)
+    }
+    continue
+  }
+
   if (link.thirdParty) thirdParty += 1
   else official += 1
 
@@ -64,6 +74,6 @@ for (const link of links) {
 }
 
 console.log(
-  `連結檢查：${links.length} 條（官方 ${official}、第三方 ${thirdParty}），失敗 ${failures} 條`,
+  `連結檢查：${links.length} 條（官方 ${official}、第三方 ${thirdParty}、本站檔案 ${local}），失敗 ${failures} 條`,
 )
 if (failures > 0) process.exitCode = 1

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Noto Sans TC, PingFang HK, sans-serif">
+<rect width="1600" height="1000" fill="#f7f3e9"/>
+<text x="70" y="86" font-size="52" font-weight="900" fill="#123b40">昂坪360 路線圖</text>
+<text x="70" y="128" font-size="24" fill="#5b6c77">東涌 ←→ 昂坪（4 個車站）</text>
+<text x="70" y="164" font-size="20" fill="#8a7433">依真實經緯度比例重繪（本站自製，非官方地圖）</text>
+<path d="M 1146.4 190.0 L 909.4 337.8 L 563.0 593.9 L 453.6 850.0" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1146.4 190.0 L 909.4 337.8 L 563.0 593.9 L 453.6 850.0" fill="none" stroke="#0F6E7A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1146.4" cy="190.0" r="10" fill="#fff" stroke="#0F6E7A" stroke-width="5"/>
+<circle cx="909.4" cy="337.8" r="10" fill="#fff" stroke="#0F6E7A" stroke-width="5"/>
+<circle cx="563.0" cy="593.9" r="10" fill="#fff" stroke="#0F6E7A" stroke-width="5"/>
+<circle cx="453.6" cy="850.0" r="10" fill="#fff" stroke="#0F6E7A" stroke-width="5"/>
+<text x="1160.4" y="220.0" font-size="26" text-anchor="start" fill="#1f2f36">東涌站</text>
+<text x="923.4" y="367.8" font-size="26" text-anchor="start" fill="#1f2f36">機場島轉向站</text>
+<text x="549.0" y="575.9" font-size="26" text-anchor="end" fill="#1f2f36">彌勒山轉向站</text>
+<text x="439.6" y="832.0" font-size="26" text-anchor="end" fill="#1f2f36">昂坪站</text>
+<text x="70" y="940" font-size="22" fill="#5b6c77">大嶼山｜東涌站位於東南，路線向西北經兩個轉向站至昂坪。</text>
+</svg>

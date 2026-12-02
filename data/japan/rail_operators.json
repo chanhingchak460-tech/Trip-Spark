@@ -16,12 +16,6 @@
         "首里",
         "北谷"
       ],
-      "comprehensive_map": {
-        "map_url": "https://www.yui-rail.co.jp/routemap/",
-        "map_type": "interactive",
-        "source_name": "沖繩都市單軌電車官方",
-        "notes": "官方路線圖頁，包含那霸機場至首里各站。"
-      },
       "operators": [
         {
           "operator_id": "yui_rail",
@@ -31,16 +25,18 @@
           "coverage_note": "那霸機場至首里的市區單軌，是沖繩唯一的鐵路系統。",
           "maps": [
             {
-              "map_id": "yui_rail_map",
-              "map_name_zh": "沖繩單軌路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.yui-rail.co.jp/routemap/",
-              "source_name": "沖繩都市單軌電車官方",
+              "map_id": "yui_rail_geo_svg",
+              "map_name_zh": "沖繩單軌 Yui-Rail 路線圖（真實地理比例）",
+              "map_type": "image",
+              "map_url": "rail_maps/jp/yui-rail.svg",
+              "source_name": "本站重繪（依真實地理位置比例）",
               "includes": [
                 "那霸機場",
+                "縣廳前",
+                "那霸",
                 "首里"
               ],
-              "notes": ""
+              "notes": "15 個車站依真實經緯度比例重繪；車站資料依官方路線圖。"
             }
           ]
         }
@@ -55,12 +51,6 @@
         "兵庫縣",
         "和歌山縣"
       ],
-      "comprehensive_map": {
-        "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-01.jpg",
-        "map_type": "image",
-        "source_name": "47RAIL JP（第三方）",
-        "notes": "第三方關西／大阪一帶路線圖，非官方。"
-      },
       "operators": [
         {
           "operator_id": "jr_west",
@@ -70,15 +60,15 @@
           "coverage_note": "JR西日本的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "jr_west_map",
-              "map_name_zh": "JR西日本 關西地區路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.westjr.co.jp/",
-              "source_name": "JR西日本官方",
+              "map_id": "jr_west_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-01.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "關西地區"
+                "大阪"
               ],
-              "notes": "官方網站路線圖入口。"
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -90,17 +80,15 @@
           "coverage_note": "Osaka Metro的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "osaka_metro_map",
-              "map_name_zh": "Osaka Metro 路線圖",
-              "map_type": "interactive",
-              "map_url": "https://subway.osakametro.co.jp/guide/route_map/",
-              "source_name": "Osaka Metro官方",
+              "map_id": "osaka_metro_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-02.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "御堂筋線",
-                "谷町線",
-                "中央線"
+                "大阪"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -112,17 +100,15 @@
           "coverage_note": "近畿日本鐵道（奈良縣／京都府）的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "kintetsu_map",
-              "map_name_zh": "近畿日本鐵道路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.kintetsu.co.jp/railway/",
-              "source_name": "近畿日本鐵道官方",
+              "map_id": "kintetsu_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-03.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "奈良",
-                "京都",
                 "大阪"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -134,17 +120,15 @@
           "coverage_note": "南海電鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "nankai_map",
-              "map_name_zh": "南海電鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.nankai.co.jp/",
-              "source_name": "南海電鐵官方",
+              "map_id": "nankai_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-04.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "難波",
-                "關西機場",
-                "高野山"
+                "大阪"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -156,17 +140,15 @@
           "coverage_note": "京阪電車的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "keihan_map",
-              "map_name_zh": "京阪電車路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.keihan.co.jp/traffic/",
-              "source_name": "京阪電車官方",
+              "map_id": "keihan_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-05.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "大阪",
-                "京都",
-                "宇治"
+                "大阪"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -178,17 +160,15 @@
           "coverage_note": "阪急電鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "hankyu_map",
-              "map_name_zh": "阪急電鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.hankyu.co.jp/railway/route/",
-              "source_name": "阪急電鐵官方",
+              "map_id": "hankyu_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-06.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "梅田",
-                "神戶",
-                "寶塚"
+                "大阪"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -200,16 +180,15 @@
           "coverage_note": "阪神電車的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "hanshin_map",
-              "map_name_zh": "阪神電車路線圖",
-              "map_type": "interactive",
-              "map_url": "https://rail.hanshin.co.jp/route/",
-              "source_name": "阪神電車官方",
+              "map_id": "hanshin_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-07.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "大阪",
-                "神戶"
+                "大阪"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -221,16 +200,15 @@
           "coverage_note": "山陽電鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "sanyo_map",
-              "map_name_zh": "山陽電鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.sanyo-railway.co.jp/rosenzu/",
-              "source_name": "山陽電鐵官方",
+              "map_id": "sanyo_osaka_route_image",
+              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-08.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "神戶",
-                "姬路"
+                "大阪"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         }
@@ -245,12 +223,6 @@
         "栃木縣",
         "埼玉縣"
       ],
-      "comprehensive_map": {
-        "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-01.jpg",
-        "map_type": "image",
-        "source_name": "47RAIL JP（第三方）",
-        "notes": "第三方東京鐵路路線圖，非官方。"
-      },
       "operators": [
         {
           "operator_id": "jr_east",
@@ -304,17 +276,15 @@
           "coverage_note": "都營地下鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "toei_map",
-              "map_name_zh": "都營地下鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.kotsu.metro.tokyo.jp/subway/line_up/",
-              "source_name": "東京都交通局官方",
+              "map_id": "toei_tokyo_route_image",
+              "map_name_zh": "東京一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-01.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "大江戶線",
-                "淺草線",
-                "新宿線"
+                "東京"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -326,17 +296,15 @@
           "coverage_note": "小田急電鐵（神奈川縣）的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "odakyu_map",
-              "map_name_zh": "小田急電鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.odakyu.jp/",
-              "source_name": "小田急電鐵官方",
+              "map_id": "odakyu_tokyo_route_image",
+              "map_name_zh": "東京一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-02.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "新宿",
-                "箱根",
-                "江之島"
+                "東京"
               ],
-              "notes": "包含前往鎌倉、江之島、箱根的路線。"
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -370,17 +338,15 @@
           "coverage_note": "東武鐵道（埼玉縣／栃木縣）的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "tobu_map",
-              "map_name_zh": "東武鐵道路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.tobu.co.jp/railway/",
-              "source_name": "東武鐵道官方",
+              "map_id": "tobu_tokyo_route_image",
+              "map_name_zh": "東京一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-03.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "淺草",
-                "日光",
-                "川越"
+                "東京"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -392,17 +358,15 @@
           "coverage_note": "京王電鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "keio_map",
-              "map_name_zh": "京王電鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.keio.co.jp/train/",
-              "source_name": "京王電鐵官方",
+              "map_id": "keio_tokyo_route_image",
+              "map_name_zh": "東京一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-04.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "新宿",
-                "高尾山",
-                "調布"
+                "東京"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -436,17 +400,15 @@
           "coverage_note": "百合海鷗號的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "yurikamome_map",
-              "map_name_zh": "百合海鷗號路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.yurikamome.co.jp/",
-              "source_name": "百合海鷗號官方",
+              "map_id": "yurikamome_tokyo_route_image",
+              "map_name_zh": "東京一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-05.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "新橋",
-                "台場",
-                "豐洲"
+                "東京"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -458,16 +420,15 @@
           "coverage_note": "東京單軌電車的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "tokyo_monorail_map",
-              "map_name_zh": "東京單軌電車路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.tokyo-monorail.co.jp/",
-              "source_name": "東京單軌電車官方",
+              "map_id": "tokyo_monorail_tokyo_route_image",
+              "map_name_zh": "東京一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-06.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "濱松町",
-                "羽田機場"
+                "東京"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         }
@@ -481,12 +442,6 @@
         "佐賀縣",
         "熊本縣"
       ],
-      "comprehensive_map": {
-        "map_url": "https://47rail.jp/wp/wp-content/uploads/474026_Fukuoka-01.jpg",
-        "map_type": "image",
-        "source_name": "47RAIL JP（第三方）",
-        "notes": "第三方福岡縣路線圖，非官方。"
-      },
       "operators": [
         {
           "operator_id": "jr_kyushu",
@@ -518,17 +473,15 @@
           "coverage_note": "西日本鐵道（西鐵）的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "nishitetsu_map",
-              "map_name_zh": "西鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.nishitetsu.jp/train/",
-              "source_name": "西日本鐵道官方",
+              "map_id": "nishitetsu_fukuoka_route_image",
+              "map_name_zh": "福岡一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/474026_Fukuoka-01.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "天神",
-                "太宰府",
-                "柳川"
+                "福岡"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -540,17 +493,15 @@
           "coverage_note": "福岡市地下鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "fukuoka_subway_map",
-              "map_name_zh": "福岡市地下鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://subway.city.fukuoka.lg.jp/",
-              "source_name": "福岡市交通局官方",
+              "map_id": "fukuoka_subway_fukuoka_route_image",
+              "map_name_zh": "福岡一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/474026_Fukuoka-02.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "機場線",
-                "箱崎線",
-                "七隈線"
+                "福岡"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         }
@@ -564,12 +515,6 @@
         "岐阜縣",
         "三重縣"
       ],
-      "comprehensive_map": {
-        "map_url": "https://47rail.jp/wp/wp-content/uploads/472326_Aichi-01.jpg",
-        "map_type": "image",
-        "source_name": "47RAIL JP（第三方）",
-        "notes": "第三方愛知縣路線圖，非官方。"
-      },
       "operators": [
         {
           "operator_id": "jr_central",
@@ -579,17 +524,15 @@
           "coverage_note": "JR東海的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "jr_central_map",
-              "map_name_zh": "JR東海路線圖",
-              "map_type": "interactive",
-              "map_url": "https://railway.jr-central.co.jp/route-map/",
-              "source_name": "JR東海官方",
+              "map_id": "jr_central_nagoya_route_image",
+              "map_name_zh": "名古屋一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472326_Aichi-01.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "東海道本線",
-                "中央本線",
-                "高山本線"
+                "名古屋"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -601,17 +544,15 @@
           "coverage_note": "名古屋市營地下鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "nagoya_subway_map",
-              "map_name_zh": "名古屋市營地下鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.kotsu.city.nagoya.jp/jp/pc/subway/",
-              "source_name": "名古屋市交通局官方",
+              "map_id": "nagoya_subway_nagoya_route_image",
+              "map_name_zh": "名古屋一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472326_Aichi-02.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "東山線",
-                "名城線",
-                "櫻通線"
+                "名古屋"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -623,17 +564,15 @@
           "coverage_note": "名古屋鐵道（名鐵）的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "meitetsu_map",
-              "map_name_zh": "名古屋鐵道路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.meitetsu.co.jp/rosenzu/",
-              "source_name": "名鐵官方",
+              "map_id": "meitetsu_nagoya_route_image",
+              "map_name_zh": "名古屋一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472326_Aichi-03.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "名古屋",
-                "犬山",
-                "中部國際機場"
+                "名古屋"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -645,17 +584,15 @@
           "coverage_note": "近畿日本鐵道（三重縣）的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "kintetsu_nagoya_map",
-              "map_name_zh": "近鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.kintetsu.co.jp/railway/",
-              "source_name": "近畿日本鐵道官方",
+              "map_id": "kintetsu_nagoya_nagoya_route_image",
+              "map_name_zh": "名古屋一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/472326_Aichi-04.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "名古屋",
-                "伊勢",
-                "志摩"
+                "名古屋"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         }
@@ -671,12 +608,6 @@
         "旭川",
         "函館"
       ],
-      "comprehensive_map": {
-        "map_url": "https://www.jrhokkaido.co.jp/network/",
-        "map_type": "interactive",
-        "source_name": "JR北海道官方",
-        "notes": "官方路線圖頁，涵蓋全北海道。"
-      },
       "operators": [
         {
           "operator_id": "jr_hokkaido",
@@ -686,18 +617,15 @@
           "coverage_note": "JR北海道的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "jr_hokkaido_map",
-              "map_name_zh": "JR北海道全路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.jrhokkaido.co.jp/network/",
-              "source_name": "JR北海道官方",
+              "map_id": "jr_hokkaido_hokkaido_route_image",
+              "map_name_zh": "北海道一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/470126_Hokkaido-01.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "函館",
-                "札幌",
-                "旭川",
-                "網走"
+                "北海道"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         },
@@ -709,17 +637,15 @@
           "coverage_note": "札幌市營地下鐵的靜態路線圖連結。",
           "maps": [
             {
-              "map_id": "sapporo_subway_map",
-              "map_name_zh": "札幌市營地下鐵路線圖",
-              "map_type": "interactive",
-              "map_url": "https://www.city.sapporo.jp/st/",
-              "source_name": "札幌市交通局官方",
+              "map_id": "sapporo_subway_hokkaido_route_image",
+              "map_name_zh": "北海道一帶鐵路路線圖（第三方）",
+              "map_type": "image",
+              "map_url": "https://47rail.jp/wp/wp-content/uploads/470126_Hokkaido-02.jpg",
+              "source_name": "47RAIL JP（第三方）",
               "includes": [
-                "南北線",
-                "東西線",
-                "東豐線"
+                "北海道"
               ],
-              "notes": ""
+              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
             }
           ]
         }

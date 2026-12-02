@@ -77,31 +77,19 @@
           }
         },
         {
-          "map_id": "tram_interactive_map",
-          "map_name_zh": "香港電車互動路線圖",
-          "map_type": "interactive",
-          "map_url": "https://hktramways.com/en/interactive-map/",
-          "source_name": "香港電車官方",
-          "source_url": "https://www.hktramways.com/",
+          "map_id": "tram_route_svg",
+          "map_name_zh": "香港電車主要車站路線圖",
+          "map_type": "image",
+          "map_url": "rail_maps/hk/hk-tram.svg",
+          "source_name": "本站重繪（依真實地理位置比例）",
           "includes": [
-            "電車全線",
-            "車站位置"
+            "堅尼地城",
+            "中環",
+            "銅鑼灣",
+            "北角",
+            "筲箕灣"
           ],
-          "notes": "官方互動地圖；如日後找到可靜態顯示的官方全網絡圖，優先替換。"
-        },
-        {
-          "map_id": "tram_railsmaps",
-          "map_name_zh": "香港都市鐵路圖（第三方）",
-          "map_type": "interactive",
-          "map_url": "https://railsmaps.com/zh/hong-kong",
-          "source_name": "RailsMaps（非官方）",
-          "source_url": "https://railsmaps.com/zh/hong-kong",
-          "includes": [
-            "電車路線",
-            "重鐵路線",
-            "輕鐵路線"
-          ],
-          "notes": "第三方替代來源，非官方資料，只作交叉參考。"
+          "notes": "依真實經緯度比例重繪，標示 14 個主要車站；全線 120+ 站請參閱 Wikimedia 全線圖。"
         }
       ]
     },
@@ -113,51 +101,20 @@
       "coverage_note": "中環花園道總站至山頂總站，沿途各站；全網絡即此單一路線。",
       "maps": [
         {
-          "map_id": "peak_tram_route_diagram",
-          "map_name_zh": "山頂纜車路線示意圖",
+          "map_id": "peak_tram_geo_svg",
+          "map_name_zh": "山頂纜車路線圖（真實地理比例）",
           "map_type": "image",
-          "map_url": "https://www.thepeak.com.hk/en/the-peak-experience/the-peak-tram",
-          "source_name": "本站重繪（依山頂纜車官方車站資料）",
-          "source_url": "https://www.thepeak.com.hk/en/the-peak-experience/the-peak-tram",
+          "map_url": "rail_maps/hk/peak-tram.svg",
+          "source_name": "本站重繪（依真實地理位置比例）",
           "includes": [
-            "中環花園道總站",
-            "山頂總站",
-            "沿途車站"
+            "花園道總站",
+            "堅尼地道站",
+            "麥當勞道站",
+            "梅道站",
+            "白加道站",
+            "山頂總站"
           ],
-          "notes": "官方未提供靜態全網絡圖；此為依官方車站資料重繪的示意圖，非官方地圖。",
-          "image": {
-            "src": "rail/peak-tram.png",
-            "width": 3200,
-            "height": 1120,
-            "alt": "山頂纜車路線示意圖",
-            "license_note": "示意圖由本站原創重繪，非官方地圖；車站資料來源為山頂纜車官方網站。"
-          }
-        },
-        {
-          "map_id": "peak_tram_official_route",
-          "map_name_zh": "山頂纜車官方路線與服務頁",
-          "map_type": "interactive",
-          "map_url": "https://www.thepeak.com.hk/en/the-peak-experience/the-peak-tram",
-          "source_name": "山頂纜車官方",
-          "source_url": "https://www.thepeak.com.hk/en",
-          "includes": [
-            "中環總站",
-            "山頂總站",
-            "沿途車站"
-          ],
-          "notes": "官方未提供可下載的全網絡靜態路線圖；此頁為最可靠的官方替代來源。"
-        },
-        {
-          "map_id": "peak_tram_3d_map",
-          "map_name_zh": "山頂一帶 3D 互動地圖",
-          "map_type": "interactive",
-          "map_url": "https://www.thepeak.com.hk/3D-Mapping",
-          "source_name": "山頂纜車官方",
-          "source_url": "https://www.thepeak.com.hk/en",
-          "includes": [
-            "山頂及中環花園道一帶"
-          ],
-          "notes": "官方 3D 互動地圖，可作路線與周邊位置輔助參考。"
+          "notes": "6 個車站依真實經緯度比例排列：中環花園道在低處，山頂總站在高處。"
         }
       ]
     },
@@ -169,39 +126,18 @@
       "coverage_note": "東涌至昂坪，全長約 5.7 公里，含轉向站；不按地區拆分。",
       "maps": [
         {
-          "map_id": "np360_route_diagram",
-          "map_name_zh": "昂坪360路線示意圖",
+          "map_id": "np360_geo_svg",
+          "map_name_zh": "昂坪360路線圖（真實地理比例）",
           "map_type": "image",
-          "map_url": "https://www.np360.com.hk/en/cable-cars/",
-          "source_name": "本站重繪（依昂坪360官方車站資料）",
-          "source_url": "https://www.np360.com.hk/en/cable-cars/",
+          "map_url": "rail_maps/hk/ngong-ping-360.svg",
+          "source_name": "本站重繪（依真實地理位置比例）",
           "includes": [
             "東涌站",
-            "昂坪站",
-            "轉向站"
+            "機場島轉向站",
+            "彌勒山轉向站",
+            "昂坪站"
           ],
-          "notes": "官方未提供靜態全網絡圖；此為依官方車站資料重繪的示意圖，非官方地圖。",
-          "image": {
-            "src": "rail/np360.png",
-            "width": 3200,
-            "height": 1120,
-            "alt": "昂坪360路線示意圖",
-            "license_note": "示意圖由本站原創重繪，非官方地圖；車站資料來源為昂坪360官方網站。"
-          }
-        },
-        {
-          "map_id": "np360_official_cable_car",
-          "map_name_zh": "昂坪360 官方纜車資訊頁",
-          "map_type": "interactive",
-          "map_url": "https://www.np360.com.hk/en/cable-cars/",
-          "source_name": "昂坪360官方",
-          "source_url": "https://www.np360.com.hk/en/",
-          "includes": [
-            "東涌站",
-            "昂坪站",
-            "轉向站"
-          ],
-          "notes": "官方未提供可下載的全網絡靜態路線圖；此頁為官方替代來源，涵蓋纜車系統與車廂資訊。"
+          "notes": "由東涌向西北經兩個轉向站至昂坪，依真實經緯度比例重繪。"
         }
       ]
     }

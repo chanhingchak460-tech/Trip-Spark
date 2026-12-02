@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Noto Sans TC, PingFang HK, sans-serif">
+<rect width="1600" height="1000" fill="#f7f3e9"/>
+<text x="70" y="86" font-size="52" font-weight="900" fill="#123b40">山頂纜車路線圖</text>
+<text x="70" y="128" font-size="24" fill="#5b6c77">中環花園道 ←→ 山頂（6 個車站）</text>
+<text x="70" y="164" font-size="20" fill="#8a7433">依真實經緯度比例重繪（本站自製，非官方地圖）</text>
+<path d="M 354.7 810.0 L 549.8 690.8 L 719.4 580.8 L 931.5 415.8 L 1101.1 278.3 L 1245.3 150.0" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 354.7 810.0 L 549.8 690.8 L 719.4 580.8 L 931.5 415.8 L 1101.1 278.3 L 1245.3 150.0" fill="none" stroke="#2F6B4F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354.7" cy="810.0" r="12" fill="#fff" stroke="#123b40" stroke-width="5"/>
+<circle cx="549.8" cy="690.8" r="12" fill="#fff" stroke="#123b40" stroke-width="5"/>
+<circle cx="719.4" cy="580.8" r="12" fill="#fff" stroke="#123b40" stroke-width="5"/>
+<circle cx="931.5" cy="415.8" r="12" fill="#fff" stroke="#123b40" stroke-width="5"/>
+<circle cx="1101.1" cy="278.3" r="12" fill="#fff" stroke="#123b40" stroke-width="5"/>
+<circle cx="1245.3" cy="150.0" r="12" fill="#fff" stroke="#123b40" stroke-width="5"/>
+<text x="340.7" y="792.0" font-size="26" text-anchor="end" fill="#1f2f36">花園道總站</text>
+<text x="535.8" y="672.8" font-size="26" text-anchor="end" fill="#1f2f36">堅尼地道站</text>
+<text x="705.4" y="562.8" font-size="26" text-anchor="end" fill="#1f2f36">麥當勞道站</text>
+<text x="917.5" y="397.8" font-size="26" text-anchor="end" fill="#1f2f36">梅道站</text>
+<text x="1087.1" y="260.3" font-size="26" text-anchor="end" fill="#1f2f36">白加道站</text>
+<text x="1231.3" y="132.0" font-size="26" text-anchor="end" fill="#1f2f36">山頂總站</text>
+<text x="70" y="940" font-size="22" fill="#5b6c77">港島中西區｜花園道總站（低處）至山頂總站（高處），依實際經緯度比例。</text>
+</svg>

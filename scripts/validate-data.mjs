@@ -362,6 +362,25 @@ function checkRestaurant(item, index) {
   if (!isIsoDate(item.last_verified)) fail(`${label}.last_verified：必須是 YYYY-MM-DD`)
 }
 
+function checkRailMapUrl(label, value) {
+  if (typeof value !== 'string') {
+    fail(`${label}：必須是字串`)
+    return
+  }
+  if (/^https?:\/\//.test(value)) {
+    links.add(value)
+    return
+  }
+  const relative = /^rail_maps\/[a-z0-9/_-]+\.(svg|png|jpe?g|webp)$/.test(value)
+  if (!relative) {
+    fail(`${label}：只接受 http(s) URL 或 rail_maps/ 下的 SVG／圖片`)
+    return
+  }
+  if (!existsSync(path.join(ROOT, 'public', value))) {
+    fail(`${label}：找不到檔案 public/${value}`)
+  }
+}
+
 function checkRailMap(map, operatorLabel, index) {
   const label = `${operatorLabel}.maps[${index}]`
   if (!isPlainObject(map)) {
@@ -378,10 +397,10 @@ function checkRailMap(map, operatorLabel, index) {
   if (missing.length > 0 || extra.length > 0) return
   checkString(`${label}.map_id`, map.map_id)
   checkString(`${label}.map_name_zh`, map.map_name_zh)
-  if (!MAP_TYPES.includes(map.map_type)) {
-    fail(`${label}.map_type：必須是 ${MAP_TYPES.join('／')}`)
+  if (!['image', 'pdf'].includes(map.map_type)) {
+    fail(`${label}.map_type：只接受 image 或 pdf（不保留資訊頁）`)
   }
-  checkUrl(`${label}.map_url`, map.map_url, { allowRelative: true })
+  checkRailMapUrl(`${label}.map_url`, map.map_url)
   checkString(`${label}.source_name`, map.source_name)
   if (map.source_url !== undefined) checkUrl(`${label}.source_url`, map.source_url)
   if (map.original_filename !== undefined) {
@@ -627,9 +646,7 @@ function checkJapanRail(japanFile) {
     }
     const baseKeys = ['region_id', 'region_name_zh', 'nearby_areas', 'operators']
     const missing = baseKeys.filter((key) => !(key in region))
-    const extra = Object.keys(region).filter(
-      (key) => !baseKeys.includes(key) && key !== 'comprehensive_map',
-    )
+    const extra = Object.keys(region).filter((key) => !baseKeys.includes(key))
     if (missing.length > 0) fail(`${label}：缺少欄位 ${missing.join('、')}`)
     if (extra.length > 0) fail(`${label}：存在契約外欄位 ${extra.join('、')}`)
     if (missing.length > 0 || extra.length > 0) continue
@@ -676,8 +693,10 @@ function checkJapanRail(japanFile) {
           'map_id', 'map_name_zh', 'map_type', 'map_url',
           'source_name', 'includes', 'notes',
         ])) continue
-        if (!MAP_TYPES.includes(map.map_type)) fail(`${mapLabel}.map_type：不合法`)
-        checkHttpsUrl(`${mapLabel}.map_url`, map.map_url)
+        if (!['image', 'pdf'].includes(map.map_type)) {
+          fail(`${mapLabel}.map_type：只接受 image 或 pdf`)
+        }
+        checkRailMapUrl(`${mapLabel}.map_url`, map.map_url)
         checkString(`${mapLabel}.map_name_zh`, map.map_name_zh)
         checkStringArray(`${mapLabel}.includes`, map.includes)
         checkString(`${mapLabel}.notes`, map.notes, { allowEmpty: true })
