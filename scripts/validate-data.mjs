@@ -264,7 +264,20 @@ function checkIdUniqueness(label, items) {
 
 function checkAttraction(item, index) {
   const label = `attractions.items[${index}]`
-  if (!checkKeys(label, item, ATTRACTION_KEYS)) return
+  if (!isPlainObject(item)) {
+    fail(`${label}：必須是物件`)
+    return
+  }
+  const missingAttrKeys = ATTRACTION_KEYS.filter((key) => !(key in item))
+  const extraAttrKeys = Object.keys(item).filter(
+    (key) => !ATTRACTION_KEYS.includes(key) && key !== 'coord_is_estimated',
+  )
+  if (missingAttrKeys.length > 0) fail(`${label}：缺少欄位 ${missingAttrKeys.join('、')}`)
+  if (extraAttrKeys.length > 0) fail(`${label}：存在契約外欄位 ${extraAttrKeys.join('、')}`)
+  if (missingAttrKeys.length > 0 || extraAttrKeys.length > 0) return
+  if (item.coord_is_estimated !== undefined && typeof item.coord_is_estimated !== 'boolean') {
+    fail(`${label}.coord_is_estimated：必須是 true／false`)
+  }
   checkId(label, item.id, 'attraction')
   checkString(`${label}.name_zh`, item.name_zh)
   checkString(`${label}.name_en`, item.name_en)
@@ -295,7 +308,20 @@ function checkAttraction(item, index) {
 
 function checkRestaurant(item, index) {
   const label = `restaurants.items[${index}]`
-  if (!checkKeys(label, item, RESTAURANT_KEYS)) return
+  if (!isPlainObject(item)) {
+    fail(`${label}：必須是物件`)
+    return
+  }
+  const missingRestKeys = RESTAURANT_KEYS.filter((key) => !(key in item))
+  const extraRestKeys = Object.keys(item).filter(
+    (key) => !RESTAURANT_KEYS.includes(key) && key !== 'coord_is_estimated',
+  )
+  if (missingRestKeys.length > 0) fail(`${label}：缺少欄位 ${missingRestKeys.join('、')}`)
+  if (extraRestKeys.length > 0) fail(`${label}：存在契約外欄位 ${extraRestKeys.join('、')}`)
+  if (missingRestKeys.length > 0 || extraRestKeys.length > 0) return
+  if (item.coord_is_estimated !== undefined && typeof item.coord_is_estimated !== 'boolean') {
+    fail(`${label}.coord_is_estimated：必須是 true／false`)
+  }
   checkId(label, item.id, 'restaurant')
   checkString(`${label}.name_zh`, item.name_zh)
   checkString(`${label}.name_en`, item.name_en)
@@ -391,6 +417,47 @@ function countNulls(items, keyPath) {
     if (value === null || value === undefined) count += 1
   }
   return count
+}
+
+function checkCoverage(attractions, restaurants, events) {
+  const NEW_AREAS = new Set(['大嶼山', '西貢', '赤柱'])
+  const attractionCounts = new Map()
+  for (const item of attractions) {
+    attractionCounts.set(item.area, (attractionCounts.get(item.area) ?? 0) + 1)
+  }
+  for (const [area, count] of attractionCounts) {
+    const min = NEW_AREAS.has(area) ? 5 : 8
+    if (count < min) fail(`attractions：${area} 只有 ${count} 個景點（要求至少 ${min} 個）`)
+  }
+  const restaurantCounts = new Map()
+  for (const item of restaurants) {
+    restaurantCounts.set(item.area, (restaurantCounts.get(item.area) ?? 0) + 1)
+  }
+  for (const [area, count] of restaurantCounts) {
+    if (count < 8) fail(`restaurants：${area} 只有 ${count} 間餐廳（要求至少 8 間）`)
+  }
+  const breakfastCounts = new Map()
+  for (const item of restaurants) {
+    if (item.meal_types.includes('早餐')) {
+      breakfastCounts.set(item.area, (breakfastCounts.get(item.area) ?? 0) + 1)
+    }
+  }
+  for (const area of restaurantCounts.keys()) {
+    const count = breakfastCounts.get(area) ?? 0
+    if (count < 2) fail(`restaurants：${area} 只有 ${count} 間早餐店（要求至少 2 間）`)
+  }
+  const nightCount = attractions.filter(
+    (item) =>
+      item.tags.includes('夜景') ||
+      item.tags.includes('夜市') ||
+      item.category === '購物區',
+  ).length
+  if (nightCount < 10) fail(`attractions：夜遊景點只有 ${nightCount} 個（要求至少 10 個）`)
+  if (events.length < 9) fail(`events：只有 ${events.length} 個節慶（要求至少 9 個）`)
+  notes.push(
+    `覆蓋率：景點 ${attractions.length}、餐廳 ${restaurants.length}、節慶 ${events.length}；` +
+      `夜景／夜市／購物區景點 ${nightCount} 個`,
+  )
 }
 
 async function loadJson(filename) {
@@ -616,7 +683,7 @@ async function main() {
     checkString(`${label}.description`, event.description)
     checkString(`${label}.source_name`, event.source_name)
     checkUrl(`${label}.source_url`, event.source_url)
-    if (!areaSet.has(event.area)) fail(`${label}.area：不支援的區域 ${event.area}`)
+    if (event.area !== '全港' && !areaSet.has(event.area)) fail(`${label}.area：不支援的區域 ${event.area}`)
     if (!Array.isArray(event.months) || event.months.length === 0) {
       fail(`${label}.months：必須是非空陣列`)
     } else if (!event.months.every((m) => Number.isInteger(m) && m >= 1 && m <= 12)) {
@@ -644,6 +711,7 @@ async function main() {
   })
 
   const { attractionAreas } = checkAreas(attractions, restaurants)
+  checkCoverage(attractions, restaurants, events)
 
   notes.push(
     `觀光點：${attractions.length} 項（${attractionAreas.size} 個旅遊區）；` +

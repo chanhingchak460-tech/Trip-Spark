@@ -64,6 +64,7 @@
 | 旅遊資料表單 | 國家、城市、開始日期、結束日期、人數＋同行需要、預算、旅遊模式 | 已完成 |
 | 前端驗證 | 必填檢查、預算正整數、日期先後、聚焦第一個錯誤、欄位旁錯誤訊息 | 已完成 |
 | 逐日行程生成 | 由 `attractions.json`、`restaurants.json` 產生 09:00–21:00、每日 6 個停留點的 Format A 時間軸；分日 Tab、交通黃框 | 已完成 |
+| 最少使用次數分配 | 以 Map 記錄景點／餐廳使用次數，跨日平均分配；不再截斷 14 天，>10 天顯示重複提示 | 已完成 |
 | 防重複與節日 | 全域 used 記憶體避免景點／餐廳重複；11–12 月匹配聖誕、1–2 月農曆新年、9–10 月中秋 | 已完成 |
 | 靜態交通建議 | `transit_rules.json` 區域字典＋同區步行／跨區港鐵／跨海天星小輪後備規則 | 已完成 |
 | 鐵路路線圖 | 四個營運商路線圖內頁：高清圖片、圖下來源名稱／網址／版權或授權聲明、開啟原圖；其他官方連結另列 | 已完成 |
@@ -150,8 +151,8 @@ pnpm preview
 
 | 路徑 | 內容 |
 | --- | --- |
-| `data/hk/attractions.json` | 香港觀光點靜態資料（18 項、6 個旅遊區），欄位契約見 `src/lib/catalog.ts` |
-| `data/hk/restaurants.json` | 香港餐廳靜態資料（18 項），與景點分開維護 |
+| `data/hk/attractions.json` | 香港觀光點靜態資料（63 項、9 個旅遊區），欄位契約見 `src/lib/catalog.ts` |
+| `data/hk/restaurants.json` | 香港餐廳靜態資料（72 項、每區至少 8 間），與景點分開維護 |
 | `data/hk/rail_operators.json` | 四個鐵路營運商的路線圖資源（圖片、PDF、互動連結與來源／授權） |
 | `data/hk/events.json` | 節慶活動（月份、period_note、描述、地區與來源） |
 | `data/hk/transit_rules.json` | 六大區域之間的常用交通方式、時間、距離與路線摘要 |
@@ -181,8 +182,8 @@ pnpm preview
    ▼
 Vite + React + TypeScript 靜態前端
    │
-   ├── data/hk/attractions.json（18 個觀光點）
-   ├── data/hk/restaurants.json（18 間餐廳）
+   ├── data/hk/attractions.json（63 個觀光點）
+   ├── data/hk/restaurants.json（72 間餐廳）
    ├── data/hk/rail_operators.json（4 個營運商的全網絡路線圖）
    ├── src/data/hk.ts（build-time 載入）
    ├── src/lib/recommend.ts（純前端排序）
@@ -272,7 +273,7 @@ Vite + React + TypeScript 靜態前端
 
 | 角色 | 已完成 | 還差什麼 | 下一步 |
 | --- | --- | --- | --- |
-| A（Matthew） | 文件階段完成；香港首頁、靜態資料庫（18 景點／18 餐廳／4 營運商）、逐日行程引擎與鐵路路線圖實作完成；`pnpm validate:data`、`pnpm build` 通過；完成桌面／平板／手機版面與互動自檢；已部署至 GitHub Pages | 待補旅遊區、內頁、其他國家、個人化推薦引擎 | 補齊山頂／赤柱／西貢／大澳等旅遊區，再規劃下一階段 |
+| A（Matthew） | 文件階段完成；香港首頁、靜態資料庫（63 景點／72 餐廳／10 節慶／4 營運商）、逐日行程引擎與鐵路路線圖實作完成；`pnpm validate:data`、`pnpm build` 通過；完成桌面／平板／手機版面與互動自檢；已部署至 GitHub Pages | 待補旅遊區、內頁、其他國家、個人化推薦引擎 | 補齊山頂／赤柱／西貢／大澳等旅遊區，再規劃下一階段 |
 | B（Aston） | 參與品牌與零 token 原則定調 | 尚無經 A 覆核的設計、文案或測試交付 | 審閱首頁與 `README.md`／`skill.md`，提出 UX、文案與測試建議 |
 
 ---
@@ -290,7 +291,7 @@ Vite + React + TypeScript 靜態前端
 | 7 | 無 API／LLM 呼叫；前端無 secret；行程、節慶與交通規則皆為本地靜態資料 | 通過 |
 | 8 | 手機／桌面版面正常；鍵盤可操作 | 通過 |
 | 9 | `README.md`、`skill.md` 品牌名已同步 | 通過 |
-| 10 | `pnpm validate:data` 通過：18 景點／18 餐廳／4 營運商、schema 與枚舉一致、id 唯一 | 通過 |
+| 10 | `pnpm validate:data` 通過：63 景點／72 餐廳／10 節慶／4 營運商、schema 與枚舉一致、id 唯一 | 通過 |
 | 11 | 鐵路路線圖只顯示 4 個營運商、無地區層、港鐵未按路線拆分；點擊營運商進入內頁；圖片下方有來源網址與版權／授權聲明 | 通過 |
 | 12 | 已移除 `sampleTrips.json`、`SampleTrip`、`RAILWAY_NETWORKS` 等舊結構，無重複資料流 | 通過 |
 | 13 | Hero 右側四地圖片輪播：24 幅、四邊淡化、可暫停、reduced-motion、不足 1100px 時隱藏、無外部圖片請求 | 通過 |

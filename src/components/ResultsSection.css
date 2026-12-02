@@ -96,6 +96,17 @@
 
 /* Day tabs ----------------------------------------------------------------- */
 
+.itinerary-notice {
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #f0dfa8;
+  border-radius: 0.6rem;
+  background: #fff8e1;
+  color: #5c4708;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
 .itinerary-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -323,6 +334,17 @@
   .itinerary-stop__time {
     padding-top: 0;
     font-size: 0.78rem;
+  }
+
+  .itinerary-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .itinerary-tab {
+    flex: 0 0 auto;
   }
 
   .itinerary-card {

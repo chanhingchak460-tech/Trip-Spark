@@ -104,8 +104,8 @@ const transitModes = threeDay.itinerary.days.flatMap((day) =>
   day.events.filter((event) => event.type === 'transit').map((event) => event.mode),
 )
 assert.ok(
-  transitModes.includes('港鐵') || transitModes.includes('渡輪') || transitModes.includes('港鐵或天星小輪'),
-  `交通方式過於單一：${[...new Set(transitModes)].join('／')}`,
+  transitModes.some((mode) => mode && (mode.includes('港鐵') || mode.includes('渡輪'))),
+  `交通方式未包含港鐵或渡輪：${[...new Set(transitModes)].join('／')}`,
 )
 assert.ok(
   transitModes.some((mode) => mode && mode !== '步行'),
@@ -120,13 +120,63 @@ const oneDay = checkRequest(
 assert.equal(oneDay.itinerary.days.length, 1, '一天行程天數不正確')
 assert.equal(oneDay.daysWithTabs, false, '一天行程應隱藏分日 Tab')
 
-/* 測試 3：非節慶月份，夜遊應為景點 */
+/* 測試 3：7 天行程，餐廳不應重複 */
+const sevenDay = checkRequest(
+  { ...baseRequest, startDate: '2026-12-01', endDate: '2026-12-07' },
+  '七天',
+)
+const sevenRefs = sevenDay.allRefs
+const sevenRepeats = sevenRefs.length - new Set(sevenRefs).size
+assert.equal(sevenRepeats, 0, `七天行程仍有 ${sevenRepeats} 次重複`)
+
+/* 測試 4：15 天行程，不截斷且使用次數平均 */
+const fifteenDay = checkRequest(
+  { ...baseRequest, startDate: '2026-12-01', endDate: '2026-12-15' },
+  '十五天',
+)
+assert.equal(fifteenDay.itinerary.days.length, 15, '15 天行程被截斷')
+assert.ok(fifteenDay.itinerary.notice, '15 天行程缺少長天數提示')
+assert.ok(
+  fifteenDay.itinerary.notice.includes('由於行程天數較長'),
+  '長天數提示文字不正確',
+)
+
+const usage = new Map()
+for (const ref of fifteenDay.allRefs) usage.set(ref, (usage.get(ref) ?? 0) + 1)
+const useValues = [...usage.values()]
+const maxUse = Math.max(...useValues)
+const minUse = Math.min(...useValues)
+assert.ok(maxUse - minUse <= 1, `使用次數不均：max=${maxUse} min=${minUse}`)
+
+/* 測試 5：大嶼山行程交通應為長途公共交通 */
+const lantau = checkRequest(
+  { ...baseRequest, city: '大嶼山', startDate: '2026-12-01', endDate: '2026-12-03' },
+  '大嶼山',
+)
+const lantauTransit = lantau.itinerary.days.flatMap((day) =>
+  day.events.filter((event) => event.type === 'transit'),
+)
+assert.ok(
+  lantauTransit.some(
+    (event) =>
+      (event.mode && (event.mode.includes('巴士') || event.mode.includes('東涌綫'))) &&
+      event.route_summary &&
+      event.route_summary.includes('需較長交通時間'),
+  ),
+  '大嶼山行程未生成長途公共交通',
+)
+
+/* 測試 3：7-8 月應命中夏日活動 */
 const summer = checkRequest(
   { ...baseRequest, startDate: '2026-07-10', endDate: '2026-07-11' },
   '暑假',
 )
 const summerNight = summer.itinerary.days[0].events.at(-1)
-assert.equal(summerNight.type, 'attraction', '非節慶月份夜遊應為景點')
+assert.equal(summerNight.type, 'festival', '7 月夜遊應命中夏日活動')
+assert.ok(
+  ['夏日嘉年華', '香港書展'].includes(summerNight.name_zh),
+  `7 月節慶不正確：${summerNight.name_zh}`,
+)
 
 console.log('✅ 行程引擎測試通過')
 console.log(`   三天行程：${threeDay.itinerary.days.length} 天，交通方式：${[...new Set(transitModes)].join('、')}`)
@@ -134,3 +184,5 @@ console.log(`   景點使用：${new Set(attractionRefs).size} 個（跨日無�
 console.log(`   節慶：${threeDay.itinerary.days.map((day) => day.events.at(-1).name_zh).join('、')}`)
 console.log(`   一天行程：Tab 顯示 = ${oneDay.daysWithTabs}`)
 console.log(`   暑假夜遊：${summerNight.name_zh}（${summerNight.type}）`)
+console.log(`   七天重複次數：${sevenRepeats}`)
+console.log(`   十五天：days=${fifteenDay.itinerary.days.length}、使用次數 max=${maxUse} min=${minUse}、notice=${Boolean(fifteenDay.itinerary.notice)}`)

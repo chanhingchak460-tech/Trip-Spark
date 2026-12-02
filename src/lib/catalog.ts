@@ -71,6 +71,7 @@ export interface Attraction {
   district: string
   area: string
   coordinates: Coordinates | null
+  coord_is_estimated?: boolean
   description_short: string
   tags: string[]
   recommended_duration_minutes: number
@@ -94,6 +95,7 @@ export interface Restaurant {
   district: string
   area: string
   coordinates: Coordinates | null
+  coord_is_estimated?: boolean
   description_short: string
   price_range_hkd: { min: number; max: number }
   meal_types: MealType[]

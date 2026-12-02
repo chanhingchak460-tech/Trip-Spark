@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "region": "HK",
     "locale": "zh-HK",
-    "last_updated": "2026-12-01",
+    "last_updated": "2026-12-02",
     "source_policy": "只使用公開、免費、可標註來源的節慶資料；不使用付費 API。",
     "disclaimer": "節慶活動日期每年或有變動，出發前請以官方公布為準。"
   },
@@ -11,7 +11,10 @@
     {
       "event_id": "hk_christmas_tst_lights",
       "name_zh": "尖東聖誕燈飾",
-      "months": [11, 12],
+      "months": [
+        11,
+        12
+      ],
       "period_note": "11 月中至 1 月初",
       "description": "尖沙咀東部海濱及主要街道的年度聖誕燈飾，適合晚間散步觀賞；實際亮燈日期及範圍以官方公布為準。",
       "area": "尖沙咀",
@@ -23,7 +26,10 @@
     {
       "event_id": "hk_cny_lunar_new_year",
       "name_zh": "維園年宵花市",
-      "months": [1, 2],
+      "months": [
+        1,
+        2
+      ],
       "period_note": "農曆新年前一週至年初一",
       "description": "銅鑼灣維多利亞公園的農曆新年年宵市場，售賣年花、賀年食品與擺設；每年檔期以官方公布為準。",
       "area": "銅鑼灣",
@@ -35,7 +41,10 @@
     {
       "event_id": "hk_mid_autumn_lantern",
       "name_zh": "維園中秋綵燈會",
-      "months": [9, 10],
+      "months": [
+        9,
+        10
+      ],
       "period_note": "中秋節前後約一週",
       "description": "維多利亞公園的中秋綵燈會，設大型花燈與文化表演；實際展期以官方公布為準。",
       "area": "銅鑼灣",
@@ -43,6 +52,106 @@
       "duration_minutes": 120,
       "source_name": "香港旅遊發展局",
       "source_url": "https://www.discoverhongkong.com/tc/explore/events.html"
+    },
+    {
+      "event_id": "hk_flower_show",
+      "name_zh": "香港花卉展覽",
+      "months": [
+        3
+      ],
+      "period_note": "3 月中，為期約一週",
+      "description": "每年於維多利亞公園舉行的花卉展覽，設主題花園、花藝擺設與市集；實際展期以官方公布為準。",
+      "area": "銅鑼灣",
+      "start_time": "18:00",
+      "duration_minutes": 120,
+      "source_name": "香港旅遊發展局",
+      "source_url": "https://www.discoverhongkong.com/tc/explore/events.html"
+    },
+    {
+      "event_id": "hk_easter_events",
+      "name_zh": "復活節活動",
+      "months": [
+        3,
+        4
+      ],
+      "period_note": "復活節假期前後",
+      "description": "復活節期間中環海濱及商場舉行的親子活動與市集；每年內容不同，以官方公布為準。",
+      "area": "中環",
+      "start_time": "18:00",
+      "duration_minutes": 120,
+      "source_name": "香港旅遊發展局",
+      "source_url": "https://www.discoverhongkong.com/tc/explore/events.html"
+    },
+    {
+      "event_id": "hk_cheung_chau_bun_festival",
+      "name_zh": "長洲太平清醮",
+      "months": [
+        5
+      ],
+      "period_note": "農曆四月初五至初九（飄色巡遊多在初八）",
+      "description": "長洲年度傳統節慶，以飄色巡遊、搶包山與神功戲聞名；活動集中於長洲，需由中環乘渡輪前往（全港性節慶）。",
+      "area": "全港",
+      "start_time": "18:30",
+      "duration_minutes": 120,
+      "source_name": "香港旅遊發展局",
+      "source_url": "https://www.discoverhongkong.com/tc/explore/events.html"
+    },
+    {
+      "event_id": "hk_buddha_birthday",
+      "name_zh": "佛誕浴佛節",
+      "months": [
+        5
+      ],
+      "period_note": "農曆四月初八",
+      "description": "佛誕期間寶蓮禪寺及各大寺院舉行的浴佛儀式與法會；以大嶼山昂坪一帶最具代表性。",
+      "area": "大嶼山",
+      "start_time": "18:00",
+      "duration_minutes": 120,
+      "source_name": "香港旅遊發展局",
+      "source_url": "https://www.discoverhongkong.com/tc/explore/events.html"
+    },
+    {
+      "event_id": "hk_dragon_boat_stanley",
+      "name_zh": "赤柱龍舟競賽",
+      "months": [
+        6
+      ],
+      "period_note": "端午節當日或前後週末",
+      "description": "端午節期間赤柱正灘舉行的龍舟賽事，吸引多支隊伍參賽；賽程以官方公布為準。",
+      "area": "赤柱",
+      "start_time": "18:00",
+      "duration_minutes": 120,
+      "source_name": "香港旅遊發展局",
+      "source_url": "https://www.discoverhongkong.com/tc/explore/events.html"
+    },
+    {
+      "event_id": "hk_summer_carnival",
+      "name_zh": "夏日嘉年華",
+      "months": [
+        7,
+        8
+      ],
+      "period_note": "7 月至 8 月",
+      "description": "暑假期間中環海濱一帶舉行的戶外嘉年華、市集與表演活動；每年規模與日期不同。",
+      "area": "中環",
+      "start_time": "18:30",
+      "duration_minutes": 120,
+      "source_name": "香港旅遊發展局",
+      "source_url": "https://www.discoverhongkong.com/tc/explore/events.html"
+    },
+    {
+      "event_id": "hk_book_fair",
+      "name_zh": "香港書展",
+      "months": [
+        7
+      ],
+      "period_note": "7 月中，為期約一週",
+      "description": "每年於灣仔香港會議展覽中心舉行的書展，是亞洲大型書展之一；票務與開放時間以官方公布為準。",
+      "area": "銅鑼灣",
+      "start_time": "18:00",
+      "duration_minutes": 120,
+      "source_name": "香港貿易發展局",
+      "source_url": "https://www.hktdc.com/event/hkbookfair/tc"
     }
   ]
 }

@@ -134,6 +134,12 @@ export function ResultsSection({ request }: ResultsSectionProps) {
           </div>
         </dl>
 
+        {itinerary.notice && (
+          <p className="itinerary-notice" role="status">
+            {itinerary.notice}
+          </p>
+        )}
+
         {showTabs && (
           <div className="itinerary-tabs" role="tablist" aria-label="分日行程">
             {days.map((day, index) => (

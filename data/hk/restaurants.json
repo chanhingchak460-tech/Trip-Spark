@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "region": "HK",
     "locale": "zh-HK",
-    "last_updated": "2026-11-30",
+    "last_updated": "2026-12-02",
     "source_policy": "只使用公開、免費、可標註來源的資料；不使用付費 API。",
     "disclaimer": "資料僅供行程參考，出發前請向官方來源確認。"
   },
@@ -12,15 +12,33 @@
       "id": "restaurant_hk_central_yung_kee",
       "name_zh": "鏞記酒家",
       "name_en": "Yung Kee Restaurant",
-      "cuisine": ["粵菜", "燒味"],
+      "cuisine": [
+        "粵菜",
+        "燒味"
+      ],
       "district": "中西區",
       "area": "中環",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.2839,
+        "lng": 114.1602
+      },
       "description_short": "1942 年創立的中環老牌粵菜酒家，以燒鵝聞名。",
-      "price_range_hkd": { "min": 200, "max": 500 },
-      "meal_types": ["午餐", "晚餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["老字號", "燒鵝", "商務"],
+      "price_range_hkd": {
+        "min": 200,
+        "max": 500
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "老字號",
+        "燒鵝",
+        "商務"
+      ],
       "opening_hours_note": "一般為 11:00–22:30，出發前請查閱官網或致電確認。",
       "reservation_required": true,
       "accessibility": {
@@ -34,21 +52,41 @@
         "https://www.yungkee.com.hk/",
         "https://zh.wikipedia.org/wiki/鏞記酒家"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_central_lan_fong_yuen",
       "name_zh": "蘭芳園",
       "name_en": "Lan Fong Yuen",
-      "cuisine": ["港式", "茶餐廳"],
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
       "district": "中西區",
       "area": "中環",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.2839,
+        "lng": 114.1602
+      },
       "description_short": "1952 年創辦的大牌檔茶餐廳，以絲襪奶茶與撈丁聞名。",
-      "price_range_hkd": { "min": 40, "max": 90 },
-      "meal_types": ["早餐", "午餐", "下午茶"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["茶餐廳", "奶茶", "大牌檔"],
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "茶餐廳",
+        "奶茶",
+        "大牌檔"
+      ],
       "opening_hours_note": "一般為 07:00–22:00，星期日及公眾假期或休息，出發前請確認。",
       "reservation_required": false,
       "accessibility": {
@@ -61,21 +99,41 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/蘭芳園"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_central_luk_yu_tea_house",
       "name_zh": "陸羽茶室",
       "name_en": "Luk Yu Tea House",
-      "cuisine": ["粵菜", "點心", "茶樓"],
+      "cuisine": [
+        "粵菜",
+        "點心",
+        "茶樓"
+      ],
       "district": "中西區",
       "area": "中環",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.2839,
+        "lng": 114.1602
+      },
       "description_short": "1933 年創辦的傳統粵式茶室，以懷舊裝潢與手工點心聞名。",
-      "price_range_hkd": { "min": 150, "max": 350 },
-      "meal_types": ["早餐", "午餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["老字號", "點心", "懷舊"],
+      "price_range_hkd": {
+        "min": 150,
+        "max": 350
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "老字號",
+        "點心",
+        "懷舊"
+      ],
       "opening_hours_note": "一般為 09:00–20:00，出發前請致電確認。",
       "reservation_required": true,
       "accessibility": {
@@ -88,21 +146,42 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/陸羽茶室"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_tsim_sha_tsui_tsui_wah",
       "name_zh": "翠華餐廳",
       "name_en": "Tsui Wah Restaurant",
-      "cuisine": ["港式", "茶餐廳"],
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
       "district": "油尖旺區",
       "area": "尖沙咀",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.2996,
+        "lng": 114.1742
+      },
       "description_short": "香港連鎖茶餐廳，供應奶茶、菠蘿油、碟頭飯等港式餐點。",
-      "price_range_hkd": { "min": 60, "max": 150 },
-      "meal_types": ["早餐", "午餐", "下午茶", "晚餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["連鎖", "茶餐廳", "方便"],
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "連鎖",
+        "茶餐廳",
+        "方便"
+      ],
       "opening_hours_note": "一般為 07:00–00:00，各分店時間不同，出發前請查閱官網。",
       "reservation_required": false,
       "accessibility": {
@@ -116,21 +195,41 @@
         "https://www.tsuiwah.com/",
         "https://zh.wikipedia.org/wiki/翠華餐廳"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_tsim_sha_tsui_din_tai_fung",
       "name_zh": "鼎泰豐",
       "name_en": "Din Tai Fung",
-      "cuisine": ["台灣菜", "點心", "小籠包"],
+      "cuisine": [
+        "台灣菜",
+        "點心",
+        "小籠包"
+      ],
       "district": "油尖旺區",
       "area": "尖沙咀",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.2996,
+        "lng": 114.1742
+      },
       "description_short": "源自台北的點心餐廳，以小籠包與中式麵點聞名。",
-      "price_range_hkd": { "min": 150, "max": 300 },
-      "meal_types": ["午餐", "晚餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["小籠包", "連鎖", "家庭"],
+      "price_range_hkd": {
+        "min": 150,
+        "max": 300
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "小籠包",
+        "連鎖",
+        "家庭"
+      ],
       "opening_hours_note": "一般為 11:00–22:00，出發前請查閱官網或分店資料。",
       "reservation_required": false,
       "accessibility": {
@@ -143,21 +242,42 @@
       "source_urls": [
         "https://www.dintaifung.com.hk/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_tsim_sha_tsui_sweet_dynasty",
       "name_zh": "糖朝",
       "name_en": "The Sweet Dynasty",
-      "cuisine": ["甜品", "粵菜"],
+      "cuisine": [
+        "甜品",
+        "粵菜"
+      ],
       "district": "油尖旺區",
       "area": "尖沙咀",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.2996,
+        "lng": 114.1742
+      },
       "description_short": "1991 年創立的甜品與粵菜餐廳，以木桶豆腐花及糖水聞名。",
-      "price_range_hkd": { "min": 60, "max": 150 },
-      "meal_types": ["午餐", "下午茶", "晚餐", "宵夜"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["甜品", "糖水", "宵夜"],
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "下午茶",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "甜品",
+        "糖水",
+        "宵夜"
+      ],
       "opening_hours_note": "一般為 10:00–00:00，分店位置與營業情況或有變動，出發前請確認。",
       "reservation_required": false,
       "accessibility": {
@@ -170,21 +290,38 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/糖朝"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_mong_kok_fat_jei",
       "name_zh": "肥姐小食店",
       "name_en": "Fat Jei Snack Shop",
-      "cuisine": ["港式", "街頭小食"],
+      "cuisine": [
+        "港式",
+        "街頭小食"
+      ],
       "district": "油尖旺區",
       "area": "旺角",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.3213,
+        "lng": 114.1714
+      },
       "description_short": "旺角街頭小食店，以鹵味串、生腸與墨魚聞名，常有人龍。",
-      "price_range_hkd": { "min": 20, "max": 60 },
-      "meal_types": ["下午茶", "宵夜"],
+      "price_range_hkd": {
+        "min": 20,
+        "max": 60
+      },
+      "meal_types": [
+        "下午茶",
+        "宵夜"
+      ],
       "dietary_options": [],
-      "tags": ["街頭小食", "排隊", "平價"],
+      "tags": [
+        "街頭小食",
+        "排隊",
+        "平價"
+      ],
       "opening_hours_note": "一般下午至晚上營業，約 14:00–23:00，售完即止。",
       "reservation_required": false,
       "accessibility": {
@@ -197,21 +334,41 @@
       "source_urls": [
         "https://www.openrice.com/zh/hongkong/r-肥姐小食店-旺角-港式-r18013/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_mong_kok_chrisly_cafe",
       "name_zh": "華星冰室",
       "name_en": "Chrisly Cafe",
-      "cuisine": ["港式", "冰室"],
+      "cuisine": [
+        "港式",
+        "冰室"
+      ],
       "district": "油尖旺區",
       "area": "旺角",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.3213,
+        "lng": 114.1714
+      },
       "description_short": "以 1980 年代情懷為主題的冰室，招牌為黑松露炒蛋多士。",
-      "price_range_hkd": { "min": 50, "max": 100 },
-      "meal_types": ["早餐", "午餐", "下午茶"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["冰室", "炒蛋", "懷舊"],
+      "price_range_hkd": {
+        "min": 50,
+        "max": 100
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "冰室",
+        "炒蛋",
+        "懷舊"
+      ],
       "opening_hours_note": "一般為 07:00–22:00，各分店時間不同。",
       "reservation_required": false,
       "accessibility": {
@@ -224,21 +381,40 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/華星冰室"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_mong_kok_tam_jai_sam_gor",
       "name_zh": "譚仔三哥米線",
       "name_en": "TamJai SamGor Mixian",
-      "cuisine": ["雲南米線", "川辣"],
+      "cuisine": [
+        "雲南米線",
+        "川辣"
+      ],
       "district": "油尖旺區",
       "area": "旺角",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.3213,
+        "lng": 114.1714
+      },
       "description_short": "香港米線連鎖店，以自選配料與麻辣湯底聞名。",
-      "price_range_hkd": { "min": 50, "max": 90 },
-      "meal_types": ["午餐", "晚餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["米線", "平價", "快速"],
+      "price_range_hkd": {
+        "min": 50,
+        "max": 90
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "米線",
+        "平價",
+        "快速"
+      ],
       "opening_hours_note": "一般為 11:00–22:30，各分店時間不同。",
       "reservation_required": false,
       "accessibility": {
@@ -251,21 +427,40 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/譚仔三哥米線"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_causeway_bay_ho_hung_kei",
       "name_zh": "何洪記",
       "name_en": "Ho Hung Kee",
-      "cuisine": ["粵菜", "粥麵"],
+      "cuisine": [
+        "粵菜",
+        "粥麵"
+      ],
       "district": "灣仔區",
       "area": "銅鑼灣",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.282,
+        "lng": 114.187
+      },
       "description_short": "銅鑼灣老牌粥麵店，以雲吞麵、粥品與乾炒牛河聞名。",
-      "price_range_hkd": { "min": 80, "max": 200 },
-      "meal_types": ["午餐", "晚餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["雲吞麵", "粥品", "老字號"],
+      "price_range_hkd": {
+        "min": 80,
+        "max": 200
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "雲吞麵",
+        "粥品",
+        "老字號"
+      ],
       "opening_hours_note": "一般為 11:00–23:00，出發前請確認。",
       "reservation_required": false,
       "accessibility": {
@@ -278,21 +473,39 @@
       "source_urls": [
         "https://www.openrice.com/zh/hongkong/r-何洪記-銅鑼灣-粵菜-廣東-粥品-r114105/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_causeway_bay_ichiran",
       "name_zh": "一蘭拉麵",
       "name_en": "Ichiran Ramen",
-      "cuisine": ["日本菜", "拉麵"],
+      "cuisine": [
+        "日本菜",
+        "拉麵"
+      ],
       "district": "灣仔區",
       "area": "銅鑼灣",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.282,
+        "lng": 114.187
+      },
       "description_short": "源自福岡的豚骨拉麵連鎖店，以個人座位與自選口味聞名。",
-      "price_range_hkd": { "min": 80, "max": 150 },
-      "meal_types": ["午餐", "晚餐", "宵夜"],
+      "price_range_hkd": {
+        "min": 80,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
       "dietary_options": [],
-      "tags": ["拉麵", "連鎖", "宵夜"],
+      "tags": [
+        "拉麵",
+        "連鎖",
+        "宵夜"
+      ],
       "opening_hours_note": "一般為 11:00–翌日 02:00，出發前請查閱官網或分店資料。",
       "reservation_required": false,
       "accessibility": {
@@ -305,21 +518,40 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/一蘭拉麵"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_causeway_bay_honeymoon_dessert",
       "name_zh": "滿記甜品",
       "name_en": "Honeymoon Dessert",
-      "cuisine": ["甜品", "糖水"],
+      "cuisine": [
+        "甜品",
+        "糖水"
+      ],
       "district": "灣仔區",
       "area": "銅鑼灣",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.282,
+        "lng": 114.187
+      },
       "description_short": "1995 年源於西貢的甜品連鎖店，以芒果、榴槤等手造甜品聞名。",
-      "price_range_hkd": { "min": 40, "max": 90 },
-      "meal_types": ["下午茶", "宵夜"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["甜品", "連鎖", "芒果"],
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "下午茶",
+        "宵夜"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "甜品",
+        "連鎖",
+        "芒果"
+      ],
       "opening_hours_note": "一般為 12:00–23:00，各分店時間不同。",
       "reservation_required": false,
       "accessibility": {
@@ -332,21 +564,41 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/滿記甜品"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_sham_shui_po_tim_ho_wan",
       "name_zh": "添好運點心專門店",
       "name_en": "Tim Ho Wan",
-      "cuisine": ["粵菜", "點心"],
+      "cuisine": [
+        "粵菜",
+        "點心"
+      ],
       "district": "深水埗區",
       "area": "深水埗",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.3327,
+        "lng": 114.1642
+      },
       "description_short": "由前酒店點心主管創辦的點心店，以酥皮焗叉燒包聞名。",
-      "price_range_hkd": { "min": 60, "max": 120 },
-      "meal_types": ["早餐", "午餐", "下午茶"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["點心", "米芝蓮", "排隊"],
+      "price_range_hkd": {
+        "min": 60,
+        "max": 120
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "點心",
+        "米芝蓮",
+        "排隊"
+      ],
       "opening_hours_note": "一般為 10:00–21:30，出發前請查閱官網或分店資料。",
       "reservation_required": false,
       "accessibility": {
@@ -360,21 +612,41 @@
         "https://www.timhowan.com/",
         "https://zh.wikipedia.org/wiki/添好運點心專門店"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_sham_shui_po_lau_sum_kee",
       "name_zh": "劉森記麵家",
       "name_en": "Lau Sum Kee Noodle",
-      "cuisine": ["港式", "竹昇麵"],
+      "cuisine": [
+        "港式",
+        "竹昇麵"
+      ],
       "district": "深水埗區",
       "area": "深水埗",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.3327,
+        "lng": 114.1642
+      },
       "description_short": "深水埗老字號麵家，以竹昇麵、蝦子撈麵與牛腩聞名。",
-      "price_range_hkd": { "min": 40, "max": 90 },
-      "meal_types": ["午餐", "下午茶", "晚餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["竹昇麵", "老字號", "平價"],
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "午餐",
+        "下午茶",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "竹昇麵",
+        "老字號",
+        "平價"
+      ],
       "opening_hours_note": "一般為 12:00–22:00，出發前請確認。",
       "reservation_required": false,
       "accessibility": {
@@ -387,21 +659,41 @@
       "source_urls": [
         "https://www.openrice.com/zh/hongkong/r-劉森記麵家-深水埗-港式-粉麵-米線-r10414/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_sham_shui_po_hop_yick_tai",
       "name_zh": "合益泰小食",
       "name_en": "Hop Yick Tai",
-      "cuisine": ["港式", "腸粉"],
+      "cuisine": [
+        "港式",
+        "腸粉"
+      ],
       "district": "深水埗區",
       "area": "深水埗",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.3327,
+        "lng": 114.1642
+      },
       "description_short": "深水埗街坊小食店，以布拉腸粉、豆漿與油器聞名。",
-      "price_range_hkd": { "min": 20, "max": 50 },
-      "meal_types": ["早餐", "午餐", "下午茶"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["腸粉", "平價", "街坊"],
+      "price_range_hkd": {
+        "min": 20,
+        "max": 50
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "腸粉",
+        "平價",
+        "街坊"
+      ],
       "opening_hours_note": "一般為 06:30–20:00，售完即止。",
       "reservation_required": false,
       "accessibility": {
@@ -414,21 +706,41 @@
       "source_urls": [
         "https://www.openrice.com/zh/hongkong/r-合益泰小食-深水埗-港式-中式包點-r11291/"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_yau_ma_tei_mido_cafe",
       "name_zh": "美都餐室",
       "name_en": "Mido Cafe",
-      "cuisine": ["港式", "茶餐廳"],
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
       "district": "油尖旺區",
       "area": "油麻地",
-      "coordinates": { "lat": 22.31024, "lng": 114.17032 },
+      "coordinates": {
+        "lat": 22.31024,
+        "lng": 114.17032
+      },
       "description_short": "1950 年開業的舊式街角茶餐廳，保留卡座與馬賽克地磚。",
-      "price_range_hkd": { "min": 50, "max": 110 },
-      "meal_types": ["早餐", "午餐", "下午茶"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["懷舊", "茶餐廳", "打卡"],
+      "price_range_hkd": {
+        "min": 50,
+        "max": 110
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "懷舊",
+        "茶餐廳",
+        "打卡"
+      ],
       "opening_hours_note": "一般為 11:00–21:00，營業情況或有變動，出發前請確認。",
       "reservation_required": false,
       "accessibility": {
@@ -447,15 +759,33 @@
       "id": "restaurant_hk_yau_ma_tei_hing_kee",
       "name_zh": "興記煲仔飯",
       "name_en": "Hing Kee Claypot Rice",
-      "cuisine": ["粵菜", "煲仔飯"],
+      "cuisine": [
+        "粵菜",
+        "煲仔飯"
+      ],
       "district": "油尖旺區",
       "area": "油麻地",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.313,
+        "lng": 114.172
+      },
       "description_short": "1980 年開業的廟街煲仔飯名店，以平價煲仔飯與煎蠔餅聞名。",
-      "price_range_hkd": { "min": 60, "max": 150 },
-      "meal_types": ["晚餐", "宵夜"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["煲仔飯", "廟街", "宵夜"],
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "煲仔飯",
+        "廟街",
+        "宵夜"
+      ],
       "opening_hours_note": "一般為 17:00–00:00，各分店時間不同。",
       "reservation_required": false,
       "accessibility": {
@@ -468,21 +798,40 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/興記煲仔飯"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
     },
     {
       "id": "restaurant_hk_yau_ma_tei_tai_ping_koon",
       "name_zh": "太平館餐廳",
       "name_en": "Tai Ping Koon Restaurant",
-      "cuisine": ["豉油西餐", "粵式西餐"],
+      "cuisine": [
+        "豉油西餐",
+        "粵式西餐"
+      ],
       "district": "油尖旺區",
       "area": "油麻地",
-      "coordinates": null,
+      "coordinates": {
+        "lat": 22.313,
+        "lng": 114.172
+      },
       "description_short": "1860 年源於廣州的豉油西餐廳，招牌菜包括燒乳鴿與瑞士汁雞翼。",
-      "price_range_hkd": { "min": 150, "max": 350 },
-      "meal_types": ["午餐", "晚餐"],
-      "dietary_options": ["素食可詢問"],
-      "tags": ["老字號", "豉油西餐", "家庭"],
+      "price_range_hkd": {
+        "min": 150,
+        "max": 350
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "老字號",
+        "豉油西餐",
+        "家庭"
+      ],
       "opening_hours_note": "一般為 11:30–22:00，出發前請確認分店時間。",
       "reservation_required": true,
       "accessibility": {
@@ -495,7 +844,2350 @@
       "source_urls": [
         "https://zh.wikipedia.org/wiki/太平館餐廳"
       ],
-      "last_verified": "2026-11-30"
+      "last_verified": "2026-11-30",
+      "coord_is_estimated": true
+    },
+    {
+      "id": "restaurant_hk_central_kau_kee",
+      "name_zh": "九記牛腩",
+      "name_en": "Kau Kee",
+      "cuisine": [
+        "粵菜",
+        "麵食"
+      ],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": {
+        "lat": 22.2825,
+        "lng": 114.1545
+      },
+      "coord_is_estimated": true,
+      "description_short": "中環著名的清湯牛腩店，經常排隊。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 120
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "老字號",
+        "牛腩"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=九記牛腩"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_central_sing_heung_yuen",
+      "name_zh": "勝香園",
+      "name_en": "Sing Heung Yuen",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": {
+        "lat": 22.282,
+        "lng": 114.154
+      },
+      "coord_is_estimated": true,
+      "description_short": "中環著名的鐵皮大排檔，以番茄麵與檸檬茶聞名。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 80
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "大排檔",
+        "番茄麵"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=勝香園"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_central_tai_cheong_bakery",
+      "name_zh": "泰昌餅家",
+      "name_en": "Tai Cheong Bakery",
+      "cuisine": [
+        "港式",
+        "餅店"
+      ],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": {
+        "lat": 22.2822,
+        "lng": 114.1552
+      },
+      "coord_is_estimated": true,
+      "description_short": "以酥皮蛋撻聞名的中環老字號餅店。",
+      "price_range_hkd": {
+        "min": 20,
+        "max": 60
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "蛋撻",
+        "老字號"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=泰昌餅家"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_central_honolulu_cafe",
+      "name_zh": "檀島咖啡餅店",
+      "name_en": "Honolulu Coffee Shop",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": {
+        "lat": 22.2815,
+        "lng": 114.156
+      },
+      "coord_is_estimated": true,
+      "description_short": "中環老牌茶餐廳，以酥皮蛋撻與咖啡聞名。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 100
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "蛋撻",
+        "咖啡"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=檀島咖啡餅店"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_central_wah_fung",
+      "name_zh": "華豐燒臘",
+      "name_en": "Wah Fung Roast",
+      "cuisine": [
+        "粵菜",
+        "燒味"
+      ],
+      "district": "中西區",
+      "area": "中環",
+      "coordinates": {
+        "lat": 22.283,
+        "lng": 114.1565
+      },
+      "coord_is_estimated": true,
+      "description_short": "中環的燒味快餐店，供應叉燒、燒鵝等。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 100
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "燒味",
+        "快餐"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=華豐燒臘"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_macau_restaurant",
+      "name_zh": "澳門茶餐廳",
+      "name_en": "Macau Restaurant",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": {
+        "lat": 22.297,
+        "lng": 114.171
+      },
+      "coord_is_estimated": true,
+      "description_short": "尖沙咀的港式茶餐廳，供應豬扒包與粉麵。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 140
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "茶餐廳",
+        "豬扒包"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=澳門茶餐廳"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_ichiran_tst",
+      "name_zh": "一蘭拉麵（尖沙咀）",
+      "name_en": "Ichiran Ramen (TST)",
+      "cuisine": [
+        "日本菜",
+        "拉麵"
+      ],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": {
+        "lat": 22.2985,
+        "lng": 114.1725
+      },
+      "coord_is_estimated": true,
+      "description_short": "日本連鎖拉麵店，設個人座位。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 160
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=一蘭拉麵（尖沙咀）"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_shanghai_lao_lao",
+      "name_zh": "上海姥姥",
+      "name_en": "Shanghai Lao Lao",
+      "cuisine": [
+        "上海菜",
+        "中菜"
+      ],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": {
+        "lat": 22.2965,
+        "lng": 114.1735
+      },
+      "coord_is_estimated": true,
+      "description_short": "尖沙咀的上海菜餐廳，供應小籠包與滬式小菜。",
+      "price_range_hkd": {
+        "min": 100,
+        "max": 200
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "滬菜",
+        "小籠包"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=上海姥姥"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_ba_wang",
+      "name_zh": "霸王山莊",
+      "name_en": "Ba Wang Shan Zhuang",
+      "cuisine": [
+        "川菜",
+        "中菜"
+      ],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": {
+        "lat": 22.2975,
+        "lng": 114.1705
+      },
+      "coord_is_estimated": true,
+      "description_short": "尖沙咀的川菜館，菜式偏辣。",
+      "price_range_hkd": {
+        "min": 100,
+        "max": 220
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "川菜",
+        "辣"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=霸王山莊"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_tsim_sha_tsui_dragon_king",
+      "name_zh": "龍皇酒家",
+      "name_en": "Dragon King Restaurant",
+      "cuisine": [
+        "粵菜",
+        "海鮮"
+      ],
+      "district": "油尖旺區",
+      "area": "尖沙咀",
+      "coordinates": {
+        "lat": 22.298,
+        "lng": 114.174
+      },
+      "coord_is_estimated": true,
+      "description_short": "尖沙咀的酒樓，供應粵菜與海鮮。",
+      "price_range_hkd": {
+        "min": 150,
+        "max": 350
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "酒樓",
+        "海鮮"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=龍皇酒家"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_kam_wah_cafe",
+      "name_zh": "金華冰廳",
+      "name_en": "Kam Wah Cafe",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": {
+        "lat": 22.3185,
+        "lng": 114.17
+      },
+      "coord_is_estimated": true,
+      "description_short": "旺角著名的冰室，以菠蘿油與奶茶聞名。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "菠蘿油",
+        "奶茶"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=金華冰廳"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_fu_kee",
+      "name_zh": "富記粥品",
+      "name_en": "Fu Kee Congee",
+      "cuisine": [
+        "粵菜",
+        "粥品"
+      ],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": {
+        "lat": 22.3195,
+        "lng": 114.169
+      },
+      "coord_is_estimated": true,
+      "description_short": "旺角的粥品店，供應生滾粥與油器。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "粥品",
+        "老字號"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=富記粥品"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_mui_kee",
+      "name_zh": "妹記大排檔",
+      "name_en": "Mui Kee Dai Pai Dong",
+      "cuisine": [
+        "粵菜",
+        "小炒"
+      ],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": {
+        "lat": 22.32,
+        "lng": 114.1685
+      },
+      "coord_is_estimated": true,
+      "description_short": "旺角的大排檔式小炒店。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "大排檔",
+        "小炒"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=妹記大排檔"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_satay_king",
+      "name_zh": "沙嗲王",
+      "name_en": "Satay King",
+      "cuisine": [
+        "東南亞",
+        "港式"
+      ],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": {
+        "lat": 22.3175,
+        "lng": 114.1695
+      },
+      "coord_is_estimated": true,
+      "description_short": "連鎖餐廳，供應沙嗲與東南亞菜式。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 180
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "沙嗲",
+        "連鎖"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=沙嗲王"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_mong_kok_one_dim_sum",
+      "name_zh": "一點心",
+      "name_en": "One Dim Sum",
+      "cuisine": [
+        "粵菜",
+        "點心"
+      ],
+      "district": "油尖旺區",
+      "area": "旺角",
+      "coordinates": {
+        "lat": 22.318,
+        "lng": 114.168
+      },
+      "coord_is_estimated": true,
+      "description_short": "旺角的點心店，以平價點心聞名。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 120
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "點心",
+        "米芝蓮"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=一點心"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_under_bridge_spicy_crab",
+      "name_zh": "橋底辣蟹",
+      "name_en": "Under Bridge Spicy Crab",
+      "cuisine": [
+        "粵菜",
+        "海鮮"
+      ],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": {
+        "lat": 22.2795,
+        "lng": 114.1845
+      },
+      "coord_is_estimated": true,
+      "description_short": "銅鑼灣的避風塘辣蟹餐廳。",
+      "price_range_hkd": {
+        "min": 200,
+        "max": 500
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "辣蟹",
+        "海鮮"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=橋底辣蟹"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_snake_king_2",
+      "name_zh": "蛇王二",
+      "name_en": "Snake King 2",
+      "cuisine": [
+        "粵菜",
+        "蛇羹"
+      ],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": {
+        "lat": 22.2805,
+        "lng": 114.1835
+      },
+      "coord_is_estimated": true,
+      "description_short": "銅鑼灣的老牌蛇羹店。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 180
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "蛇羹",
+        "老字號"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=蛇王二"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_tsui_wah_cwb",
+      "name_zh": "翠華餐廳（銅鑼灣）",
+      "name_en": "Tsui Wah Restaurant (CWB)",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": {
+        "lat": 22.28,
+        "lng": 114.184
+      },
+      "coord_is_estimated": true,
+      "description_short": "連鎖港式茶餐廳，供應粉麵、飯類與奶茶。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "茶餐廳",
+        "連鎖"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=翠華餐廳（銅鑼灣）"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_danish_bakery",
+      "name_zh": "丹麥餅店",
+      "name_en": "Danish Bakery",
+      "cuisine": [
+        "港式",
+        "餅店"
+      ],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": {
+        "lat": 22.2792,
+        "lng": 114.1838
+      },
+      "coord_is_estimated": true,
+      "description_short": "銅鑼灣的傳統餅店，供應麵包與蛋撻。",
+      "price_range_hkd": {
+        "min": 20,
+        "max": 60
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "麵包",
+        "蛋撻"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=丹麥餅店"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_causeway_bay_hei_hei_cafe",
+      "name_zh": "喜喜冰室",
+      "name_en": "Hei Hei Cafe",
+      "cuisine": [
+        "港式",
+        "冰室"
+      ],
+      "district": "灣仔區",
+      "area": "銅鑼灣",
+      "coordinates": {
+        "lat": 22.2808,
+        "lng": 114.1848
+      },
+      "coord_is_estimated": true,
+      "description_short": "銅鑼灣的懷舊冰室，供應常餐與粉麵。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 110
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "冰室",
+        "懷舊"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=喜喜冰室"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_wai_kee",
+      "name_zh": "維記咖啡粉麵",
+      "name_en": "Wai Kee",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": {
+        "lat": 22.3305,
+        "lng": 114.1615
+      },
+      "coord_is_estimated": true,
+      "description_short": "深水埗的老牌茶餐廳，以豬潤牛肉麵聞名。",
+      "price_range_hkd": {
+        "min": 30,
+        "max": 70
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "豬潤麵",
+        "老字號"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=維記咖啡粉麵"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_kwan_kee",
+      "name_zh": "坤記糕品",
+      "name_en": "Kwan Kee Store",
+      "cuisine": [
+        "港式",
+        "甜品"
+      ],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": {
+        "lat": 22.3298,
+        "lng": 114.1618
+      },
+      "coord_is_estimated": true,
+      "description_short": "深水埗的傳統糕品店，供應白糖糕、砵仔糕等。",
+      "price_range_hkd": {
+        "min": 20,
+        "max": 50
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "糕點",
+        "老字號"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=坤記糕品"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_sun_heung_yuen",
+      "name_zh": "新香園",
+      "name_en": "Sun Heung Yuen",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": {
+        "lat": 22.3312,
+        "lng": 114.1625
+      },
+      "coord_is_estimated": true,
+      "description_short": "深水埗的街坊茶餐廳，以蛋牛治聞名。",
+      "price_range_hkd": {
+        "min": 30,
+        "max": 70
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "蛋牛治",
+        "茶餐廳"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=新香園"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_man_kee",
+      "name_zh": "文記車仔麵",
+      "name_en": "Man Kee Cart Noodles",
+      "cuisine": [
+        "港式",
+        "車仔麵"
+      ],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": {
+        "lat": 22.33,
+        "lng": 114.1622
+      },
+      "coord_is_estimated": true,
+      "description_short": "深水埗的車仔麵店，配料選擇多。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 80
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "車仔麵"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=文記車仔麵"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sham_shui_po_keung_kee",
+      "name_zh": "強記大排檔",
+      "name_en": "Keung Kee Dai Pai Dong",
+      "cuisine": [
+        "粵菜",
+        "小炒"
+      ],
+      "district": "深水埗區",
+      "area": "深水埗",
+      "coordinates": {
+        "lat": 22.3295,
+        "lng": 114.161
+      },
+      "coord_is_estimated": true,
+      "description_short": "深水埗的大排檔式小炒店。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "大排檔",
+        "小炒"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=強記大排檔"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_temple_street_dai_pai_dong",
+      "name_zh": "廟街大排檔",
+      "name_en": "Temple Street Dai Pai Dong",
+      "cuisine": [
+        "粵菜",
+        "小炒"
+      ],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": {
+        "lat": 22.3105,
+        "lng": 114.1705
+      },
+      "coord_is_estimated": true,
+      "description_short": "廟街一帶的大排檔，晚上氣氛熱鬧。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "大排檔",
+        "廟街"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=廟街大排檔"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_four_seasons",
+      "name_zh": "四季煲仔飯",
+      "name_en": "Four Seasons Claypot Rice",
+      "cuisine": [
+        "粵菜",
+        "煲仔飯"
+      ],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": {
+        "lat": 22.31,
+        "lng": 114.1712
+      },
+      "coord_is_estimated": true,
+      "description_short": "油麻地的煲仔飯店，秋冬尤其受歡迎。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 130
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "煲仔飯"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=四季煲仔飯"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_australia_dairy",
+      "name_zh": "澳洲牛奶公司",
+      "name_en": "Australia Dairy Company",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": {
+        "lat": 22.3045,
+        "lng": 114.1705
+      },
+      "coord_is_estimated": true,
+      "description_short": "佐敦的老牌茶餐廳，以炒蛋多士與燉奶聞名。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 80
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "炒蛋",
+        "燉奶"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=澳洲牛奶公司"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_yee_shun",
+      "name_zh": "義順牛奶公司",
+      "name_en": "Yee Shun Milk Company",
+      "cuisine": [
+        "港式",
+        "甜品"
+      ],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": {
+        "lat": 22.3055,
+        "lng": 114.171
+      },
+      "coord_is_estimated": true,
+      "description_short": "以雙皮奶與燉奶聞名的甜品店。",
+      "price_range_hkd": {
+        "min": 30,
+        "max": 70
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "燉奶",
+        "雙皮奶"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=義順牛奶公司"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_yau_ma_tei_sun_hing_chan",
+      "name_zh": "新興棧食家",
+      "name_en": "Sun Hing Chan",
+      "cuisine": [
+        "粵菜",
+        "小菜"
+      ],
+      "district": "油尖旺區",
+      "area": "油麻地",
+      "coordinates": {
+        "lat": 22.3115,
+        "lng": 114.1702
+      },
+      "coord_is_estimated": true,
+      "description_short": "油麻地的街坊小菜館。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 120
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "小菜",
+        "街坊"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=新興棧食家"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_tai_o_bakery",
+      "name_zh": "大澳餅店",
+      "name_en": "Tai O Bakery",
+      "cuisine": [
+        "港式",
+        "餅店"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.2523,
+        "lng": 113.8655
+      },
+      "coord_is_estimated": true,
+      "description_short": "大澳著名的餅店，以即炸沙翁聞名。",
+      "price_range_hkd": {
+        "min": 15,
+        "max": 40
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "沙翁",
+        "大澳"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=大澳餅店"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_sam_jaam_dang",
+      "name_zh": "三盞燈茶座",
+      "name_en": "Sam Jaam Dang",
+      "cuisine": [
+        "港式",
+        "茶座"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.2525,
+        "lng": 113.8648
+      },
+      "coord_is_estimated": true,
+      "description_short": "大澳的茶座，可在棚屋環境用餐。",
+      "price_range_hkd": {
+        "min": 30,
+        "max": 70
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "茶座",
+        "棚屋"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=三盞燈茶座"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_so_lo",
+      "name_zh": "蘇廬",
+      "name_en": "Solo",
+      "cuisine": [
+        "西式",
+        "咖啡店"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.2521,
+        "lng": 113.8652
+      },
+      "coord_is_estimated": true,
+      "description_short": "大澳的棚屋咖啡店，可看漁村景色。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 140
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "咖啡",
+        "棚屋景"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=蘇廬"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_wang_shui_du",
+      "name_zh": "橫水渡小廚",
+      "name_en": "Wang Shui Du",
+      "cuisine": [
+        "粵菜",
+        "海鮮"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.2518,
+        "lng": 113.8645
+      },
+      "coord_is_estimated": true,
+      "description_short": "大澳的海鮮小廚，供應地道漁村菜式。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 200
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "海鮮",
+        "大澳"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=橫水渡小廚"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_po_lin_veg",
+      "name_zh": "寶蓮禪寺齋堂",
+      "name_en": "Po Lin Monastery Vegetarian",
+      "cuisine": [
+        "素食",
+        "中菜"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.255,
+        "lng": 113.9065
+      },
+      "coord_is_estimated": true,
+      "description_short": "寶蓮禪寺的齋堂，供應素菜。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "素食",
+        "寺院"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=寶蓮禪寺齋堂"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_ngong_ping_kitchen",
+      "name_zh": "昂坪膳坊",
+      "name_en": "Ngong Ping Kitchen",
+      "cuisine": [
+        "中菜",
+        "快餐"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.2562,
+        "lng": 113.9028
+      },
+      "coord_is_estimated": true,
+      "description_short": "昂坪市集的餐飲店，供應簡餐與小食。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 140
+      },
+      "meal_types": [
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [
+        "素食可詢問"
+      ],
+      "tags": [
+        "昂坪",
+        "快餐"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=昂坪膳坊"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_citygate_food_court",
+      "name_zh": "東薈城美食廣場",
+      "name_en": "Citygate Food Court",
+      "cuisine": [
+        "多國菜",
+        "美食廣場"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.2895,
+        "lng": 113.941
+      },
+      "coord_is_estimated": true,
+      "description_short": "東涌東薈城的名店倉美食廣場，選擇多元。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 120
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "美食廣場",
+        "東涌"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=東薈城美食廣場"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_lantau_starbucks_tung_chung",
+      "name_zh": "星巴克（東涌）",
+      "name_en": "Starbucks (Tung Chung)",
+      "cuisine": [
+        "咖啡店",
+        "西式"
+      ],
+      "district": "離島區",
+      "area": "大嶼山",
+      "coordinates": {
+        "lat": 22.289,
+        "lng": 113.9415
+      },
+      "coord_is_estimated": true,
+      "description_short": "東涌的連鎖咖啡店，供應咖啡與輕食。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "咖啡",
+        "連鎖"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=星巴克（東涌）"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_chuen_kee",
+      "name_zh": "全記海鮮酒家",
+      "name_en": "Chuen Kee Seafood",
+      "cuisine": [
+        "粵菜",
+        "海鮮"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.3815,
+        "lng": 114.2715
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢海鮮街的老牌海鮮酒家。",
+      "price_range_hkd": {
+        "min": 200,
+        "max": 500
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "海鮮",
+        "西貢"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=全記海鮮酒家"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_shing_kee",
+      "name_zh": "勝記海鮮酒家",
+      "name_en": "Shing Kee Seafood",
+      "cuisine": [
+        "粵菜",
+        "海鮮"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.3812,
+        "lng": 114.2712
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢的海鮮酒家，可代客加工海鮮。",
+      "price_range_hkd": {
+        "min": 200,
+        "max": 500
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "海鮮",
+        "西貢"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=勝記海鮮酒家"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_tung_kee",
+      "name_zh": "通記海鮮酒家",
+      "name_en": "Tung Kee Seafood",
+      "cuisine": [
+        "粵菜",
+        "海鮮"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.3818,
+        "lng": 114.2718
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢海鮮街的海鮮酒家。",
+      "price_range_hkd": {
+        "min": 180,
+        "max": 450
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "海鮮",
+        "西貢"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=通記海鮮酒家"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_hung_kee",
+      "name_zh": "洪記海鮮",
+      "name_en": "Hung Kee Seafood",
+      "cuisine": [
+        "粵菜",
+        "海鮮"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.381,
+        "lng": 114.2708
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢的海鮮餐廳，供應時令海鮮。",
+      "price_range_hkd": {
+        "min": 180,
+        "max": 450
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "海鮮",
+        "西貢"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=洪記海鮮"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_honeymoon_sai_kung",
+      "name_zh": "滿記甜品（西貢）",
+      "name_en": "Honeymoon Dessert (Sai Kung)",
+      "cuisine": [
+        "甜品",
+        "港式"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.3822,
+        "lng": 114.2716
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢的甜品店，供應楊枝甘露等港式甜品。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "下午茶",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "甜品",
+        "榴槤"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=滿記甜品（西貢）"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_sung_kee",
+      "name_zh": "松記車仔麵",
+      "name_en": "Sung Kee Cart Noodles",
+      "cuisine": [
+        "港式",
+        "車仔麵"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.3825,
+        "lng": 114.2722
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢的車仔麵店，配料選擇多。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 80
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "車仔麵"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=松記車仔麵"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_ko_kee",
+      "name_zh": "高記餐廳",
+      "name_en": "Ko Kee Restaurant",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.3828,
+        "lng": 114.2725
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢大街的茶餐廳，早上七時開始供應早餐。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "茶餐廳",
+        "早餐"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=高記餐廳"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_sai_kung_sai_kung_market_food",
+      "name_zh": "西貢街市熟食中心",
+      "name_en": "Sai Kung Market Cooked Food Centre",
+      "cuisine": [
+        "港式",
+        "海鮮"
+      ],
+      "district": "西貢區",
+      "area": "西貢",
+      "coordinates": {
+        "lat": 22.383,
+        "lng": 114.2712
+      },
+      "coord_is_estimated": true,
+      "description_short": "西貢街市的熟食中心，供應粉麵與小菜。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "熟食中心",
+        "街坊"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=西貢街市熟食中心"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_stanley_restaurant",
+      "name_zh": "赤柱餐廳",
+      "name_en": "Stanley Restaurant",
+      "cuisine": [
+        "港式",
+        "西式"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.2178,
+        "lng": 114.2135
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱大街的餐廳，供應港式與西式菜。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 180
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "赤柱",
+        "海景"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=赤柱餐廳"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_pane_e_latte",
+      "name_zh": "Pane e Latte",
+      "name_en": "Pane e Latte",
+      "cuisine": [
+        "意大利菜",
+        "咖啡店"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.2182,
+        "lng": 114.2128
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱市場道的意大利咖啡店，供應麵包與輕食。",
+      "price_range_hkd": {
+        "min": 100,
+        "max": 200
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "咖啡",
+        "麵包"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=Pane e Latte"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_surf_and_turf",
+      "name_zh": "Surf & Turf Grill and Bar",
+      "name_en": "Surf & Turf Grill and Bar",
+      "cuisine": [
+        "多國菜",
+        "酒吧"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.2175,
+        "lng": 114.2122
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱廣場的燒烤酒吧餐廳。",
+      "price_range_hkd": {
+        "min": 200,
+        "max": 400
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "燒烤",
+        "酒吧"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": true,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=Surf & Turf Grill and Bar"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_beef_liberty",
+      "name_zh": "Beef & Liberty（赤柱廣場）",
+      "name_en": "Beef & Liberty (Stanley Plaza)",
+      "cuisine": [
+        "西式",
+        "漢堡"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.2172,
+        "lng": 114.212
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱廣場的漢堡餐廳。",
+      "price_range_hkd": {
+        "min": 150,
+        "max": 300
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "漢堡",
+        "連鎖"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=Beef & Liberty（赤柱廣場）"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_si_yick",
+      "name_zh": "泗益",
+      "name_en": "Si Yick",
+      "cuisine": [
+        "港式",
+        "茶餐廳"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.217,
+        "lng": 114.2138
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱的街坊茶餐廳，供應常餐與粉麵。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "茶餐廳",
+        "赤柱"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=泗益"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_bakehouse_stanley",
+      "name_zh": "Bakehouse（赤柱）",
+      "name_en": "Bakehouse (Stanley)",
+      "cuisine": [
+        "西式",
+        "麵包店"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.2176,
+        "lng": 114.2126
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱的麵包店，以牛角包與蛋撻聞名。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 100
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "麵包",
+        "蛋撻"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=Bakehouse（赤柱）"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_classic_spoon",
+      "name_zh": "The Classic Spoon",
+      "name_en": "The Classic Spoon",
+      "cuisine": [
+        "西式",
+        "全日早餐"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.2173,
+        "lng": 114.2124
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱廣場的西餐廳，供應全日早餐。",
+      "price_range_hkd": {
+        "min": 100,
+        "max": 200
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "全日早餐",
+        "赤柱廣場"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": true,
+        "elderly_friendly": true,
+        "stroller_friendly": true,
+        "note": "商場／海濱一般為平坦地面，設升降機或無障礙通道（估算）。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=The Classic Spoon"
+      ],
+      "last_verified": "2026-12-02"
+    },
+    {
+      "id": "restaurant_hk_stanley_paisano",
+      "name_zh": "Paisano's Pizzeria（赤柱）",
+      "name_en": "Paisano's Pizzeria (Stanley)",
+      "cuisine": [
+        "意大利菜",
+        "薄餅"
+      ],
+      "district": "南區",
+      "area": "赤柱",
+      "coordinates": {
+        "lat": 22.2171,
+        "lng": 114.213
+      },
+      "coord_is_estimated": true,
+      "description_short": "赤柱的薄餅店，供應意式薄餅與小食。",
+      "price_range_hkd": {
+        "min": 100,
+        "max": 220
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "薄餅",
+        "連鎖"
+      ],
+      "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
+      "reservation_required": false,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://www.openrice.com/zh/hongkong/restaurants?what=Paisano's Pizzeria（赤柱）"
+      ],
+      "last_verified": "2026-12-02"
     }
   ]
 }

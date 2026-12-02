@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "region": "HK",
     "locale": "zh-HK",
-    "last_updated": "2026-12-01",
+    "last_updated": "2026-12-02",
     "source_policy": "只使用公開、免費、可標註來源的交通建議；不使用付費 API 或即時班次。",
     "disclaimer": "交通時間與距離為靜態估算，未包含班次、等車、轉乘步行及票價；實際情況或有差異。"
   },
@@ -247,6 +247,166 @@
       "duration_minutes": 12,
       "distance_m": 1000,
       "route_summary": "沿彌敦道向南步行前往，沿途可欣賞街景。"
+    },
+    {
+      "from_area": "中環",
+      "to_area": "大嶼山",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 60,
+      "distance_m": 25000,
+      "route_summary": "乘搭東涌綫至東涌，轉乘大嶼山巴士前往昂坪／大澳（需較長交通時間）。"
+    },
+    {
+      "from_area": "大嶼山",
+      "to_area": "中環",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 60,
+      "distance_m": 25000,
+      "route_summary": "乘搭大嶼山巴士至東涌，轉乘東涌綫前往中環（需較長交通時間）。"
+    },
+    {
+      "from_area": "中環",
+      "to_area": "西貢",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 50,
+      "distance_m": 15000,
+      "route_summary": "乘搭港鐵至彩虹站，轉乘巴士前往西貢市中心（需較長交通時間）。"
+    },
+    {
+      "from_area": "西貢",
+      "to_area": "中環",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 50,
+      "distance_m": 15000,
+      "route_summary": "乘搭巴士至彩虹站，轉乘港鐵前往中環（需較長交通時間）。"
+    },
+    {
+      "from_area": "中環",
+      "to_area": "赤柱",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 45,
+      "distance_m": 12000,
+      "route_summary": "乘搭港鐵至中環／銅鑼灣，轉乘巴士前往赤柱（需較長交通時間）。"
+    },
+    {
+      "from_area": "赤柱",
+      "to_area": "中環",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 45,
+      "distance_m": 12000,
+      "route_summary": "乘搭巴士至市區，轉乘港鐵前往中環（需較長交通時間）。"
+    },
+    {
+      "from_area": "尖沙咀",
+      "to_area": "西貢",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 55,
+      "distance_m": 16000,
+      "route_summary": "乘搭港鐵至彩虹站，轉乘巴士前往西貢（需較長交通時間）。"
+    },
+    {
+      "from_area": "西貢",
+      "to_area": "尖沙咀",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 55,
+      "distance_m": 16000,
+      "route_summary": "乘搭巴士至彩虹站，轉乘港鐵前往尖沙咀（需較長交通時間）。"
+    },
+    {
+      "from_area": "尖沙咀",
+      "to_area": "大嶼山",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 65,
+      "distance_m": 26000,
+      "route_summary": "乘搭港鐵至東涌，轉乘大嶼山巴士（需較長交通時間）。"
+    },
+    {
+      "from_area": "大嶼山",
+      "to_area": "尖沙咀",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 65,
+      "distance_m": 26000,
+      "route_summary": "乘搭大嶼山巴士至東涌，轉乘港鐵前往尖沙咀（需較長交通時間）。"
+    },
+    {
+      "from_area": "銅鑼灣",
+      "to_area": "赤柱",
+      "mode": "巴士",
+      "duration_minutes": 35,
+      "distance_m": 11000,
+      "route_summary": "乘搭巴士前往赤柱（需較長交通時間）。"
+    },
+    {
+      "from_area": "赤柱",
+      "to_area": "銅鑼灣",
+      "mode": "巴士",
+      "duration_minutes": 35,
+      "distance_m": 11000,
+      "route_summary": "乘搭巴士前往銅鑼灣（需較長交通時間）。"
+    },
+    {
+      "from_area": "旺角",
+      "to_area": "西貢",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 50,
+      "distance_m": 15000,
+      "route_summary": "乘搭港鐵至彩虹站，轉乘巴士前往西貢（需較長交通時間）。"
+    },
+    {
+      "from_area": "西貢",
+      "to_area": "旺角",
+      "mode": "港鐵 + 巴士",
+      "duration_minutes": 50,
+      "distance_m": 15000,
+      "route_summary": "乘搭巴士至彩虹站，轉乘港鐵前往旺角（需較長交通時間）。"
+    },
+    {
+      "from_area": "大嶼山",
+      "to_area": "西貢",
+      "mode": "巴士 + 港鐵",
+      "duration_minutes": 90,
+      "distance_m": 35000,
+      "route_summary": "乘搭巴士至東涌，轉乘港鐵及巴士前往西貢（需較長交通時間）。"
+    },
+    {
+      "from_area": "西貢",
+      "to_area": "大嶼山",
+      "mode": "巴士 + 港鐵",
+      "duration_minutes": 90,
+      "distance_m": 35000,
+      "route_summary": "乘搭巴士及港鐵至東涌，轉乘大嶼山巴士（需較長交通時間）。"
+    },
+    {
+      "from_area": "大嶼山",
+      "to_area": "赤柱",
+      "mode": "巴士 + 港鐵",
+      "duration_minutes": 85,
+      "distance_m": 30000,
+      "route_summary": "乘搭巴士至東涌，轉乘港鐵及巴士前往赤柱（需較長交通時間）。"
+    },
+    {
+      "from_area": "赤柱",
+      "to_area": "大嶼山",
+      "mode": "巴士 + 港鐵",
+      "duration_minutes": 85,
+      "distance_m": 30000,
+      "route_summary": "乘搭巴士及港鐵至東涌，轉乘大嶼山巴士（需較長交通時間）。"
+    },
+    {
+      "from_area": "西貢",
+      "to_area": "赤柱",
+      "mode": "巴士 + 港鐵",
+      "duration_minutes": 70,
+      "distance_m": 22000,
+      "route_summary": "乘搭巴士至市區，轉乘港鐵及巴士前往赤柱（需較長交通時間）。"
+    },
+    {
+      "from_area": "赤柱",
+      "to_area": "西貢",
+      "mode": "巴士 + 港鐵",
+      "duration_minutes": 70,
+      "distance_m": 22000,
+      "route_summary": "乘搭巴士及港鐵至彩虹，轉乘巴士前往西貢（需較長交通時間）。"
     }
   ]
 }
