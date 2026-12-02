@@ -26,17 +26,17 @@
           "maps": [
             {
               "map_id": "yui_rail_geo_svg",
-              "map_name_zh": "沖繩單軌 Yui-Rail 路線圖（真實地理比例）",
+              "map_name_zh": "沖繩單軌 Yui-Rail 路線圖（示意圖）",
               "map_type": "image",
               "map_url": "rail_maps/jp/yui-rail.svg",
-              "source_name": "本站重繪（依真實地理位置比例）",
+              "source_name": "本站重繪（簡化示意圖）",
               "includes": [
                 "那霸機場",
                 "縣廳前",
                 "那霸",
                 "首里"
               ],
-              "notes": "15 個車站依真實經緯度比例重繪；車站資料依官方路線圖。"
+              "notes": "示意圖：車站順序與相對位置正確，非按地理比例。"
             }
           ]
         }

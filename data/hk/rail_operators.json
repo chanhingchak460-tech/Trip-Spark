@@ -81,7 +81,7 @@
           "map_name_zh": "香港電車主要車站路線圖",
           "map_type": "image",
           "map_url": "rail_maps/hk/hk-tram.svg",
-          "source_name": "本站重繪（依真實地理位置比例）",
+          "source_name": "本站重繪（簡化示意圖）",
           "includes": [
             "堅尼地城",
             "中環",
@@ -89,7 +89,7 @@
             "北角",
             "筲箕灣"
           ],
-          "notes": "依真實經緯度比例重繪，標示 14 個主要車站；全線 120+ 站請參閱 Wikimedia 全線圖。"
+          "notes": "示意圖：車站順序與相對位置正確，非按地理比例。（只列主要車站，完整路線圖見 Wikimedia 全線圖）"
         }
       ]
     },
@@ -102,10 +102,10 @@
       "maps": [
         {
           "map_id": "peak_tram_geo_svg",
-          "map_name_zh": "山頂纜車路線圖（真實地理比例）",
+          "map_name_zh": "山頂纜車路線圖（示意圖）",
           "map_type": "image",
           "map_url": "rail_maps/hk/peak-tram.svg",
-          "source_name": "本站重繪（依真實地理位置比例）",
+          "source_name": "本站重繪（簡化示意圖）",
           "includes": [
             "花園道總站",
             "堅尼地道站",
@@ -114,7 +114,7 @@
             "白加道站",
             "山頂總站"
           ],
-          "notes": "6 個車站依真實經緯度比例排列：中環花園道在低處，山頂總站在高處。"
+          "notes": "示意圖：車站順序與相對位置正確，非按地理比例。（只列主要車站，完整路線圖見 Wikimedia 全線圖）"
         }
       ]
     },
@@ -127,17 +127,17 @@
       "maps": [
         {
           "map_id": "np360_geo_svg",
-          "map_name_zh": "昂坪360路線圖（真實地理比例）",
+          "map_name_zh": "昂坪360路線圖（示意圖）",
           "map_type": "image",
           "map_url": "rail_maps/hk/ngong-ping-360.svg",
-          "source_name": "本站重繪（依真實地理位置比例）",
+          "source_name": "本站重繪（簡化示意圖）",
           "includes": [
             "東涌站",
             "機場島轉向站",
             "彌勒山轉向站",
             "昂坪站"
           ],
-          "notes": "由東涌向西北經兩個轉向站至昂坪，依真實經緯度比例重繪。"
+          "notes": "示意圖：車站順序與相對位置正確，非按地理比例。"
         }
       ]
     }
