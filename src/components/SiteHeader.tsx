@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { ADVICE_ITEMS, BRAND, NAV_ITEMS } from '../data/options'
 import { RAIL_COUNTRIES } from '../data/rail'
-import type { RailMap, RailOperator } from '../lib/catalog'
+import type { ComprehensiveMap, RailMap, RailOperator } from '../lib/catalog'
 import { scrollToId } from '../lib/planner'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import './SiteHeader.css'
@@ -14,7 +14,7 @@ const PANEL_IDS: Record<MenuKey, string> = {
   railway: 'railway-panel',
 }
 
-function railMapHref(map: RailMap): string {
+function railMapHref(map: { map_url: string }): string {
   if (/^https?:\/\//.test(map.map_url)) return map.map_url
   return `${import.meta.env.BASE_URL}${map.map_url}`
 }
@@ -42,6 +42,39 @@ function RailMapCard({ map }: { map: RailMap }) {
         </a>
       </div>
     </li>
+  )
+}
+
+function mapTypeLabel(mapType: RailMap['map_type']): string {
+  return mapType === 'pdf' ? '開啟 PDF' : mapType === 'image' ? '開啟圖片' : '開啟互動路線圖'
+}
+
+function ComprehensiveMapCard({
+  map,
+  regionName,
+}: {
+  map: ComprehensiveMap
+  regionName: string
+}) {
+  return (
+    <div className="rail-map rail-map--comprehensive">
+      <div className="rail-map__head">
+        <span className="rail-map__type rail-map__type--image">綜合圖</span>
+        <span className="rail-map__source">{map.source_name}</span>
+      </div>
+      <p className="rail-map__title">{regionName}綜合路線圖</p>
+      {map.notes && <p className="rail-map__note">{map.notes}</p>}
+      <div className="rail-map__links">
+        <a
+          className="rail-map__link"
+          href={railMapHref(map)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {mapTypeLabel(map.map_type)} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
   )
 }
 
@@ -388,6 +421,17 @@ export function SiteHeader() {
                               className="rail-region__body"
                               id={`rail-region-${region.region_id}`}
                             >
+                              {region.nearby_areas && region.nearby_areas.length > 0 && (
+                                <p className="rail-region__nearby">
+                                  近郊：{region.nearby_areas.join('、')}
+                                </p>
+                              )}
+                              {region.comprehensive_map && (
+                                <ComprehensiveMapCard
+                                  map={region.comprehensive_map}
+                                  regionName={region.region_name_zh}
+                                />
+                              )}
                               {renderOperatorList(
                                 country.country_id,
                                 region.region_id,

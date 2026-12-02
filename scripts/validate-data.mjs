@@ -584,46 +584,74 @@ async function checkLinks() {
   failures.forEach((failure) => fail(`連結無法公開存取：${failure}`))
 }
 
-function checkUrlLike(label, value) {
-  if (typeof value !== 'string' || value.trim() === '') {
-    fail(`${label}：必須是非空字串`)
+function checkHttpsUrl(label, value) {
+  if (typeof value !== 'string' || !/^https:\/\/[^\s]+$/.test(value)) {
+    fail(`${label}：必須是 https:// 公開網址`)
     return false
   }
-  if (value.startsWith('http://') || value.startsWith('https://')) return true
-  if (/^rail\/japan\/[a-z0-9_-]+\/map-\d{3}\.(png|jpe?g|gif|webp|avif|pdf)$/.test(value)) {
-    if (!existsSync(path.join(ROOT, 'public', value))) {
-      fail(`${label}：找不到檔案 public/${value}`)
-    }
-    return true
-  }
-  fail(`${label}：只接受 https 網址或 public/rail/japan 下的相對路徑`)
-  return false
+  return true
 }
+
+const JAPAN_REGION_IDS = ['okinawa', 'osaka', 'tokyo', 'fukuoka', 'nagoya', 'hokkaido']
 
 function checkJapanRail(japanFile) {
   if (!isPlainObject(japanFile)) {
     fail('japan.rail_operators：必須是物件')
     return
   }
-  if (!checkKeys('japan.rail_operators', japanFile, ['metadata', 'country'])) return
+  if (!checkKeys('japan.rail_operators', japanFile, ['metadata', 'regions'])) return
   checkMetadata('japan.metadata', japanFile.metadata)
-  const country = japanFile.country
-  if (!checkKeys('japan.country', country, [
-    'country_id', 'country_name_zh', 'country_name_en', 'regions',
-  ])) return
-  checkString('japan.country.country_id', country.country_id)
-  checkString('japan.country.country_name_zh', country.country_name_zh)
-  if (!Array.isArray(country.regions) || country.regions.length === 0) {
-    fail('japan.country.regions：必須是非空陣列')
+
+  if (!Array.isArray(japanFile.regions) || japanFile.regions.length === 0) {
+    fail('japan.regions：必須是非空陣列')
     return
   }
+  const regionIds = japanFile.regions.map((region) => region?.region_id)
+  for (const id of JAPAN_REGION_IDS) {
+    if (!regionIds.includes(id)) fail(`japan.regions：缺少地區 ${id}`)
+  }
+  for (const id of regionIds) {
+    if (!JAPAN_REGION_IDS.includes(id)) fail(`japan.regions：不支援的地區 ${id}`)
+  }
+  if (regionIds.length !== 6) fail(`japan.regions：必須恰好 6 個地區，現有 ${regionIds.length} 個`)
+
   let operatorCount = 0
   let mapCount = 0
-  for (const region of country.regions) {
+  let comprehensiveCount = 0
+
+  for (const region of japanFile.regions) {
     const label = `japan.regions[${region?.region_id ?? '?'}]`
-    if (!checkKeys(label, region, ['region_id', 'region_name_zh', 'operators'])) continue
+    if (!isPlainObject(region)) {
+      fail(`${label}：必須是物件`)
+      continue
+    }
+    const baseKeys = ['region_id', 'region_name_zh', 'nearby_areas', 'operators']
+    const missing = baseKeys.filter((key) => !(key in region))
+    const extra = Object.keys(region).filter(
+      (key) => !baseKeys.includes(key) && key !== 'comprehensive_map',
+    )
+    if (missing.length > 0) fail(`${label}：缺少欄位 ${missing.join('、')}`)
+    if (extra.length > 0) fail(`${label}：存在契約外欄位 ${extra.join('、')}`)
+    if (missing.length > 0 || extra.length > 0) continue
+
     checkString(`${label}.region_id`, region.region_id)
     checkString(`${label}.region_name_zh`, region.region_name_zh)
+    checkStringArray(`${label}.nearby_areas`, region.nearby_areas)
+
+    if (region.comprehensive_map !== undefined) {
+      comprehensiveCount += 1
+      const cmLabel = `${label}.comprehensive_map`
+      if (!checkKeys(cmLabel, region.comprehensive_map, [
+        'map_url', 'map_type', 'source_name', 'notes',
+      ])) continue
+      checkHttpsUrl(`${cmLabel}.map_url`, region.comprehensive_map.map_url)
+      if (!MAP_TYPES.includes(region.comprehensive_map.map_type)) {
+        fail(`${cmLabel}.map_type：不合法`)
+      }
+      checkString(`${cmLabel}.source_name`, region.comprehensive_map.source_name)
+      checkString(`${cmLabel}.notes`, region.comprehensive_map.notes, { allowEmpty: true })
+    }
+
     if (!Array.isArray(region.operators) || region.operators.length === 0) {
       fail(`${label}.operators：必須是非空陣列`)
       continue
@@ -646,17 +674,30 @@ function checkJapanRail(japanFile) {
         const mapLabel = `${opLabel}.maps[${map?.map_id ?? '?'}]`
         if (!checkKeys(mapLabel, map, [
           'map_id', 'map_name_zh', 'map_type', 'map_url',
-          'source_name', 'includes', 'notes', 'original_filename',
+          'source_name', 'includes', 'notes',
         ])) continue
         if (!MAP_TYPES.includes(map.map_type)) fail(`${mapLabel}.map_type：不合法`)
-        checkUrlLike(`${mapLabel}.map_url`, map.map_url)
+        checkHttpsUrl(`${mapLabel}.map_url`, map.map_url)
+        checkString(`${mapLabel}.map_name_zh`, map.map_name_zh)
         checkStringArray(`${mapLabel}.includes`, map.includes)
         checkString(`${mapLabel}.notes`, map.notes, { allowEmpty: true })
-        checkString(`${mapLabel}.original_filename`, map.original_filename)
       }
     }
   }
-  notes.push(`日本路線圖：${country.regions.length} 個地區、${operatorCount} 個營運商、${mapCount} 張路線圖`)
+
+  const tokyo = japanFile.regions.find((region) => region.region_id === 'tokyo')
+  if (tokyo && !tokyo.operators.some((op) => op.operator_name_zh.includes('小田急電鐵（神奈川縣）'))) {
+    fail('japan.tokyo：缺少「小田急電鐵（神奈川縣）」營運商')
+  }
+  const osaka = japanFile.regions.find((region) => region.region_id === 'osaka')
+  if (osaka && !osaka.operators.some((op) => op.operator_name_zh.includes('近畿日本鐵道（奈良縣'))) {
+    fail('japan.osaka：缺少「近畿日本鐵道（奈良縣／京都府）」營運商')
+  }
+
+  notes.push(
+    `日本路線圖：${japanFile.regions.length} 個地區、${operatorCount} 個營運商、` +
+      `${mapCount} 張營運商路線圖、${comprehensiveCount} 張綜合圖`,
+  )
 }
 
 async function main() {

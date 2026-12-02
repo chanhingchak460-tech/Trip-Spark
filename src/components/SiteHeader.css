@@ -367,6 +367,20 @@
   line-height: 1;
 }
 
+.rail-region__nearby {
+  margin: 0.15rem 0 0.5rem;
+  padding: 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.rail-map--comprehensive {
+  margin-bottom: 0.55rem;
+  border-style: dashed;
+  border-color: rgba(194, 64, 43, 0.35);
+}
+
 .rail-region__body {
   margin: 0.1rem 0 0.35rem 0.6rem;
   padding-left: 0.55rem;

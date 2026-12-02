@@ -2,7 +2,7 @@
  * 鐵路路線圖國家資料（香港＋日本），全部為本地靜態資料。
  *
  * 香港沿用 `data/hk/rail_operators.json`；日本由 `data/japan/rail_operators.json`
- * 匯入，路線圖檔案存於 `public/rail/japan/`。不呼叫任何 API。
+ * 匯入，全部為外部官方／第三方公開連結。不呼叫任何 API。
  */
 
 import japanJson from '../../data/japan/rail_operators.json'
@@ -10,6 +10,13 @@ import type { JapanRailFile, RailCountry } from '../lib/catalog'
 import { HK_RAIL_OPERATORS } from './hk'
 
 export const JAPAN_RAIL_FILE = japanJson as JapanRailFile
+
+const JAPAN_COUNTRY: RailCountry = {
+  country_id: 'japan',
+  country_name_zh: '日本',
+  country_name_en: 'Japan',
+  regions: JAPAN_RAIL_FILE.regions,
+}
 
 export const RAIL_COUNTRIES: RailCountry[] = [
   {
@@ -24,5 +31,5 @@ export const RAIL_COUNTRIES: RailCountry[] = [
       },
     ],
   },
-  JAPAN_RAIL_FILE.country,
+  JAPAN_COUNTRY,
 ]

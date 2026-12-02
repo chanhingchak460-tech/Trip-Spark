@@ -126,9 +126,18 @@ export interface RailMap {
   original_filename?: string
 }
 
+export interface ComprehensiveMap {
+  map_url: string
+  map_type: MapType
+  source_name: string
+  notes: string
+}
+
 export interface RailRegion {
   region_id: string
   region_name_zh: string
+  nearby_areas?: string[]
+  comprehensive_map?: ComprehensiveMap
   operators: RailOperator[]
 }
 
@@ -141,7 +150,7 @@ export interface RailCountry {
 
 export interface JapanRailFile {
   metadata: ContentMetadata
-  country: RailCountry
+  regions: RailRegion[]
 }
 
 export interface RailOperator {
