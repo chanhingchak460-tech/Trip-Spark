@@ -53,26 +53,6 @@
       ],
       "operators": [
         {
-          "operator_id": "jr_west",
-          "operator_name_zh": "JR西日本",
-          "operator_name_en": "JR West",
-          "operator_type": "重鐵",
-          "coverage_note": "JR西日本的靜態路線圖連結。",
-          "maps": [
-            {
-              "map_id": "jr_west_osaka_route_image",
-              "map_name_zh": "大阪一帶鐵路路線圖（第三方）",
-              "map_type": "image",
-              "map_url": "https://47rail.jp/wp/wp-content/uploads/472726_Osaka-01.jpg",
-              "source_name": "47RAIL JP（第三方）",
-              "includes": [
-                "大阪"
-              ],
-              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
-            }
-          ]
-        },
-        {
           "operator_id": "osaka_metro",
           "operator_name_zh": "Osaka Metro",
           "operator_name_en": "Osaka Metro",
@@ -224,28 +204,6 @@
         "埼玉縣"
       ],
       "operators": [
-        {
-          "operator_id": "jr_east",
-          "operator_name_zh": "JR東日本",
-          "operator_name_en": "JR East",
-          "operator_type": "重鐵",
-          "coverage_note": "JR東日本的靜態路線圖連結。",
-          "maps": [
-            {
-              "map_id": "jr_east_tokyo_third_party",
-              "map_name_zh": "東京鐵路路線圖（含 JR 線，第三方）",
-              "map_type": "image",
-              "map_url": "https://47rail.jp/wp/wp-content/uploads/471326_Tokyo-01.jpg",
-              "source_name": "47RAIL JP（第三方）",
-              "includes": [
-                "山手線",
-                "中央線",
-                "橫須賀線"
-              ],
-              "notes": "官方 PDF 對自動化請求封鎖，改用第三方 47RAIL JP 綜合圖。"
-            }
-          ]
-        },
         {
           "operator_id": "tokyo_metro",
           "operator_name_zh": "東京地下鐵（Tokyo Metro）",
@@ -444,28 +402,6 @@
       ],
       "operators": [
         {
-          "operator_id": "jr_kyushu",
-          "operator_name_zh": "JR九州",
-          "operator_name_en": "JR Kyushu",
-          "operator_type": "重鐵",
-          "coverage_note": "JR九州的靜態路線圖連結。",
-          "maps": [
-            {
-              "map_id": "jr_kyushu_fukuoka_third_party",
-              "map_name_zh": "福岡鐵路路線圖（含 JR 線，第三方）",
-              "map_type": "image",
-              "map_url": "https://47rail.jp/wp/wp-content/uploads/474026_Fukuoka-01.jpg",
-              "source_name": "47RAIL JP（第三方）",
-              "includes": [
-                "博多",
-                "太宰府",
-                "門司港"
-              ],
-              "notes": "官方頁面封鎖自動化請求，改用第三方綜合圖。"
-            }
-          ]
-        },
-        {
           "operator_id": "nishitetsu",
           "operator_name_zh": "西日本鐵道（西鐵）",
           "operator_name_en": "Nishi-Nippon Railroad",
@@ -516,26 +452,6 @@
         "三重縣"
       ],
       "operators": [
-        {
-          "operator_id": "jr_central",
-          "operator_name_zh": "JR東海",
-          "operator_name_en": "JR Central",
-          "operator_type": "重鐵",
-          "coverage_note": "JR東海的靜態路線圖連結。",
-          "maps": [
-            {
-              "map_id": "jr_central_nagoya_route_image",
-              "map_name_zh": "名古屋一帶鐵路路線圖（第三方）",
-              "map_type": "image",
-              "map_url": "https://47rail.jp/wp/wp-content/uploads/472326_Aichi-01.jpg",
-              "source_name": "47RAIL JP（第三方）",
-              "includes": [
-                "名古屋"
-              ],
-              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
-            }
-          ]
-        },
         {
           "operator_id": "nagoya_subway",
           "operator_name_zh": "名古屋市營地下鐵",
@@ -609,26 +525,6 @@
         "函館"
       ],
       "operators": [
-        {
-          "operator_id": "jr_hokkaido",
-          "operator_name_zh": "JR北海道",
-          "operator_name_en": "JR Hokkaido",
-          "operator_type": "重鐵",
-          "coverage_note": "JR北海道的靜態路線圖連結。",
-          "maps": [
-            {
-              "map_id": "jr_hokkaido_hokkaido_route_image",
-              "map_name_zh": "北海道一帶鐵路路線圖（第三方）",
-              "map_type": "image",
-              "map_url": "https://47rail.jp/wp/wp-content/uploads/470126_Hokkaido-01.jpg",
-              "source_name": "47RAIL JP（第三方）",
-              "includes": [
-                "北海道"
-              ],
-              "notes": "第三方綜合路線圖，非單一營運商官方圖；涵蓋此營運商所在區域。"
-            }
-          ]
-        },
         {
           "operator_id": "sapporo_subway",
           "operator_name_zh": "札幌市營地下鐵",

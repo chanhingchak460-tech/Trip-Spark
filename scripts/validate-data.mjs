@@ -669,8 +669,12 @@ function checkJapanRail(japanFile) {
       checkString(`${cmLabel}.notes`, region.comprehensive_map.notes, { allowEmpty: true })
     }
 
-    if (!Array.isArray(region.operators) || region.operators.length === 0) {
-      fail(`${label}.operators：必須是非空陣列`)
+    if (!Array.isArray(region.operators)) {
+      fail(`${label}.operators：必須是陣列（可為空）`)
+      continue
+    }
+    if (region.operators.length === 0) {
+      // 允許刪除 JR 後只剩空陣列；地區本身必須保留
       continue
     }
     for (const operator of region.operators) {

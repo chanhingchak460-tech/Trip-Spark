@@ -283,7 +283,11 @@ export function SiteHeader() {
     regionId: string,
     operators: RailOperator[],
     onPreview: (data: MapPreviewData) => void,
-  ) => (
+  ) => {
+    if (operators.length === 0) {
+      return <p className="rail-body__empty">此地區暫無路線圖。</p>
+    }
+    return (
     <ul className="rail-list">
       {operators.map((operator) => {
         const operatorKey = `${countryId}:${regionId}:${operator.operator_id}`
@@ -335,7 +339,8 @@ export function SiteHeader() {
         )
       })}
     </ul>
-  )
+    )
+  }
 
   const renderRailwayPanel = () => (
     <div

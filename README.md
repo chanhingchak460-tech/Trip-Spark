@@ -154,7 +154,7 @@ pnpm preview
 | `data/hk/attractions.json` | 香港觀光點靜態資料（63 項、9 個旅遊區），欄位契約見 `src/lib/catalog.ts` |
 | `data/hk/restaurants.json` | 香港餐廳靜態資料（72 項、每區至少 8 間），與景點分開維護 |
 | `data/hk/rail_operators.json` | 香港四個鐵路營運商的路線圖資源（圖片、PDF、互動連結與來源／授權） |
-| `data/japan/rail_operators.json` | 日本 6 大地區、28 個營運商、28 張純路線圖（第三方靜態圖／本站 SVG），無綜合圖與資訊頁 |
+| `data/japan/rail_operators.json` | 日本 6 大地區、23 個營運商、23 張純路線圖（第三方靜態圖／本站 SVG），無綜合圖與資訊頁 |
 | `public/rail_maps/` | 本站自製 SVG（山頂纜車、昂坪360、香港電車、沖繩單軌），簡化拓撲示意圖 |
 | `data/hk/events.json` | 節慶活動（月份、period_note、描述、地區與來源） |
 | `data/hk/transit_rules.json` | 六大區域之間的常用交通方式、時間、距離與路線摘要 |
