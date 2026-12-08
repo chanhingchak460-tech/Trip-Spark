@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  HK_ATTRACTIONS,
   HK_CONTENT_METADATA,
   HK_EVENTS,
-  HK_RESTAURANTS,
   HK_TRANSIT_RULES,
 } from '../data/hk'
+import { ALL_ATTRACTIONS, ALL_RESTAURANTS } from '../data/places'
 import { formatHkd } from '../lib/planner'
 import { generateItinerary, shouldShowDayTabs } from '../lib/itinerary'
 import type { ItineraryEvent, ItineraryDay } from '../lib/itinerary'
@@ -57,7 +56,7 @@ export function ResultsSection({ request }: ResultsSectionProps) {
     if (!request) return null
     return generateItinerary(
       request,
-      { attractions: HK_ATTRACTIONS, restaurants: HK_RESTAURANTS },
+      { attractions: ALL_ATTRACTIONS, restaurants: ALL_RESTAURANTS },
       { events: HK_EVENTS, transitRules: HK_TRANSIT_RULES },
     )
   }, [request])

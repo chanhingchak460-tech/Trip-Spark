@@ -20,8 +20,12 @@ function readJson(relativePath) {
   return JSON.parse(readFileSync(path.join(ROOT, relativePath), 'utf8'))
 }
 
-const attractions = readJson('data/hk/attractions.json').items
-const restaurants = readJson('data/hk/restaurants.json').items
+const hkAttractions = readJson('data/hk/attractions.json').items
+const hkRestaurants = readJson('data/hk/restaurants.json').items
+const jpPlaces = readJson('data/japan/places.json')
+const twPlaces = readJson('data/taiwan/places.json')
+const attractions = [...hkAttractions, ...jpPlaces.attractions, ...twPlaces.attractions]
+const restaurants = [...hkRestaurants, ...jpPlaces.restaurants, ...twPlaces.restaurants]
 const events = readJson('data/hk/events.json').events
 const transitRules = readJson('data/hk/transit_rules.json').rules
 
@@ -57,7 +61,7 @@ function checkRequest(request, label) {
       '21:00',
       `${label} 第 ${day.day_index} 天未於 21:00 結束`,
     )
-    assert.ok(day.stop_count >= 5 && day.stop_count <= 6, `${label} 停留點數不是 5–6`)
+    assert.ok(day.stop_count >= 5 && day.stop_count <= 7, `${label} 停留點數不是 5–7`)
 
     const refsToday = day.events
       .filter((event) => event.ref_id)
@@ -184,5 +188,75 @@ console.log(`   景點使用：${new Set(attractionRefs).size} 個（跨日無�
 console.log(`   節慶：${threeDay.itinerary.days.map((day) => day.events.at(-1).name_zh).join('、')}`)
 console.log(`   一天行程：Tab 顯示 = ${oneDay.daysWithTabs}`)
 console.log(`   暑假夜遊：${summerNight.name_zh}（${summerNight.type}）`)
+
+/* 模式測試 */
+function minutes(ev) {
+  const [sh, sm] = ev.start_time.split(':').map(Number)
+  const [eh, em] = ev.end_time.split(':').map(Number)
+  return eh * 60 + em - (sh * 60 + sm)
+}
+
+const tokyo = generateItinerary(
+  {
+    ...baseRequest,
+    city: '東京',
+    travelModeId: 'sightseeing',
+    travelModeLabel: '觀光遊（打卡遊）',
+  },
+  { attractions, restaurants },
+  { events, transitRules },
+)
+const tokyoDay = tokyo.days[0]
+const tokyoAttractions = tokyoDay.events.filter((e) => e.type === 'attraction' && e.ref_id)
+assert.ok(
+  tokyoAttractions.some((e) => ['attraction_jp_tokyo_skytree', 'attraction_jp_tokyo_sensoji'].includes(e.ref_id)),
+  '東京打卡遊未包含晴空塔或淺草寺',
+)
+assert.ok(
+  tokyoAttractions.filter((e) => e.start_time < '17:00').length >= 3,
+  '打卡遊白天景點少於 3 個',
+)
+assert.ok(
+  tokyoAttractions.every((e) => minutes(e) <= 90),
+  '打卡遊停留時間超過 90 分鐘',
+)
+
+const eco = generateItinerary(
+  { ...baseRequest, city: '西貢', travelModeId: 'eco', travelModeLabel: '生態旅遊' },
+  { attractions, restaurants },
+  { events, transitRules },
+)
+const ecoEvents = eco.days[0].events
+const ecoAttractions = ecoEvents.filter((e) => e.type === 'attraction' && e.ref_id)
+assert.ok(
+  ecoAttractions.some((e) => ['attraction_hk_sai_kung_sai_kung_promenade', 'attraction_hk_lantau_tai_o_stilt_houses'].includes(e.ref_id) || e.name_zh.includes('西貢')),
+  '生態旅遊未包含西貢／自然景點',
+)
+assert.ok(
+  !ecoAttractions.some((e) => e.name_zh.includes('商場') || e.name_zh.includes('廣場')),
+  '生態旅遊仍排入大型商場',
+)
+assert.ok(
+  ecoEvents.some((e) => e.type === 'transit' && e.route_summary?.includes('需較長車程')),
+  '生態旅遊未顯示較長車程交通',
+)
+
+const slow = generateItinerary(
+  { ...baseRequest, city: '中環', travelModeId: 'slow', travelModeLabel: '慢旅行' },
+  { attractions, restaurants },
+  { events, transitRules },
+)
+const slowAttractions = slow.days[0].events.filter((e) => e.type === 'attraction' && e.ref_id)
+assert.ok(
+  slowAttractions.every((e) => minutes(e) >= 120),
+  '慢旅行景點停留少於 120 分鐘',
+)
+assert.ok(
+  slow.days[0].day_notes.some((note) => note.includes('咖啡')),
+  '慢旅行缺少咖啡休息提示',
+)
+console.log(`   東京打卡：${tokyoAttractions.map((e) => e.name_zh).join('、')}`)
+console.log(`   香港生態：${ecoAttractions.map((e) => e.name_zh).join('、')}`)
+console.log(`   香港慢旅行：${slowAttractions.map((e) => `${e.name_zh} ${minutes(e)}分`).join('、')}`)
 console.log(`   七天重複次數：${sevenRepeats}`)
 console.log(`   十五天：days=${fifteenDay.itinerary.days.length}、使用次數 max=${maxUse} min=${minUse}、notice=${Boolean(fifteenDay.itinerary.notice)}`)

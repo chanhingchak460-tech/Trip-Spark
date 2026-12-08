@@ -1,0 +1,357 @@
+{
+  "attractions": [
+    {
+      "id": "attraction_jp_tokyo_skytree",
+      "name_zh": "東京晴空塔",
+      "name_en": "Tokyo Skytree",
+      "category": "打卡地標",
+      "district": "東京都",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "東京地標塔，設展望台，是熱門打卡與夜景景點。",
+      "tags": [
+        "打卡遊",
+        "打卡",
+        "夜景",
+        "地標"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/東京晴空塔"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_tokyo_sensoji",
+      "name_zh": "淺草寺",
+      "name_en": "Senso-ji",
+      "category": "宗教場所",
+      "district": "東京都",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "東京最古老的寺院，雷門與仲見世通一帶適合文化散步。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "廟宇",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/淺草寺"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_tokyo_meiji",
+      "name_zh": "明治神宮",
+      "name_en": "Meiji Jingu",
+      "category": "宗教場所",
+      "district": "東京都",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "位於代代木公園旁的神社，林蔭參道適合慢行。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "歷史",
+        "公園"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/明治神宮"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_tokyo_yoyogi",
+      "name_zh": "代代木公園",
+      "name_en": "Yoyogi Park",
+      "category": "自然生態",
+      "district": "東京都",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "東京都內大型公園，適合散步、野餐與休息。",
+      "tags": [
+        "生態旅遊",
+        "慢旅行",
+        "公園",
+        "戶外"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/代代木公園"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_tokyo_tsukiji",
+      "name_zh": "築地場外市場",
+      "name_en": "Tsukiji Outer Market",
+      "category": "市集",
+      "district": "東京都",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "售賣海鮮與小食的市場，適合作為早餐或早午餐行程。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "市集",
+        "美食"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/築地市場"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_tokyo_shibuya",
+      "name_zh": "澀谷十字路口",
+      "name_en": "Shibuya Crossing",
+      "category": "打卡地標",
+      "district": "東京都",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "世界知名的人行橫道，周邊商場與夜景熱鬧。",
+      "tags": [
+        "打卡遊",
+        "打卡",
+        "街景",
+        "夜景"
+      ],
+      "recommended_duration_minutes": 30,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/澀谷站"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "restaurant_jp_tokyo_ichiran",
+      "name_zh": "一蘭拉麵（新宿）",
+      "name_en": "Ichiran Ramen (Shinjuku)",
+      "cuisine": [
+        "日本菜",
+        "拉麵"
+      ],
+      "district": "",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "連鎖拉麵店，設個人座位。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 160
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 OpenRice。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/一蘭"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "restaurant_jp_tokyo_sushidai",
+      "name_zh": "壽司大",
+      "name_en": "Sushi Dai",
+      "cuisine": [
+        "日本菜",
+        "壽司"
+      ],
+      "district": "",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "築地場外市場的壽司店，經常排隊。",
+      "price_range_hkd": {
+        "min": 200,
+        "max": 400
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "壽司"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 OpenRice。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/築地市場"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "restaurant_jp_tokyo_bluebottle",
+      "name_zh": "藍瓶咖啡（清澄白河）",
+      "name_en": "Blue Bottle Coffee (Kiyosumi)",
+      "cuisine": [
+        "咖啡店",
+        "西式"
+      ],
+      "district": "",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "清澄白河的咖啡店，適合慢旅行休息。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 110
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "咖啡"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 OpenRice。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/藍瓶咖啡"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "restaurant_jp_tokyo_kaneko",
+      "name_zh": "金子半之助",
+      "name_en": "Kaneko Hannosuke",
+      "cuisine": [
+        "日本菜",
+        "天丼"
+      ],
+      "district": "",
+      "area": "東京",
+      "coordinates": null,
+      "description_short": "以天丼聞名的餐廳。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "天丼"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 OpenRice。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/天婦羅"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    }
+  ]
+}

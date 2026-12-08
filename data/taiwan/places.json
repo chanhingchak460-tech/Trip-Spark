@@ -1,0 +1,283 @@
+{
+  "attractions": [
+    {
+      "id": "attraction_tw_taipei_101",
+      "name_zh": "台北101",
+      "name_en": "Taipei 101",
+      "category": "打卡地標",
+      "district": "台北市",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "台北地標摩天樓，設觀景台與商場。",
+      "tags": [
+        "打卡遊",
+        "打卡",
+        "夜景",
+        "地標"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/台北101"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_taipei_palace",
+      "name_zh": "國立故宮博物院",
+      "name_en": "National Palace Museum",
+      "category": "博物館",
+      "district": "台北市",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "收藏大量中華文物，適合文化行程。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "博物館",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 120,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/國立故宮博物院"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_taipei_chiang",
+      "name_zh": "中正紀念堂",
+      "name_en": "Chiang Kai-shek Memorial Hall",
+      "category": "歷史文化",
+      "district": "台北市",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "台北著名的紀念性建築與廣場。",
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "歷史",
+        "建築"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/中正紀念堂"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_taipei_elephant",
+      "name_zh": "象山",
+      "name_en": "Elephant Mountain",
+      "category": "自然生態",
+      "district": "台北市",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "可眺望台北101的短程步道，黃昏與夜景熱門。",
+      "tags": [
+        "生態旅遊",
+        "冒險旅遊",
+        "行山",
+        "夜景"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/象山_(台北市)"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_taipei_shilin",
+      "name_zh": "士林夜市",
+      "name_en": "Shilin Night Market",
+      "category": "市集",
+      "district": "台北市",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "台北規模最大的夜市之一。",
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "夜市",
+        "美食"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/士林夜市"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "restaurant_tw_taipei_dintaifung",
+      "name_zh": "鼎泰豐（信義店）",
+      "name_en": "Din Tai Fung (Xinyi)",
+      "cuisine": [
+        "中菜",
+        "點心"
+      ],
+      "district": "",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "以小籠包聞名的連鎖餐廳。",
+      "price_range_hkd": {
+        "min": 150,
+        "max": 300
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "小籠包"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 OpenRice。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/鼎泰豐"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "restaurant_tw_taipei_yongkang",
+      "name_zh": "永康牛肉麵",
+      "name_en": "Yongkang Beef Noodle",
+      "cuisine": [
+        "台灣菜",
+        "麵食"
+      ],
+      "district": "",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "永康街的牛肉麵店。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 140
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "文化與宗教旅遊",
+        "牛肉麵"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 OpenRice。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/牛肉麵"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "restaurant_tw_taipei_fuhang",
+      "name_zh": "阜杭豆漿",
+      "name_en": "Fu Hang Soy Milk",
+      "cuisine": [
+        "台灣菜",
+        "早餐"
+      ],
+      "district": "",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "以豆漿與燒餅聞名的早餐店。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "早餐"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 OpenRice。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/豆漿"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    }
+  ]
+}

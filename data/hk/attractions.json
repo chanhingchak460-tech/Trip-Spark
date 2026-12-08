@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "region": "HK",
     "locale": "zh-HK",
-    "last_updated": "2026-12-02",
+    "last_updated": "2026-12-08",
     "source_policy": "只使用公開、免費、可標註來源的資料；不使用付費 API。",
     "disclaimer": "資料僅供行程參考，出發前請向官方來源確認。"
   },
@@ -24,7 +24,10 @@
         "打卡",
         "室內",
         "免費入場",
-        "親子"
+        "親子",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -58,7 +61,9 @@
         "歷史",
         "藝術",
         "免費入場",
-        "室內外"
+        "室內外",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 120,
       "price_level": "免費",
@@ -93,7 +98,9 @@
         "文創",
         "設計",
         "室內",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -127,7 +134,9 @@
         "打卡",
         "海景",
         "免費",
-        "夜景"
+        "夜景",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -162,7 +171,9 @@
         "藝術",
         "室內",
         "博物館",
-        "海景"
+        "海景",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",
@@ -196,7 +207,10 @@
         "公園",
         "親子",
         "免費",
-        "戶外"
+        "戶外",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -229,7 +243,9 @@
       "tags": [
         "夜市",
         "購物",
-        "街頭"
+        "街頭",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -263,7 +279,9 @@
       "tags": [
         "購物",
         "波鞋街",
-        "街頭"
+        "街頭",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -297,7 +315,8 @@
         "購物",
         "室內",
         "商場",
-        "親子"
+        "親子",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "$$",
@@ -331,7 +350,10 @@
         "公園",
         "親子",
         "免費",
-        "戶外"
+        "戶外",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -364,7 +386,8 @@
       "tags": [
         "購物",
         "室內",
-        "商場"
+        "商場",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "$$",
@@ -398,7 +421,9 @@
       "tags": [
         "廟宇",
         "歷史",
-        "免費"
+        "免費",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -431,7 +456,9 @@
       "tags": [
         "歷史",
         "博物館",
-        "室內"
+        "室內",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -464,7 +491,9 @@
       "tags": [
         "市集",
         "電子",
-        "街頭"
+        "街頭",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -497,7 +526,9 @@
       "tags": [
         "咖啡",
         "文創",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "$$",
@@ -530,7 +561,9 @@
       "tags": [
         "夜市",
         "街頭",
-        "小食"
+        "小食",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",
@@ -564,7 +597,9 @@
       "tags": [
         "歷史",
         "市集",
-        "攝影"
+        "攝影",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -597,7 +632,9 @@
       "tags": [
         "廟宇",
         "歷史",
-        "免費"
+        "免費",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -633,7 +670,8 @@
         "夜景",
         "打卡",
         "山頂",
-        "纜車"
+        "纜車",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 120,
       "price_level": "$$",
@@ -666,7 +704,8 @@
       "tags": [
         "夜景",
         "酒吧",
-        "夜生活"
+        "夜生活",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "$$",
@@ -699,7 +738,9 @@
       "tags": [
         "夜景",
         "海景",
-        "渡輪"
+        "渡輪",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -732,7 +773,9 @@
       "tags": [
         "夜景",
         "親子",
-        "海景"
+        "海景",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "$$",
@@ -765,7 +808,10 @@
       "tags": [
         "打卡",
         "歷史",
-        "街景"
+        "街景",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -798,7 +844,9 @@
       "tags": [
         "夜景",
         "海景",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -831,7 +879,8 @@
       "tags": [
         "博物館",
         "親子",
-        "室內"
+        "室內",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "$$",
@@ -864,7 +913,11 @@
       "tags": [
         "歷史",
         "打卡",
-        "海景"
+        "海景",
+        "打卡遊",
+        "慢旅行",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -897,7 +950,8 @@
       "tags": [
         "購物",
         "夜景",
-        "商場"
+        "商場",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 120,
       "price_level": "$$$",
@@ -931,7 +985,9 @@
         "購物",
         "藝術",
         "商場",
-        "夜景"
+        "夜景",
+        "打卡遊",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "$$$",
@@ -964,7 +1020,9 @@
       "tags": [
         "市集",
         "花",
-        "街景"
+        "街景",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -996,7 +1054,9 @@
       "description_short": "通菜街一帶的水族店集中地，以金魚與觀賞魚聞名。",
       "tags": [
         "市集",
-        "街景"
+        "街景",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -1029,7 +1089,8 @@
       "tags": [
         "購物",
         "商場",
-        "動漫"
+        "動漫",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "$",
@@ -1061,7 +1122,8 @@
       "description_short": "售賣電腦與電子產品的商場，是選購電子配件的好去處。",
       "tags": [
         "購物",
-        "電子"
+        "電子",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "$",
@@ -1093,7 +1155,9 @@
       "description_short": "旺角市區的公共遊樂場，設球場與休憩設施。",
       "tags": [
         "公園",
-        "親子"
+        "親子",
+        "慢旅行",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -1126,7 +1190,8 @@
       "tags": [
         "購物",
         "商場",
-        "夜景"
+        "夜景",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "$$",
@@ -1158,7 +1223,8 @@
       "description_short": "銅鑼灣的高檔購物區，環境較為寧靜。",
       "tags": [
         "購物",
-        "商場"
+        "商場",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "$$$",
@@ -1190,7 +1256,9 @@
       "description_short": "維港旁的避風塘，晚上可看漁船與城市燈光。",
       "tags": [
         "夜景",
-        "海景"
+        "海景",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -1222,7 +1290,10 @@
       "description_short": "每日中午鳴放的傳統午炮，是銅鑼灣海旁的歷史地標。",
       "tags": [
         "歷史",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 20,
       "price_level": "免費",
@@ -1255,7 +1326,8 @@
       "tags": [
         "購物",
         "商場",
-        "夜景"
+        "夜景",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "$$",
@@ -1287,7 +1359,9 @@
       "description_short": "深水埗著名的布料與布藝集中地，適合選購布料與手作材料。",
       "tags": [
         "市集",
-        "布料"
+        "布料",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -1319,7 +1393,8 @@
       "description_short": "香港著名的電腦商場，售賣電腦零件與電子產品。",
       "tags": [
         "購物",
-        "電子"
+        "電子",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "$",
@@ -1352,7 +1427,10 @@
       "tags": [
         "公園",
         "親子",
-        "戶外"
+        "戶外",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -1384,7 +1462,10 @@
       "description_short": "百年歷史的地下配水庫，以花崗石柱與拱頂聞名，需預約參觀。",
       "tags": [
         "歷史",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -1416,7 +1497,9 @@
       "description_short": "深水埗的社區廟宇，供奉天后。",
       "tags": [
         "廟宇",
-        "歷史"
+        "歷史",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -1448,7 +1531,9 @@
       "description_short": "1930 年代落成的戲院，現活化為粵劇演出場地。",
       "tags": [
         "歷史",
-        "表演"
+        "表演",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "$",
@@ -1480,7 +1565,9 @@
       "description_short": "油麻地著名的玉器與玉石市場，設多個攤檔。",
       "tags": [
         "市集",
-        "玉器"
+        "玉器",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -1512,7 +1599,10 @@
       "description_short": "建於 1895 年的紅磚建築，前身為抽水站工程師辦公室。",
       "tags": [
         "歷史",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -1545,7 +1635,10 @@
       "tags": [
         "歷史",
         "街景",
-        "市集"
+        "市集",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -1577,7 +1670,9 @@
       "description_short": "油麻地的社區公園，設足球場與休憩設施。",
       "tags": [
         "公園",
-        "親子"
+        "親子",
+        "慢旅行",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -1610,7 +1705,9 @@
       "tags": [
         "宗教",
         "打卡",
-        "纜車"
+        "纜車",
+        "打卡遊",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",
@@ -1642,7 +1739,8 @@
       "description_short": "昂坪的佛教寺院，設齋堂與多座殿堂。",
       "tags": [
         "廟宇",
-        "素食"
+        "素食",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",
@@ -1675,7 +1773,9 @@
       "tags": [
         "市集",
         "購物",
-        "親子"
+        "親子",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "$$",
@@ -1708,7 +1808,8 @@
       "tags": [
         "打卡",
         "漁村",
-        "棚屋"
+        "棚屋",
+        "打卡遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",
@@ -1741,7 +1842,10 @@
       "tags": [
         "行山",
         "海景",
-        "戶外"
+        "戶外",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",
@@ -1774,7 +1878,9 @@
       "tags": [
         "海景",
         "打卡",
-        "親子"
+        "親子",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -1807,7 +1913,9 @@
       "tags": [
         "海景",
         "渡輪",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 30,
       "price_level": "免費",
@@ -1840,7 +1948,10 @@
       "tags": [
         "海島",
         "地質",
-        "戶外"
+        "戶外",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 120,
       "price_level": "免費",
@@ -1873,7 +1984,11 @@
       "tags": [
         "歷史",
         "鹽田",
-        "海島"
+        "海島",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 120,
       "price_level": "免費",
@@ -1906,7 +2021,11 @@
       "tags": [
         "地質",
         "戶外",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 150,
       "price_level": "免費",
@@ -1939,7 +2058,9 @@
       "tags": [
         "市集",
         "購物",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行"
       ],
       "recommended_duration_minutes": 60,
       "price_level": "免費",
@@ -1972,7 +2093,10 @@
       "tags": [
         "歷史",
         "建築",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "recommended_duration_minutes": 45,
       "price_level": "免費",
@@ -2004,7 +2128,9 @@
       "description_short": "赤柱海旁的古蹟碼頭，可在此看海與拍照。",
       "tags": [
         "海景",
-        "打卡"
+        "打卡",
+        "打卡遊",
+        "生態旅遊"
       ],
       "recommended_duration_minutes": 20,
       "price_level": "免費",
@@ -2037,7 +2163,10 @@
       "tags": [
         "沙灘",
         "親子",
-        "戶外"
+        "戶外",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",
@@ -2069,7 +2198,10 @@
       "description_short": "較寧靜的赤柱泳灘，適合游泳與散步。",
       "tags": [
         "沙灘",
-        "戶外"
+        "戶外",
+        "慢旅行",
+        "生態旅遊",
+        "冒險旅遊"
       ],
       "recommended_duration_minutes": 90,
       "price_level": "免費",

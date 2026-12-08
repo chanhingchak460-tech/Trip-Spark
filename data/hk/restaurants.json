@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "region": "HK",
     "locale": "zh-HK",
-    "last_updated": "2026-12-02",
+    "last_updated": "2026-12-08",
     "source_policy": "只使用公開、免費、可標註來源的資料；不使用付費 API。",
     "disclaimer": "資料僅供行程參考，出發前請向官方來源確認。"
   },
@@ -37,7 +37,9 @@
       "tags": [
         "老字號",
         "燒鵝",
-        "商務"
+        "商務",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 11:00–22:30，出發前請查閱官網或致電確認。",
       "reservation_required": true,
@@ -85,7 +87,8 @@
       "tags": [
         "茶餐廳",
         "奶茶",
-        "大牌檔"
+        "大牌檔",
+        "慢旅行"
       ],
       "opening_hours_note": "一般為 07:00–22:00，星期日及公眾假期或休息，出發前請確認。",
       "reservation_required": false,
@@ -132,7 +135,9 @@
       "tags": [
         "老字號",
         "點心",
-        "懷舊"
+        "懷舊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 09:00–20:00，出發前請致電確認。",
       "reservation_required": true,
@@ -180,7 +185,9 @@
       "tags": [
         "連鎖",
         "茶餐廳",
-        "方便"
+        "方便",
+        "打卡遊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般為 07:00–00:00，各分店時間不同，出發前請查閱官網。",
       "reservation_required": false,
@@ -228,7 +235,9 @@
       "tags": [
         "小籠包",
         "連鎖",
-        "家庭"
+        "家庭",
+        "打卡遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 11:00–22:00，出發前請查閱官網或分店資料。",
       "reservation_required": false,
@@ -276,7 +285,10 @@
       "tags": [
         "甜品",
         "糖水",
-        "宵夜"
+        "宵夜",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 10:00–00:00，分店位置與營業情況或有變動，出發前請確認。",
       "reservation_required": false,
@@ -320,7 +332,8 @@
       "tags": [
         "街頭小食",
         "排隊",
-        "平價"
+        "平價",
+        "慢旅行"
       ],
       "opening_hours_note": "一般下午至晚上營業，約 14:00–23:00，售完即止。",
       "reservation_required": false,
@@ -367,7 +380,8 @@
       "tags": [
         "冰室",
         "炒蛋",
-        "懷舊"
+        "懷舊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般為 07:00–22:00，各分店時間不同。",
       "reservation_required": false,
@@ -413,7 +427,8 @@
       "tags": [
         "米線",
         "平價",
-        "快速"
+        "快速",
+        "慢旅行"
       ],
       "opening_hours_note": "一般為 11:00–22:30，各分店時間不同。",
       "reservation_required": false,
@@ -459,7 +474,9 @@
       "tags": [
         "雲吞麵",
         "粥品",
-        "老字號"
+        "老字號",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 11:00–23:00，出發前請確認。",
       "reservation_required": false,
@@ -504,7 +521,8 @@
       "tags": [
         "拉麵",
         "連鎖",
-        "宵夜"
+        "宵夜",
+        "打卡遊"
       ],
       "opening_hours_note": "一般為 11:00–翌日 02:00，出發前請查閱官網或分店資料。",
       "reservation_required": false,
@@ -550,7 +568,9 @@
       "tags": [
         "甜品",
         "連鎖",
-        "芒果"
+        "芒果",
+        "打卡遊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般為 12:00–23:00，各分店時間不同。",
       "reservation_required": false,
@@ -597,7 +617,8 @@
       "tags": [
         "點心",
         "米芝蓮",
-        "排隊"
+        "排隊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 10:00–21:30，出發前請查閱官網或分店資料。",
       "reservation_required": false,
@@ -645,7 +666,9 @@
       "tags": [
         "竹昇麵",
         "老字號",
-        "平價"
+        "平價",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 12:00–22:00，出發前請確認。",
       "reservation_required": false,
@@ -692,7 +715,8 @@
       "tags": [
         "腸粉",
         "平價",
-        "街坊"
+        "街坊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般為 06:30–20:00，售完即止。",
       "reservation_required": false,
@@ -739,7 +763,8 @@
       "tags": [
         "懷舊",
         "茶餐廳",
-        "打卡"
+        "打卡",
+        "慢旅行"
       ],
       "opening_hours_note": "一般為 11:00–21:00，營業情況或有變動，出發前請確認。",
       "reservation_required": false,
@@ -784,7 +809,8 @@
       "tags": [
         "煲仔飯",
         "廟街",
-        "宵夜"
+        "宵夜",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 17:00–00:00，各分店時間不同。",
       "reservation_required": false,
@@ -830,7 +856,9 @@
       "tags": [
         "老字號",
         "豉油西餐",
-        "家庭"
+        "家庭",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般為 11:30–22:00，出發前請確認分店時間。",
       "reservation_required": true,
@@ -874,7 +902,9 @@
       "dietary_options": [],
       "tags": [
         "老字號",
-        "牛腩"
+        "牛腩",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -917,7 +947,8 @@
       "dietary_options": [],
       "tags": [
         "大排檔",
-        "番茄麵"
+        "番茄麵",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -960,7 +991,10 @@
       "dietary_options": [],
       "tags": [
         "蛋撻",
-        "老字號"
+        "老字號",
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1004,7 +1038,9 @@
       "dietary_options": [],
       "tags": [
         "蛋撻",
-        "咖啡"
+        "咖啡",
+        "打卡遊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1047,7 +1083,9 @@
       "dietary_options": [],
       "tags": [
         "燒味",
-        "快餐"
+        "快餐",
+        "打卡遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1091,7 +1129,8 @@
       "dietary_options": [],
       "tags": [
         "茶餐廳",
-        "豬扒包"
+        "豬扒包",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1135,7 +1174,8 @@
       "dietary_options": [],
       "tags": [
         "拉麵",
-        "連鎖"
+        "連鎖",
+        "打卡遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1180,7 +1220,8 @@
       ],
       "tags": [
         "滬菜",
-        "小籠包"
+        "小籠包",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -1225,7 +1266,8 @@
       ],
       "tags": [
         "川菜",
-        "辣"
+        "辣",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1268,7 +1310,9 @@
       "dietary_options": [],
       "tags": [
         "酒樓",
-        "海鮮"
+        "海鮮",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -1312,7 +1356,8 @@
       "dietary_options": [],
       "tags": [
         "菠蘿油",
-        "奶茶"
+        "奶茶",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1355,7 +1400,9 @@
       "dietary_options": [],
       "tags": [
         "粥品",
-        "老字號"
+        "老字號",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1398,7 +1445,8 @@
       "dietary_options": [],
       "tags": [
         "大排檔",
-        "小炒"
+        "小炒",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1441,7 +1489,8 @@
       "dietary_options": [],
       "tags": [
         "沙嗲",
-        "連鎖"
+        "連鎖",
+        "打卡遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1484,7 +1533,8 @@
       "dietary_options": [],
       "tags": [
         "點心",
-        "米芝蓮"
+        "米芝蓮",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1527,7 +1577,9 @@
       "dietary_options": [],
       "tags": [
         "辣蟹",
-        "海鮮"
+        "海鮮",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -1570,7 +1622,9 @@
       "dietary_options": [],
       "tags": [
         "蛇羹",
-        "老字號"
+        "老字號",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1615,7 +1669,9 @@
       "dietary_options": [],
       "tags": [
         "茶餐廳",
-        "連鎖"
+        "連鎖",
+        "打卡遊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1658,7 +1714,9 @@
       "dietary_options": [],
       "tags": [
         "麵包",
-        "蛋撻"
+        "蛋撻",
+        "打卡遊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1702,7 +1760,8 @@
       "dietary_options": [],
       "tags": [
         "冰室",
-        "懷舊"
+        "懷舊",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1746,7 +1805,9 @@
       "dietary_options": [],
       "tags": [
         "豬潤麵",
-        "老字號"
+        "老字號",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1789,7 +1850,9 @@
       "dietary_options": [],
       "tags": [
         "糕點",
-        "老字號"
+        "老字號",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1832,7 +1895,8 @@
       "dietary_options": [],
       "tags": [
         "蛋牛治",
-        "茶餐廳"
+        "茶餐廳",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1875,7 +1939,8 @@
       ],
       "dietary_options": [],
       "tags": [
-        "車仔麵"
+        "車仔麵",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1918,7 +1983,8 @@
       "dietary_options": [],
       "tags": [
         "大排檔",
-        "小炒"
+        "小炒",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -1961,7 +2027,8 @@
       "dietary_options": [],
       "tags": [
         "大排檔",
-        "廟街"
+        "廟街",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2003,7 +2070,8 @@
       ],
       "dietary_options": [],
       "tags": [
-        "煲仔飯"
+        "煲仔飯",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2047,7 +2115,8 @@
       "dietary_options": [],
       "tags": [
         "炒蛋",
-        "燉奶"
+        "燉奶",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2091,7 +2160,8 @@
       "dietary_options": [],
       "tags": [
         "燉奶",
-        "雙皮奶"
+        "雙皮奶",
+        "慢旅行"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2134,7 +2204,9 @@
       "dietary_options": [],
       "tags": [
         "小菜",
-        "街坊"
+        "街坊",
+        "慢旅行",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2177,7 +2249,8 @@
       "dietary_options": [],
       "tags": [
         "沙翁",
-        "大澳"
+        "大澳",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2220,7 +2293,8 @@
       "dietary_options": [],
       "tags": [
         "茶座",
-        "棚屋"
+        "棚屋",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2263,7 +2337,10 @@
       "dietary_options": [],
       "tags": [
         "咖啡",
-        "棚屋景"
+        "棚屋景",
+        "打卡遊",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2306,7 +2383,9 @@
       "dietary_options": [],
       "tags": [
         "海鮮",
-        "大澳"
+        "大澳",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -2350,7 +2429,9 @@
       ],
       "tags": [
         "素食",
-        "寺院"
+        "寺院",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2395,7 +2476,9 @@
       ],
       "tags": [
         "昂坪",
-        "快餐"
+        "快餐",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2438,7 +2521,8 @@
       "dietary_options": [],
       "tags": [
         "美食廣場",
-        "東涌"
+        "東涌",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2481,7 +2565,10 @@
       "dietary_options": [],
       "tags": [
         "咖啡",
-        "連鎖"
+        "連鎖",
+        "打卡遊",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2524,7 +2611,9 @@
       "dietary_options": [],
       "tags": [
         "海鮮",
-        "西貢"
+        "西貢",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -2567,7 +2656,9 @@
       "dietary_options": [],
       "tags": [
         "海鮮",
-        "西貢"
+        "西貢",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -2610,7 +2701,9 @@
       "dietary_options": [],
       "tags": [
         "海鮮",
-        "西貢"
+        "西貢",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -2653,7 +2746,9 @@
       "dietary_options": [],
       "tags": [
         "海鮮",
-        "西貢"
+        "西貢",
+        "生態旅遊",
+        "文化與宗教旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -2696,7 +2791,10 @@
       "dietary_options": [],
       "tags": [
         "甜品",
-        "榴槤"
+        "榴槤",
+        "打卡遊",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2739,7 +2837,8 @@
       ],
       "dietary_options": [],
       "tags": [
-        "車仔麵"
+        "車仔麵",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2782,7 +2881,9 @@
       "dietary_options": [],
       "tags": [
         "茶餐廳",
-        "早餐"
+        "早餐",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2825,7 +2926,9 @@
       "dietary_options": [],
       "tags": [
         "熟食中心",
-        "街坊"
+        "街坊",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2869,7 +2972,8 @@
       "dietary_options": [],
       "tags": [
         "赤柱",
-        "海景"
+        "海景",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2913,7 +3017,10 @@
       "dietary_options": [],
       "tags": [
         "咖啡",
-        "麵包"
+        "麵包",
+        "打卡遊",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -2956,7 +3063,8 @@
       "dietary_options": [],
       "tags": [
         "燒烤",
-        "酒吧"
+        "酒吧",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": true,
@@ -2999,7 +3107,9 @@
       "dietary_options": [],
       "tags": [
         "漢堡",
-        "連鎖"
+        "連鎖",
+        "打卡遊",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -3043,7 +3153,9 @@
       "dietary_options": [],
       "tags": [
         "茶餐廳",
-        "赤柱"
+        "赤柱",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -3086,7 +3198,10 @@
       "dietary_options": [],
       "tags": [
         "麵包",
-        "蛋撻"
+        "蛋撻",
+        "打卡遊",
+        "慢旅行",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -3130,7 +3245,8 @@
       "dietary_options": [],
       "tags": [
         "全日早餐",
-        "赤柱廣場"
+        "赤柱廣場",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,
@@ -3173,7 +3289,9 @@
       "dietary_options": [],
       "tags": [
         "薄餅",
-        "連鎖"
+        "連鎖",
+        "打卡遊",
+        "生態旅遊"
       ],
       "opening_hours_note": "一般營業時間僅供參考，出發前請查閱官方或 OpenRice 資料。",
       "reservation_required": false,

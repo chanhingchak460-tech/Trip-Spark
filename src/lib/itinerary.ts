@@ -89,17 +89,57 @@ const HARBOUR_WEST = new Set(['中環', '銅鑼灣'])
 const HARBOUR_EAST = new Set(['尖沙咀', '旺角', '油麻地', '深水埗'])
 const OUTLYING = new Set(['大嶼山', '西貢', '赤柱'])
 
-const MODE_TAGS: Record<string, string[]> = {
-  sightseeing: ['打卡', '夜景', '購物', '海景'],
-  slow: ['咖啡', '文創', '懷舊', '歷史'],
-  eco: ['公園', '戶外', '海景'],
-  adventure: ['戶外', '海景'],
-  culture: ['歷史', '廟宇', '藝術', '博物館'],
+interface ModeProfile {
+  tags: string[]
+  minDuration: number
+  maxDuration: number
+  dayAttractions: number
+  avoidCategories: string[]
+  note?: string
 }
 
-/* -------------------------------------------------------------------------- */
-/* 時間工具                                                                    */
-/* -------------------------------------------------------------------------- */
+const MODE_PROFILES: Record<string, ModeProfile> = {
+  sightseeing: {
+    tags: ['打卡遊', '打卡', '夜景', '購物'],
+    minDuration: 45,
+    maxDuration: 90,
+    dayAttractions: 3,
+    avoidCategories: [],
+  },
+  slow: {
+    tags: ['慢旅行', '咖啡', '公園', '文創', '老字號'],
+    minDuration: 120,
+    maxDuration: 180,
+    dayAttractions: 2,
+    avoidCategories: [],
+    note: '慢旅行：下午預留咖啡／休息時間。',
+  },
+  eco: {
+    tags: ['生態旅遊', '公園', '戶外', '海景', '沙灘'],
+    minDuration: 90,
+    maxDuration: 120,
+    dayAttractions: 2,
+    avoidCategories: ['購物區'],
+  },
+  adventure: {
+    tags: ['冒險旅遊', '行山', '戶外', '海島', '地質'],
+    minDuration: 120,
+    maxDuration: 150,
+    dayAttractions: 2,
+    avoidCategories: ['購物區'],
+  },
+  culture: {
+    tags: ['文化與宗教旅遊', '廟宇', '歷史', '博物館', '藝術'],
+    minDuration: 90,
+    maxDuration: 120,
+    dayAttractions: 2,
+    avoidCategories: ['購物區'],
+  },
+}
+
+function modeProfile(modeId: string): ModeProfile {
+  return MODE_PROFILES[modeId] ?? MODE_PROFILES.sightseeing
+}
 
 export function toMinutes(value: string): number {
   const [h, m] = value.split(':').map(Number)
@@ -130,7 +170,6 @@ export function daysBetween(startISO: string, endISO: string): number {
   return Math.floor((toUTC(endISO) - toUTC(startISO)) / 86400000) + 1
 }
 
-/** 行程涵蓋的月份（去重、升序）。 */
 export function monthsInRange(startISO: string, endISO: string): number[] {
   const total = daysBetween(startISO, endISO)
   const months = new Set<number>()
@@ -140,10 +179,6 @@ export function monthsInRange(startISO: string, endISO: string): number[] {
   }
   return [...months].sort((a, b) => a - b)
 }
-
-/* -------------------------------------------------------------------------- */
-/* 幾何與篩選工具                                                              */
-/* -------------------------------------------------------------------------- */
 
 function haversineMeters(
   a: { lat: number; lng: number } | null,
@@ -185,9 +220,14 @@ function accessibilityScore(item: Attraction | Restaurant): number {
 }
 
 function modeScore(tags: string[], modeId: string): number {
-  const wanted = MODE_TAGS[modeId] ?? []
-  return tags.filter((tag) => wanted.includes(tag)).length
+  const wanted = modeProfile(modeId).tags
+  const hits = tags.filter((tag) => wanted.includes(tag)).length
+  return Math.min(hits, 2) * 10
 }
+
+const HK_AREA_SET = new Set([
+  '中環', '尖沙咀', '旺角', '銅鑼灣', '深水埗', '油麻地', '大嶼山', '西貢', '赤柱',
+])
 
 function byNameThenId<T extends { id: string; name_zh: string }>(a: T, b: T): number {
   const byName = a.name_zh.localeCompare(b.name_zh, 'zh-HK')
@@ -215,6 +255,10 @@ function pickAttraction(
   if (available.length === 0) return null
 
   if (slot === 'night') {
+    if (options.area) {
+      const areaPool = available.filter((item) => item.area === options.area)
+      if (areaPool.length > 0) available = areaPool
+    }
     const nightOnly = available.filter((item) =>
       item.tags.some((tag) => tag === '夜景' || tag === '夜市'),
     )
@@ -224,8 +268,9 @@ function pickAttraction(
   const countOf = (id: string) => options.counts.get(id) ?? 0
   const score = (item: Attraction) => {
     let value = 0
-    if (options.area && item.area === options.area) value += 10
+    if (options.area && item.area === options.area) value += 100
     value += modeScore(item.tags, options.modeId)
+    if (modeProfile(options.modeId).avoidCategories.includes(item.category)) value -= 25
     if (options.needsSupport) value += accessibilityScore(item)
     if (slot === 'night') {
       value += item.tags.some((tag) => tag === '夜景' || tag === '夜市') ? 5 : 0
@@ -256,7 +301,7 @@ function pickRestaurant(
   const countOf = (id: string) => options.counts.get(id) ?? 0
   const score = (item: Restaurant) => {
     let value = 0
-    if (options.area && item.area === options.area) value += 10
+    if (options.area && item.area === options.area) value += 100
     if (options.needsSupport) value += accessibilityScore(item)
     if (options.modeId) value += modeScore(item.tags, options.modeId)
     return value
@@ -305,7 +350,22 @@ export function planTransit(
   from: Attraction | Restaurant,
   to: Attraction | Restaurant,
   rules: TransitRule[],
+  modeId = '',
 ): TransitPlan {
+  if (
+    modeId === 'eco' &&
+    fromArea !== toArea &&
+    (OUTLYING.has(fromArea) || OUTLYING.has(toArea))
+  ) {
+    return {
+      mode: '巴士／專線小巴',
+      durationMinutes: 50,
+      distanceM: 18000,
+      routeSummary: `乘搭巴士或專線小巴前往${toArea}（需較長車程）。`,
+      isEstimated: true,
+    }
+  }
+
   const rule = rules.find((item) => item.from_area === fromArea && item.to_area === toArea)
   if (rule) {
     return {
@@ -380,6 +440,11 @@ function clampDuration(minutes: number, min: number, max: number): number {
   return Math.min(Math.max(minutes, min), max)
 }
 
+function durationFor(minutes: number, modeId: string): number {
+  const profile = modeProfile(modeId)
+  return clampDuration(minutes, profile.minDuration, profile.maxDuration)
+}
+
 /** 超過 1 天才顯示分日 Tab；供 UI 與測試共用。 */
 export function shouldShowDayTabs(days: ItineraryDay[]): boolean {
   return days.length > 1
@@ -420,9 +485,11 @@ export function generateItinerary(
     request.startDate,
     addDays(request.startDate, totalDays - 1),
   )
-  const festival = matchEvent(months, data.events)
   const knownArea = catalogue.attractions.some((item) => item.area === request.city.trim())
   const preferredArea = knownArea ? request.city.trim() : ''
+  const profile = modeProfile(request.travelModeId)
+  const isHkArea = !preferredArea || HK_AREA_SET.has(preferredArea)
+  const festival = isHkArea ? matchEvent(months, data.events) : null
 
   const attractionCounts = new Map<string, number>()
   const restaurantCounts = new Map<string, number>()
@@ -451,6 +518,7 @@ export function generateItinerary(
       return `d${dayIndex}_e${eventSeq}`
     }
     const localNotes: string[] = []
+    if (profile.note) localNotes.push(profile.note)
 
     const attractionOptions = {
       area: preferredArea,
@@ -502,9 +570,24 @@ export function generateItinerary(
     }
 
     const attraction2Area = attraction2?.item.area ?? attraction1Area
+
+    let attraction3: { item: Attraction; reused: boolean } | null = null
+    if (profile.dayAttractions >= 3) {
+      attraction3 = pickAttraction(
+        catalogue.attractions,
+        { ...attractionOptions, area: attraction2Area },
+        'day',
+      )
+      if (attraction3) {
+        dayRefs.add(attraction3.item.id)
+        bump(attractionCounts, attraction3.item.id)
+      }
+    }
+
+    const dinnerArea = attraction3?.item.area ?? attraction2Area
     const dinner = pickRestaurant(catalogue.restaurants, '晚餐', {
       ...attractionOptions,
-      area: attraction2Area,
+      area: dinnerArea,
       counts: restaurantCounts,
     })
     if (dinner) {
@@ -516,7 +599,7 @@ export function generateItinerary(
     if (!festival) {
       night = pickAttraction(
         catalogue.attractions,
-        { ...attractionOptions, area: dinner?.item.area ?? attraction2Area },
+        { ...attractionOptions, area: dinner?.item.area ?? dinnerArea },
         'night',
       )
       if (night) {
@@ -600,6 +683,7 @@ export function generateItinerary(
         breakfast?.item ?? attraction1.item,
         attraction1.item,
         data.transitRules,
+        request.travelModeId,
       )
       pushTransit(
         breakfast?.item.id ?? '',
@@ -609,7 +693,7 @@ export function generateItinerary(
         )
       cursor += plan.durationMinutes
       const start = Math.max(cursor, 10 * 60)
-      const duration = clampDuration(attraction1.item.recommended_duration_minutes, 45, 90)
+      const duration = durationFor(attraction1.item.recommended_duration_minutes, request.travelModeId)
       pushStop(
         'attraction',
         start,
@@ -629,6 +713,7 @@ export function generateItinerary(
         attraction1?.item ?? lunch.item,
         lunch.item,
         data.transitRules,
+        request.travelModeId,
       )
       pushTransit(
         attraction1?.item.id ?? '',
@@ -657,6 +742,7 @@ export function generateItinerary(
         lunch?.item ?? attraction2.item,
         attraction2.item,
         data.transitRules,
+        request.travelModeId,
       )
       pushTransit(
         lunch?.item.id ?? '',
@@ -666,7 +752,7 @@ export function generateItinerary(
         )
       cursor += plan.durationMinutes
       const start = Math.max(cursor, 13 * 60 + 30)
-      const duration = clampDuration(attraction2.item.recommended_duration_minutes, 45, 120)
+      const duration = durationFor(attraction2.item.recommended_duration_minutes, request.travelModeId)
       pushStop(
         'attraction',
         start,
@@ -678,14 +764,48 @@ export function generateItinerary(
       cursor = start + duration
     }
 
-    /* 晚餐 18:00；若景點二超時則順延 */
-    if (dinner) {
+    /* 景點三（打卡遊：最多 3 個白天景點） */
+    if (attraction3) {
       const plan = planTransit(
         attraction2?.item.area ?? attraction1Area,
+        attraction3.item.area,
+        attraction2?.item ?? attraction3.item,
+        attraction3.item,
+        data.transitRules,
+        request.travelModeId,
+      )
+      pushTransit(
+        attraction2?.item.id ?? '',
+        attraction3.item.id,
+        cursor,
+        plan,
+      )
+      cursor += plan.durationMinutes
+      const start = Math.max(cursor, 15 * 60)
+      const duration = durationFor(
+        attraction3.item.recommended_duration_minutes,
+        request.travelModeId,
+      )
+      pushStop(
+        'attraction',
+        start,
+        duration,
+        attraction3.item.id,
+        attraction3.item.name_zh,
+        stopNote(attraction3.item, 'attraction', duration, attraction3.reused),
+      )
+      cursor = start + duration
+    }
+
+    /* 晚餐 18:00；若景點二／三超時則順延 */
+    if (dinner) {
+      const plan = planTransit(
+        attraction3?.item.area ?? attraction2?.item.area ?? attraction1Area,
         dinner.item.area,
-        attraction2?.item ?? dinner.item,
+        attraction3?.item ?? attraction2?.item ?? dinner.item,
         dinner.item,
         data.transitRules,
+        request.travelModeId,
       )
       const dinnerStart = Math.max(18 * 60, cursor + plan.durationMinutes)
       const transitStart = dinnerStart - plan.durationMinutes
@@ -723,6 +843,7 @@ export function generateItinerary(
           anchor,
           anchor,
           data.transitRules,
+          request.travelModeId,
         )
         const transitStart = Math.max(cursor, NIGHT_START - plan.durationMinutes)
         pushTransit(dinner?.item.id ?? '', '', transitStart, plan)
@@ -748,6 +869,7 @@ export function generateItinerary(
         dinner?.item ?? night.item,
         night.item,
         data.transitRules,
+        request.travelModeId,
       )
       pushTransit(dinner?.item.id ?? '', night.item.id, cursor, plan)
       const start = Math.min(
