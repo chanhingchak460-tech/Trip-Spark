@@ -6,10 +6,12 @@
  */
 
 import japanJson from '../../data/japan/rail_operators.json'
-import type { JapanRailFile, RailCountry } from '../lib/catalog'
+import taiwanJson from '../../data/taiwan/rail_operators.json'
+import type { JapanRailFile, RailCountry, TaiwanRailFile } from '../lib/catalog'
 import { HK_RAIL_OPERATORS } from './hk'
 
 export const JAPAN_RAIL_FILE = japanJson as JapanRailFile
+export const TAIWAN_RAIL_FILE = taiwanJson as TaiwanRailFile
 
 const JAPAN_COUNTRY: RailCountry = {
   country_id: 'japan',
@@ -32,4 +34,5 @@ export const RAIL_COUNTRIES: RailCountry[] = [
     ],
   },
   JAPAN_COUNTRY,
+  TAIWAN_RAIL_FILE.country,
 ]

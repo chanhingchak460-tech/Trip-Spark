@@ -72,6 +72,7 @@ export interface Attraction {
   area: string
   coordinates: Coordinates | null
   coord_is_estimated?: boolean
+  is_placeholder?: boolean
   description_short: string
   tags: string[]
   recommended_duration_minutes: number
@@ -96,6 +97,7 @@ export interface Restaurant {
   area: string
   coordinates: Coordinates | null
   coord_is_estimated?: boolean
+  is_placeholder?: boolean
   description_short: string
   price_range_hkd: { min: number; max: number }
   meal_types: MealType[]
@@ -138,6 +140,7 @@ export interface RailRegion {
   region_name_zh: string
   nearby_areas?: string[]
   comprehensive_map?: ComprehensiveMap
+  empty_message?: string
   operators: RailOperator[]
 }
 
@@ -151,6 +154,11 @@ export interface RailCountry {
 export interface JapanRailFile {
   metadata: ContentMetadata
   regions: RailRegion[]
+}
+
+export interface TaiwanRailFile {
+  metadata: ContentMetadata
+  country: RailCountry
 }
 
 export interface RailOperator {

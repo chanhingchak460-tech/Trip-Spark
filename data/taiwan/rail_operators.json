@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "region": "TW",
+    "locale": "zh-HK",
+    "last_updated": "2026-12-08",
+    "source_policy": "只建立選單結構；未接入任何真實路線圖檔案。",
+    "disclaimer": "台灣路線圖尚未提供，敬請期待。"
+  },
+  "country": {
+    "country_id": "taiwan",
+    "country_name_zh": "台灣",
+    "country_name_en": "Taiwan",
+    "regions": [
+      {
+        "region_id": "taipei",
+        "region_name_zh": "台北",
+        "operators": [],
+        "empty_message": "台灣地區路線圖準備中，敬請期待。"
+      },
+      {
+        "region_id": "taichung",
+        "region_name_zh": "台中",
+        "operators": [],
+        "empty_message": "台灣地區路線圖準備中，敬請期待。"
+      },
+      {
+        "region_id": "kaohsiung",
+        "region_name_zh": "高雄",
+        "operators": [],
+        "empty_message": "台灣地區路線圖準備中，敬請期待。"
+      }
+    ]
+  }
+}
