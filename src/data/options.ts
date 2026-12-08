@@ -78,6 +78,21 @@ export const DESTINATIONS: Destination[] = [
     cities: ['中環', '銅鑼灣', '尖沙咀', '旺角', '深水埗', '赤柱', '大嶼山', '西貢'],
   },
   {
+    code: 'JP',
+    name: '日本',
+    englishName: 'Japan',
+    enabled: true,
+    // 現有東京佔位資料；其他城市待補充後再開放。
+    cities: ['東京'],
+  },
+  {
+    code: 'TW',
+    name: '台灣',
+    englishName: 'Taiwan',
+    enabled: true,
+    cities: ['台北'],
+  },
+  {
     code: 'COMING_SOON',
     name: '其他國家（即將推出）',
     englishName: '',

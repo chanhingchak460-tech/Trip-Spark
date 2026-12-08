@@ -57,7 +57,7 @@ export interface ItineraryInputSummary {
 export interface Itinerary {
   trip_id: string
   format: 'timeline_event_stream'
-  region: 'HK'
+  region: string
   input_summary: ItineraryInputSummary
   notice?: string
   days: ItineraryDay[]
@@ -351,6 +351,7 @@ export function planTransit(
   to: Attraction | Restaurant,
   rules: TransitRule[],
   modeId = '',
+  countryCode = 'HK',
 ): TransitPlan {
   if (
     modeId === 'eco' &&
@@ -424,10 +425,13 @@ export function planTransit(
   }
 
   return {
-    mode: '港鐵',
+    mode: countryCode === 'HK' ? '港鐵' : '地鐵',
     durationMinutes: 25,
     distanceM: 5000,
-    routeSummary: `乘搭港鐵前往${toArea}。`,
+    routeSummary:
+      countryCode === 'HK'
+        ? `乘搭港鐵前往${toArea}。`
+        : `乘搭當地鐵路或巴士前往${toArea}。`,
     isEstimated: true,
   }
 }
@@ -490,6 +494,7 @@ export function generateItinerary(
   const profile = modeProfile(request.travelModeId)
   const isHkArea = !preferredArea || HK_AREA_SET.has(preferredArea)
   const festival = isHkArea ? matchEvent(months, data.events) : null
+  const countryCode = request.countryCode || 'HK'
 
   const attractionCounts = new Map<string, number>()
   const restaurantCounts = new Map<string, number>()
@@ -501,7 +506,7 @@ export function generateItinerary(
 
   if (request.city.trim() && !knownArea) {
     dayNotes.push(
-      `資料庫暫無「${request.city.trim()}」的景點，以下為全港靜態行程。`,
+      `資料庫暫無「${request.city.trim()}」的景點，以下為${request.countryName}靜態行程。`,
     )
   }
   if (festival) {
@@ -684,6 +689,7 @@ export function generateItinerary(
         attraction1.item,
         data.transitRules,
         request.travelModeId,
+        request.countryCode,
       )
       pushTransit(
         breakfast?.item.id ?? '',
@@ -714,6 +720,7 @@ export function generateItinerary(
         lunch.item,
         data.transitRules,
         request.travelModeId,
+        request.countryCode,
       )
       pushTransit(
         attraction1?.item.id ?? '',
@@ -743,6 +750,7 @@ export function generateItinerary(
         attraction2.item,
         data.transitRules,
         request.travelModeId,
+        request.countryCode,
       )
       pushTransit(
         lunch?.item.id ?? '',
@@ -773,6 +781,7 @@ export function generateItinerary(
         attraction3.item,
         data.transitRules,
         request.travelModeId,
+        request.countryCode,
       )
       pushTransit(
         attraction2?.item.id ?? '',
@@ -806,6 +815,7 @@ export function generateItinerary(
         dinner.item,
         data.transitRules,
         request.travelModeId,
+        request.countryCode,
       )
       const dinnerStart = Math.max(18 * 60, cursor + plan.durationMinutes)
       const transitStart = dinnerStart - plan.durationMinutes
@@ -844,6 +854,7 @@ export function generateItinerary(
           anchor,
           data.transitRules,
           request.travelModeId,
+          request.countryCode,
         )
         const transitStart = Math.max(cursor, NIGHT_START - plan.durationMinutes)
         pushTransit(dinner?.item.id ?? '', '', transitStart, plan)
@@ -870,6 +881,7 @@ export function generateItinerary(
         night.item,
         data.transitRules,
         request.travelModeId,
+        request.countryCode,
       )
       pushTransit(dinner?.item.id ?? '', night.item.id, cursor, plan)
       const start = Math.min(
@@ -900,9 +912,9 @@ export function generateItinerary(
   }
 
   return {
-    trip_id: `hk_${request.startDate.replace(/-/g, '')}_${totalDays}d`,
+    trip_id: `${countryCode.toLowerCase()}_${request.startDate.replace(/-/g, '')}_${totalDays}d`,
     format: 'timeline_event_stream',
-    region: 'HK',
+    region: countryCode,
     notice:
       totalDays > 10
         ? '由於行程天數較長，部分景點與餐廳會在不同天重複出現，建議適度安排自由活動時間。'

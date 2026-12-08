@@ -181,7 +181,7 @@ export function PlannerForm({ onPlanSubmit }: PlannerFormProps) {
                 <span className="select-wrap__chevron" aria-hidden="true" />
               </div>
               <p className="field__hint" id="planner-country-hint">
-                現階段只提供香港，其他國家陸續加入。
+                已開放香港、日本（東京）及台灣（台北）。
               </p>
               {errors.country && (
                 <p className="field__error" id="planner-country-error" role="alert">
@@ -204,7 +204,7 @@ export function PlannerForm({ onPlanSubmit }: PlannerFormProps) {
                 value={values.city}
                 onChange={(event) => update('city', event.target.value)}
                 list="planner-city-options"
-                placeholder={cityOptional ? '選填，例如：中環、西貢' : '例如：中環、西貢'}
+                placeholder={cityOptional ? '選填，例如：中環、西貢' : cities.length > 0 ? `例如：${cities.join('、')}` : '例如：城市名稱'}
                 autoComplete="off"
                 aria-invalid={Boolean(errors.city)}
                 aria-describedby={ariaDescribedBy(

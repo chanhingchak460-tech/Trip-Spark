@@ -22,6 +22,7 @@ export type ValidatedField = Exclude<PlannerField, 'needsSupport'>
 export type PlannerErrors = Partial<Record<ValidatedField, string>>
 
 export interface PlannerRequest {
+  countryCode: string
   countryName: string
   city: string
   startDate: string
@@ -187,6 +188,7 @@ export function buildPlannerRequest(
   if (!destination || !mode) return null
 
   return {
+    countryCode: destination.code,
     countryName: destination.name,
     city: values.city.trim(),
     startDate: values.startDate,

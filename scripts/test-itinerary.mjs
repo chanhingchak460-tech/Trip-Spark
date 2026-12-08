@@ -33,6 +33,7 @@ const attractionIds = new Set(attractions.map((item) => item.id))
 const restaurantIds = new Set(restaurants.map((item) => item.id))
 
 const baseRequest = {
+  countryCode: 'HK',
   countryName: '香港',
   city: '尖沙咀',
   startDate: '2026-12-01',
@@ -255,6 +256,38 @@ assert.ok(
   slow.days[0].day_notes.some((note) => note.includes('咖啡')),
   '慢旅行缺少咖啡休息提示',
 )
+const japan = generateItinerary(
+  {
+    ...baseRequest,
+    countryCode: 'JP',
+    countryName: '日本',
+    city: '東京',
+    travelModeId: 'sightseeing',
+    travelModeLabel: '觀光遊（打卡遊）',
+  },
+  { attractions, restaurants },
+  { events, transitRules },
+)
+assert.strictEqual(japan.region, 'JP')
+assert.ok(japan.trip_id.startsWith('jp_'))
+assert.ok(japan.days[0].events.some((e) => e.name_zh === '東京晴空塔'))
+
+const taiwan = generateItinerary(
+  {
+    ...baseRequest,
+    countryCode: 'TW',
+    countryName: '台灣',
+    city: '台北',
+    travelModeId: 'culture',
+    travelModeLabel: '文化與宗教旅遊',
+  },
+  { attractions, restaurants },
+  { events, transitRules },
+)
+assert.strictEqual(taiwan.region, 'TW')
+assert.ok(taiwan.trip_id.startsWith('tw_'))
+assert.ok(taiwan.days[0].events.some((e) => e.ref_id === 'attraction_tw_taipei_palace' || e.ref_id === 'attraction_tw_taipei_101'))
+
 console.log(`   東京打卡：${tokyoAttractions.map((e) => e.name_zh).join('、')}`)
 console.log(`   香港生態：${ecoAttractions.map((e) => e.name_zh).join('、')}`)
 console.log(`   香港慢旅行：${slowAttractions.map((e) => `${e.name_zh} ${minutes(e)}分`).join('、')}`)
