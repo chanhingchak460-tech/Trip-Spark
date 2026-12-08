@@ -100,6 +100,9 @@ export interface Restaurant {
   is_placeholder?: boolean
   description_short: string
   price_range_hkd: { min: number; max: number }
+  tabelog_score?: number
+  is_chain?: boolean
+  tabelog_url?: string
   meal_types: MealType[]
   dietary_options: string[]
   tags: string[]

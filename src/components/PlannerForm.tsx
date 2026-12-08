@@ -181,7 +181,7 @@ export function PlannerForm({ onPlanSubmit }: PlannerFormProps) {
                 <span className="select-wrap__chevron" aria-hidden="true" />
               </div>
               <p className="field__hint" id="planner-country-hint">
-                已開放香港、日本（東京）及台灣（台北）。
+                已開放香港、日本 6 區及台灣 3 區；其餘地區陸續加入。
               </p>
               {errors.country && (
                 <p className="field__error" id="planner-country-error" role="alert">

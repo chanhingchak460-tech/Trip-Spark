@@ -313,7 +313,7 @@ function checkRestaurant(item, index) {
   }
   const missingRestKeys = RESTAURANT_KEYS.filter((key) => !(key in item))
   const extraRestKeys = Object.keys(item).filter(
-    (key) => !RESTAURANT_KEYS.includes(key) && !['coord_is_estimated', 'is_placeholder'].includes(key),
+    (key) => !RESTAURANT_KEYS.includes(key) && !['coord_is_estimated', 'is_placeholder', 'tabelog_score', 'is_chain', 'tabelog_url'].includes(key),
   )
   if (missingRestKeys.length > 0) fail(`${label}：缺少欄位 ${missingRestKeys.join('、')}`)
   if (extraRestKeys.length > 0) fail(`${label}：存在契約外欄位 ${extraRestKeys.join('、')}`)

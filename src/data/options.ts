@@ -83,14 +83,14 @@ export const DESTINATIONS: Destination[] = [
     englishName: 'Japan',
     enabled: true,
     // 現有東京佔位資料；其他城市待補充後再開放。
-    cities: ['東京'],
+    cities: ['東京', '大阪', '福岡', '名古屋', '北海道', '沖繩'],
   },
   {
     code: 'TW',
     name: '台灣',
     englishName: 'Taiwan',
     enabled: true,
-    cities: ['台北'],
+    cities: ['台北', '台中', '高雄'],
   },
   {
     code: 'COMING_SOON',

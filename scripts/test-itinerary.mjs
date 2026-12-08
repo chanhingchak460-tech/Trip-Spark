@@ -288,6 +288,53 @@ assert.strictEqual(taiwan.region, 'TW')
 assert.ok(taiwan.trip_id.startsWith('tw_'))
 assert.ok(taiwan.days[0].events.some((e) => e.ref_id === 'attraction_tw_taipei_palace' || e.ref_id === 'attraction_tw_taipei_101'))
 
+const regionCities = [
+  ['JP', '日本', '大阪'],
+  ['JP', '日本', '福岡'],
+  ['JP', '日本', '名古屋'],
+  ['JP', '日本', '北海道'],
+  ['JP', '日本', '沖繩'],
+  ['TW', '台灣', '台中'],
+  ['TW', '台灣', '高雄'],
+]
+for (const [code, countryName, city] of regionCities) {
+  const trip = generateItinerary(
+    {
+      ...baseRequest,
+      countryCode: code,
+      countryName,
+      city,
+      travelModeId: 'sightseeing',
+      travelModeLabel: '觀光遊（打卡遊）',
+    },
+    { attractions, restaurants },
+    { events, transitRules },
+  )
+  const day = trip.days[0]
+  assert.strictEqual(trip.region, code, `${city} region 不正確`)
+  assert.ok(!day.day_notes.some((note) => note.includes('全港')), `${city} 出現全港提示`)
+  const local = day.events.filter((e) => e.type === 'attraction' && e.ref_id)
+  assert.ok(local.length > 0, `${city} 沒有景點`)
+  assert.ok(local.every((e) => e.name_zh && !e.name_zh.includes('中環')), `${city} 混入香港景點`)
+}
+
+const nightMarketRequest = generateItinerary(
+  {
+    ...baseRequest,
+    countryCode: 'TW',
+    countryName: '台灣',
+    city: '台北',
+    travelModeId: 'slow',
+    travelModeLabel: '慢旅行',
+  },
+  { attractions, restaurants },
+  { events, transitRules },
+)
+assert.ok(
+  nightMarketRequest.days[0].events.some((e) => e.type === 'restaurant' && e.name_zh.includes('夜市')),
+  '台北行程未包含夜市餐廳',
+)
+
 console.log(`   東京打卡：${tokyoAttractions.map((e) => e.name_zh).join('、')}`)
 console.log(`   香港生態：${ecoAttractions.map((e) => e.name_zh).join('、')}`)
 console.log(`   香港慢旅行：${slowAttractions.map((e) => `${e.name_zh} ${minutes(e)}分`).join('、')}`)

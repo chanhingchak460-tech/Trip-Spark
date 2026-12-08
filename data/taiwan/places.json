@@ -125,32 +125,279 @@
       "is_placeholder": true
     },
     {
-      "id": "attraction_tw_taipei_shilin",
-      "name_zh": "士林夜市",
-      "name_en": "Shilin Night Market",
-      "category": "市集",
-      "district": "台北市",
-      "area": "台北",
+      "id": "attraction_tw_taichung_gaomei",
+      "name_zh": "高美濕地",
+      "name_en": "Gaomei Wetlands",
+      "category": "自然生態",
+      "district": "台中市",
+      "area": "台中",
       "coordinates": null,
-      "description_short": "台北規模最大的夜市之一。",
+      "description_short": "台中海岸濕地，以日落與風車景觀聞名。",
+      "tags": [
+        "生態旅遊",
+        "慢旅行",
+        "濕地",
+        "海景"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/高美濕地"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_taichung_rainbow",
+      "name_zh": "彩虹眷村",
+      "name_en": "Rainbow Village",
+      "category": "打卡地標",
+      "district": "台中市",
+      "area": "台中",
+      "coordinates": null,
+      "description_short": "由彩繪構成的眷村景點。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "藝術",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 45,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/彩虹眷村"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_taichung_opera",
+      "name_zh": "台中國家歌劇院",
+      "name_en": "National Taichung Theater",
+      "category": "表演場地",
+      "district": "台中市",
+      "area": "台中",
+      "coordinates": null,
+      "description_short": "台中地標建築，常有表演節目。",
       "tags": [
         "打卡遊",
         "文化與宗教旅遊",
-        "夜市",
-        "美食"
+        "建築",
+        "藝術"
       ],
-      "recommended_duration_minutes": 90,
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/臺中國家歌劇院"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_taichung_eyecare",
+      "name_zh": "宮原眼科",
+      "name_en": "Miyahara",
+      "category": "打卡地標",
+      "district": "台中市",
+      "area": "台中",
+      "coordinates": null,
+      "description_short": "由老建築改建的甜點與伴手禮店。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "甜點",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 45,
       "price_level": "$",
       "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
       "accessibility": {
         "step_free": null,
         "elderly_friendly": null,
         "stroller_friendly": null,
-        "note": "公開資料未確認無障礙設施；資料為佔位示例。"
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
       },
       "official_url": null,
       "source_urls": [
-        "https://zh.wikipedia.org/wiki/士林夜市"
+        "https://zh.wikipedia.org/wiki/宮原眼科"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_kaohsiung_pier2",
+      "name_zh": "駁二藝術特區",
+      "name_en": "Pier-2 Art Center",
+      "category": "打卡地標",
+      "district": "高雄市",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "高雄港邊的文創藝術園區。",
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "藝術",
+        "文創"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/駁二藝術特區"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_kaohsiung_lotus",
+      "name_zh": "蓮池潭",
+      "name_en": "Lotus Pond",
+      "category": "宗教場所",
+      "district": "高雄市",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "高雄著名湖泊與寺廟群。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "廟宇",
+        "湖景"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/蓮池潭"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_kaohsiung_sizihwan",
+      "name_zh": "西子灣",
+      "name_en": "Sizihwan",
+      "category": "自然生態",
+      "district": "高雄市",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "中山大學旁的海灣，以夕陽聞名。",
+      "tags": [
+        "生態旅遊",
+        "慢旅行",
+        "海景",
+        "夕陽"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/西子灣"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_kaohsiung_qijin",
+      "name_zh": "旗津老街",
+      "name_en": "Qijin Old Street",
+      "category": "市集",
+      "district": "高雄市",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "旗津島上的老街與海產店。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "海鮮",
+        "街景"
+      ],
+      "recommended_duration_minutes": 75,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/旗津"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_tw_kaohsiung_85",
+      "name_zh": "高雄85大樓",
+      "name_en": "85 Sky Tower",
+      "category": "打卡地標",
+      "district": "高雄市",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "高雄地標高樓，可俯瞰港都景色。",
+      "tags": [
+        "打卡遊",
+        "夜景",
+        "地標"
+      ],
+      "recommended_duration_minutes": 45,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/高雄85大樓"
       ],
       "last_verified": "2026-12-08",
       "is_placeholder": true
@@ -278,6 +525,386 @@
       ],
       "last_verified": "2026-12-08",
       "is_placeholder": true
+    },
+    {
+      "id": "restaurant_tw_taipei_shilin",
+      "name_zh": "士林夜市",
+      "name_en": "Shilin Night Market",
+      "cuisine": [
+        "夜市",
+        "台灣小食"
+      ],
+      "district": "",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "台北最大夜市之一，以小吃與攤檔聞名。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 200
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "夜市",
+        "美食"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_taipei_ningxia",
+      "name_zh": "寧夏夜市",
+      "name_en": "Ningxia Night Market",
+      "cuisine": [
+        "夜市",
+        "台灣小食"
+      ],
+      "district": "",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "以傳統台灣小吃為主的夜市。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 200
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "夜市",
+        "美食"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_taipei_raohe",
+      "name_zh": "饒河街夜市",
+      "name_en": "Raohe Street Night Market",
+      "cuisine": [
+        "夜市",
+        "台灣小食"
+      ],
+      "district": "",
+      "area": "台北",
+      "coordinates": null,
+      "description_short": "松山區著名夜市，入口鄰近松山慈祐宮。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 200
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "夜市",
+        "美食"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_taichung_fengjia",
+      "name_zh": "逢甲夜市",
+      "name_en": "Fengjia Night Market",
+      "cuisine": [
+        "夜市",
+        "台灣小食"
+      ],
+      "district": "",
+      "area": "台中",
+      "coordinates": null,
+      "description_short": "台中最大夜市，小吃選擇多。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 200
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "夜市",
+        "美食"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_taichung_chunshuitang",
+      "name_zh": "春水堂 台中",
+      "name_en": "Chun Shui Tang",
+      "cuisine": "台灣菜",
+      "district": "",
+      "area": "台中",
+      "coordinates": null,
+      "description_short": "珍珠奶茶發源品牌之一。",
+      "price_range_hkd": {
+        "min": 60,
+        "max": 150
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "下午茶",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "文化與宗教旅遊",
+        "珍珠奶茶",
+        "茶館"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_taichung_miyahara",
+      "name_zh": "宮原眼科冰淇淋",
+      "name_en": "Miyahara Ice Cream",
+      "cuisine": "甜品店",
+      "district": "",
+      "area": "台中",
+      "coordinates": null,
+      "description_short": "老建築內的冰淇淋與甜點。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "下午茶",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "甜品"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_kaohsiung_liuhe",
+      "name_zh": "六合夜市",
+      "name_en": "Liuhe Night Market",
+      "cuisine": [
+        "夜市",
+        "台灣小食"
+      ],
+      "district": "",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "高雄著名觀光夜市。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 200
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "夜市",
+        "美食"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_kaohsiung_dandan",
+      "name_zh": "丹丹漢堡",
+      "name_en": "Dandan Burger",
+      "cuisine": [
+        "台灣菜",
+        "快餐"
+      ],
+      "district": "",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "南台灣連鎖快餐店。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 100
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "早餐",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
+    },
+    {
+      "id": "restaurant_tw_kaohsiung_laojiang",
+      "name_zh": "老江紅茶牛奶",
+      "name_en": "Lao Jiang Red Tea Milk",
+      "cuisine": [
+        "台灣菜",
+        "早餐"
+      ],
+      "district": "",
+      "area": "高雄",
+      "coordinates": null,
+      "description_short": "高雄老字號早餐店。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "早餐",
+        "茶飲"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false
     }
   ]
 }

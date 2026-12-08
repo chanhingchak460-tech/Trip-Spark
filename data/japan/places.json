@@ -185,6 +185,805 @@
       ],
       "last_verified": "2026-12-08",
       "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_osaka_castle",
+      "name_zh": "大阪城",
+      "name_en": "Osaka Castle",
+      "category": "歷史文化",
+      "district": "大阪府",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "大阪地標城郭，天守閣與公園適合散步。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "文化與宗教旅遊",
+        "歷史",
+        "地標"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/大阪城"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_osaka_dotonbori",
+      "name_zh": "道頓堀",
+      "name_en": "Dotonbori",
+      "category": "打卡地標",
+      "district": "大阪府",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "運河兩岸的霓虹招牌與食店，是大阪夜遊熱點。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "夜景",
+        "美食",
+        "街景"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/道頓堀"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_osaka_tsutenkaku",
+      "name_zh": "通天閣",
+      "name_en": "Tsutenkaku",
+      "category": "打卡地標",
+      "district": "大阪府",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "新世界地區的展望塔，周邊保留昭和風情。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "地標",
+        "街景"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/通天閣"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_osaka_kaiyukan",
+      "name_zh": "海遊館",
+      "name_en": "Osaka Aquarium Kaiyukan",
+      "category": "親子場所",
+      "district": "大阪府",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "大型水族館，適合親子與雨天行程。",
+      "tags": [
+        "慢旅行",
+        "生態旅遊",
+        "文化與宗教旅遊",
+        "室內"
+      ],
+      "recommended_duration_minutes": 120,
+      "price_level": "$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/海遊館"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_osaka_usj",
+      "name_zh": "日本環球影城",
+      "name_en": "Universal Studios Japan",
+      "category": "其他",
+      "district": "大阪府",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "主題樂園，刺激設施與電影主題園區。",
+      "tags": [
+        "打卡遊",
+        "冒險旅遊",
+        "主題樂園"
+      ],
+      "recommended_duration_minutes": 240,
+      "price_level": "$$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/日本環球影城"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_osaka_kuromon",
+      "name_zh": "黑門市場",
+      "name_en": "Kuromon Market",
+      "category": "市集",
+      "district": "大阪府",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "大阪的食品市場，適合小食與早餐。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "市集",
+        "美食"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/黑門市場"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_fukuoka_dazaifu",
+      "name_zh": "太宰府天滿宮",
+      "name_en": "Dazaifu Tenmangu",
+      "category": "宗教場所",
+      "district": "福岡縣",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "供奉學問之神的神社，參道與梅花著名。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "廟宇",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/太宰府天滿宮"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_fukuoka_canal",
+      "name_zh": "博多運河城",
+      "name_en": "Canal City Hakata",
+      "category": "購物區",
+      "district": "福岡縣",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "大型購物與娛樂複合設施，設噴水表演。",
+      "tags": [
+        "打卡遊",
+        "購物",
+        "商場"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/博多運河城"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_fukuoka_tower",
+      "name_zh": "福岡塔",
+      "name_en": "Fukuoka Tower",
+      "category": "打卡地標",
+      "district": "福岡縣",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "海濱地標塔，可俯瞰福岡市與博多灣。",
+      "tags": [
+        "打卡遊",
+        "夜景",
+        "地標"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/福岡塔"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_fukuoka_ohori",
+      "name_zh": "大濠公園",
+      "name_en": "Ohori Park",
+      "category": "自然生態",
+      "district": "福岡縣",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "圍繞湖水的市區公園，適合散步與慢旅行。",
+      "tags": [
+        "生態旅遊",
+        "慢旅行",
+        "公園",
+        "戶外"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/大濠公園"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_fukuoka_kushida",
+      "name_zh": "櫛田神社",
+      "name_en": "Kushida Shrine",
+      "category": "宗教場所",
+      "district": "福岡縣",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "博多總鎮守，博多祇園山笠的起點。",
+      "tags": [
+        "文化與宗教旅遊",
+        "廟宇",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 45,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/櫛田神社"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_nagoya_castle",
+      "name_zh": "名古屋城",
+      "name_en": "Nagoya Castle",
+      "category": "歷史文化",
+      "district": "愛知縣",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "德川家康相關名城，天守閣與金鯱著名。",
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "歷史",
+        "地標"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/名古屋城"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_nagoya_atsuta",
+      "name_zh": "熱田神宮",
+      "name_en": "Atsuta Shrine",
+      "category": "宗教場所",
+      "district": "愛知縣",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "日本重要神社之一，境內古木參天。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "廟宇",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/熱田神宮"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_nagoya_osu",
+      "name_zh": "大須商店街",
+      "name_en": "Osu Shopping District",
+      "category": "購物區",
+      "district": "愛知縣",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "商店街與寺廟混合的老城區，適合逛街。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "購物",
+        "街景"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/大須"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_nagoya_aquarium",
+      "name_zh": "名古屋港水族館",
+      "name_en": "Port of Nagoya Public Aquarium",
+      "category": "親子場所",
+      "district": "愛知縣",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "展示鯨豚與南極生態的大型水族館。",
+      "tags": [
+        "慢旅行",
+        "生態旅遊",
+        "室內"
+      ],
+      "recommended_duration_minutes": 120,
+      "price_level": "$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/名古屋港水族館"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_nagoya_railway",
+      "name_zh": "磁浮鐵道館",
+      "name_en": "SCMaglev and Railway Park",
+      "category": "博物館",
+      "district": "愛知縣",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "展示新幹線與磁浮列車的鐵道博物館。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "博物館"
+      ],
+      "recommended_duration_minutes": 120,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/磁浮·鐵道館"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_hokkaido_odori",
+      "name_zh": "大通公園",
+      "name_en": "Odori Park",
+      "category": "自然生態",
+      "district": "北海道",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "札幌市中心公園，冬季雪祭場地。",
+      "tags": [
+        "生態旅遊",
+        "慢旅行",
+        "公園",
+        "戶外"
+      ],
+      "recommended_duration_minutes": 60,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/大通公園"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_hokkaido_tvtower",
+      "name_zh": "札幌電視塔",
+      "name_en": "Sapporo TV Tower",
+      "category": "打卡地標",
+      "district": "北海道",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "大通公園東端的地標塔，可俯瞰市景。",
+      "tags": [
+        "打卡遊",
+        "夜景",
+        "地標"
+      ],
+      "recommended_duration_minutes": 45,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/札幌電視塔"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_hokkaido_clock",
+      "name_zh": "札幌市鐘樓",
+      "name_en": "Sapporo Clock Tower",
+      "category": "歷史文化",
+      "district": "北海道",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "札幌象徵性的歷史建築。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 45,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/札幌市鐘樓"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_hokkaido_otaru",
+      "name_zh": "小樽運河",
+      "name_en": "Otaru Canal",
+      "category": "打卡地標",
+      "district": "北海道",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "小樽運河與石造倉庫群，適合黃昏散步。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "夜景",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/小樽運河"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_hokkaido_shiroi",
+      "name_zh": "白色戀人公園",
+      "name_en": "Shiroi Koibito Park",
+      "category": "親子場所",
+      "district": "北海道",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "甜點主題公園，適合親子與打卡。",
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "親子",
+        "甜點"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/白色戀人"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_okinawa_shuri",
+      "name_zh": "首里城",
+      "name_en": "Shurijo Castle",
+      "category": "歷史文化",
+      "district": "沖繩縣",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "琉球王國都城遺址，沖繩文化象徵。",
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "歷史",
+        "地標"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/首里城"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_okinawa_kokusai",
+      "name_zh": "國際通",
+      "name_en": "Kokusai Street",
+      "category": "購物區",
+      "district": "沖繩縣",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "那霸最熱鬧的商店街，伴手禮與食店集中。",
+      "tags": [
+        "打卡遊",
+        "購物",
+        "街景",
+        "美食"
+      ],
+      "recommended_duration_minutes": 90,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/國際通"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_okinawa_naminoue",
+      "name_zh": "波上宮",
+      "name_en": "Naminoue Shrine",
+      "category": "宗教場所",
+      "district": "沖繩縣",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "建於海崖上的琉球神社。",
+      "tags": [
+        "文化與宗教旅遊",
+        "廟宇",
+        "歷史"
+      ],
+      "recommended_duration_minutes": 45,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/波上宮"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_okinawa_churaumi",
+      "name_zh": "美麗海水族館",
+      "name_en": "Okinawa Churaumi Aquarium",
+      "category": "親子場所",
+      "district": "沖繩縣",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "展示鯨鯊的大型水族館。",
+      "tags": [
+        "慢旅行",
+        "生態旅遊",
+        "親子",
+        "室內"
+      ],
+      "recommended_duration_minutes": 150,
+      "price_level": "$$",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/沖繩美麗海水族館"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
+    },
+    {
+      "id": "attraction_jp_okinawa_manza",
+      "name_zh": "萬座毛",
+      "name_en": "Cape Manza",
+      "category": "自然生態",
+      "district": "沖繩縣",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "海岸斷崖與象鼻岩景觀。",
+      "tags": [
+        "生態旅遊",
+        "慢旅行",
+        "海景",
+        "戶外"
+      ],
+      "recommended_duration_minutes": 45,
+      "price_level": "免費",
+      "opening_hours_note": "示例資料；實際開放時間請查閱官方網站。",
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://zh.wikipedia.org/wiki/萬座毛"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true
     }
   ],
   "restaurants": [
@@ -226,10 +1025,13 @@
       },
       "official_url": null,
       "source_urls": [
-        "https://zh.wikipedia.org/wiki/一蘭"
+        "https://tabelog.com/rstLst/?sw=%E4%B8%80%E8%98%AD%E6%8B%89%E9%BA%B5%EF%BC%88%E6%96%B0%E5%AE%BF%EF%BC%89"
       ],
       "last_verified": "2026-12-08",
-      "is_placeholder": true
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.2,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E4%B8%80%E8%98%AD%E6%8B%89%E9%BA%B5%EF%BC%88%E6%96%B0%E5%AE%BF%EF%BC%89"
     },
     {
       "id": "restaurant_jp_tokyo_sushidai",
@@ -267,10 +1069,13 @@
       },
       "official_url": null,
       "source_urls": [
-        "https://zh.wikipedia.org/wiki/築地市場"
+        "https://tabelog.com/rstLst/?sw=%E5%A3%BD%E5%8F%B8%E5%A4%A7"
       ],
       "last_verified": "2026-12-08",
-      "is_placeholder": true
+      "is_placeholder": true,
+      "is_chain": false,
+      "tabelog_score": 3.5,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E5%A3%BD%E5%8F%B8%E5%A4%A7"
     },
     {
       "id": "restaurant_jp_tokyo_bluebottle",
@@ -307,10 +1112,12 @@
       },
       "official_url": null,
       "source_urls": [
-        "https://zh.wikipedia.org/wiki/藍瓶咖啡"
+        "https://tabelog.com/rstLst/?sw=%E8%97%8D%E7%93%B6%E5%92%96%E5%95%A1%EF%BC%88%E6%B8%85%E6%BE%84%E7%99%BD%E6%B2%B3%EF%BC%89"
       ],
       "last_verified": "2026-12-08",
-      "is_placeholder": true
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E8%97%8D%E7%93%B6%E5%92%96%E5%95%A1%EF%BC%88%E6%B8%85%E6%BE%84%E7%99%BD%E6%B2%B3%EF%BC%89"
     },
     {
       "id": "restaurant_jp_tokyo_kaneko",
@@ -348,10 +1155,877 @@
       },
       "official_url": null,
       "source_urls": [
-        "https://zh.wikipedia.org/wiki/天婦羅"
+        "https://tabelog.com/rstLst/?sw=%E9%87%91%E5%AD%90%E5%8D%8A%E4%B9%8B%E5%8A%A9"
       ],
       "last_verified": "2026-12-08",
-      "is_placeholder": true
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E9%87%91%E5%AD%90%E5%8D%8A%E4%B9%8B%E5%8A%A9"
+    },
+    {
+      "id": "restaurant_jp_osaka_kanidoraku",
+      "name_zh": "蟹道樂 道頓堀本店",
+      "name_en": "Kani Doraku Dotonbori",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "道頓堀地標蟹料理店。",
+      "price_range_hkd": {
+        "min": 300,
+        "max": 600
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "螃蟹",
+        "老字號"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.78,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E8%9F%B9%E9%81%93%E6%A8%82%20%E9%81%93%E9%A0%93%E5%A0%80%E6%9C%AC%E5%BA%97"
+    },
+    {
+      "id": "restaurant_jp_osaka_chibo",
+      "name_zh": "千房 道頓堀",
+      "name_en": "Chibo Dotonbori",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "大阪燒連鎖店。",
+      "price_range_hkd": {
+        "min": 100,
+        "max": 220
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "慢旅行",
+        "大阪燒"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E5%8D%83%E6%88%BF%20%E9%81%93%E9%A0%93%E5%A0%80"
+    },
+    {
+      "id": "restaurant_jp_osaka_daruma",
+      "name_zh": "元祖串炸 だるま 道頓堀",
+      "name_en": "Kushikatsu Daruma Dotonbori",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "大阪串炸連鎖店。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 180
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "文化與宗教旅遊",
+        "串炸"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E5%85%83%E7%A5%96%E4%B8%B2%E7%82%B8%20%E3%81%A0%E3%82%8B%E3%81%BE%20%E9%81%93%E9%A0%93%E5%A0%80"
+    },
+    {
+      "id": "restaurant_jp_osaka_ichiran",
+      "name_zh": "一蘭 道頓堀",
+      "name_en": "Ichiran Dotonbori",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "大阪",
+      "coordinates": null,
+      "description_short": "連鎖豚骨拉麵店。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 160
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.2,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E4%B8%80%E8%98%AD%20%E9%81%93%E9%A0%93%E5%A0%80"
+    },
+    {
+      "id": "restaurant_jp_fukuoka_ichiran",
+      "name_zh": "一蘭 本店",
+      "name_en": "Ichiran Honten",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "一蘭發源本店。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 160
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.2,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E4%B8%80%E8%98%AD%20%E6%9C%AC%E5%BA%97"
+    },
+    {
+      "id": "restaurant_jp_fukuoka_ikkousha",
+      "name_zh": "一幸舍 本店",
+      "name_en": "Ikkousha Honten",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "博多豚骨拉麵連鎖。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E4%B8%80%E5%B9%B8%E8%88%8D%20%E6%9C%AC%E5%BA%97"
+    },
+    {
+      "id": "restaurant_jp_fukuoka_nagahama",
+      "name_zh": "元祖長濱屋",
+      "name_en": "Ganso Nagahamaya",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "長濱拉麵老店。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 100
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "拉麵",
+        "老字號"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E5%85%83%E7%A5%96%E9%95%B7%E6%BF%B1%E5%B1%8B"
+    },
+    {
+      "id": "restaurant_jp_fukuoka_kaneko",
+      "name_zh": "金子半之助 福岡",
+      "name_en": "Kaneko Hannosuke Fukuoka",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "福岡",
+      "coordinates": null,
+      "description_short": "天丼連鎖店。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 180
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "天丼",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.99,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E9%87%91%E5%AD%90%E5%8D%8A%E4%B9%8B%E5%8A%A9%20%E7%A6%8F%E5%B2%A1"
+    },
+    {
+      "id": "restaurant_jp_nagoya_houraiken",
+      "name_zh": "蓬萊軒 本店",
+      "name_en": "Atsuta Houraiken Honten",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "名古屋鰻魚飯老店。",
+      "price_range_hkd": {
+        "min": 250,
+        "max": 500
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "文化與宗教旅遊",
+        "慢旅行",
+        "鰻魚",
+        "老字號"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false,
+      "tabelog_score": 3.78,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E8%93%AC%E8%90%8A%E8%BB%92%20%E6%9C%AC%E5%BA%97"
+    },
+    {
+      "id": "restaurant_jp_nagoya_yabaton",
+      "name_zh": "矢場とん",
+      "name_en": "Yabaton",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "味噌豬排連鎖店。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 180
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "味噌豬排",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93"
+    },
+    {
+      "id": "restaurant_jp_nagoya_yamamotoya",
+      "name_zh": "山本屋本店",
+      "name_en": "YamamotoYa Honten",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "味噌煮烏龍麵老店。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 180
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "文化與宗教旅遊",
+        "味噌煮烏龍",
+        "老字號"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.55,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E5%B1%B1%E6%9C%AC%E5%B1%8B%E6%9C%AC%E5%BA%97"
+    },
+    {
+      "id": "restaurant_jp_nagoya_yamachan",
+      "name_zh": "世界の山ちゃん",
+      "name_en": "Sekai no Yamachan",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "手羽先連鎖店。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 180
+      },
+      "meal_types": [
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "手羽先",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E4%B8%96%E7%95%8C%E3%81%AE%E5%B1%B1%E3%81%A1%E3%82%83%E3%82%93"
+    },
+    {
+      "id": "restaurant_jp_nagoya_komeda",
+      "name_zh": "コメダ珈琲店",
+      "name_en": "Komeda Coffee",
+      "cuisine": "咖啡店",
+      "district": "",
+      "area": "名古屋",
+      "coordinates": null,
+      "description_short": "名古屋早餐連鎖咖啡店。",
+      "price_range_hkd": {
+        "min": 50,
+        "max": 120
+      },
+      "meal_types": [
+        "早餐",
+        "下午茶"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "早餐",
+        "咖啡",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E3%82%B3%E3%83%A1%E3%83%80%E7%8F%88%E7%90%B2%E5%BA%97"
+    },
+    {
+      "id": "restaurant_jp_hokkaido_sumire",
+      "name_zh": "すみれ 薄野",
+      "name_en": "Sumire Susukino",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "札幌味噌拉麵名店。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 160
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "味噌拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.58,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E3%81%99%E3%81%BF%E3%82%8C%20%E8%96%84%E9%87%8E"
+    },
+    {
+      "id": "restaurant_jp_hokkaido_garaku",
+      "name_zh": "GARAKU",
+      "name_en": "Soup Curry GARAKU",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "札幌湯咖哩名店。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 180
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "慢旅行",
+        "湯咖哩"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": false,
+      "tabelog_score": 3.6,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=GARAKU"
+    },
+    {
+      "id": "restaurant_jp_hokkaido_ichigen",
+      "name_zh": "一幻 總本店",
+      "name_en": "Ebisoba Ichigen",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "蝦湯拉麵連鎖。",
+      "price_range_hkd": {
+        "min": 80,
+        "max": 160
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E4%B8%80%E5%B9%BB%20%E7%B8%BD%E6%9C%AC%E5%BA%97"
+    },
+    {
+      "id": "restaurant_jp_hokkaido_hanamaru",
+      "name_zh": "根室花まる",
+      "name_en": "Nemuro Hanamaru",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "北海道",
+      "coordinates": null,
+      "description_short": "迴轉壽司連鎖。",
+      "price_range_hkd": {
+        "min": 120,
+        "max": 260
+      },
+      "meal_types": [
+        "早餐",
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "壽司",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B"
+    },
+    {
+      "id": "restaurant_jp_okinawa_danbo",
+      "name_zh": "暖暮 牧志",
+      "name_en": "Danbo Makishi",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "沖繩豚骨拉麵人氣店。",
+      "price_range_hkd": {
+        "min": 70,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.9,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E6%9A%96%E6%9A%AE%20%E7%89%A7%E5%BF%97"
+    },
+    {
+      "id": "restaurant_jp_okinawa_tondo",
+      "name_zh": "通堂 小祿",
+      "name_en": "Tondo Oroku",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "沖繩拉麵連鎖。",
+      "price_range_hkd": {
+        "min": 70,
+        "max": 150
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E9%80%9A%E5%A0%82%20%E5%B0%8F%E7%A5%BF"
+    },
+    {
+      "id": "restaurant_jp_okinawa_ichiran",
+      "name_zh": "一蘭 那霸",
+      "name_en": "Ichiran Naha",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "連鎖豚骨拉麵。",
+      "price_range_hkd": {
+        "min": 90,
+        "max": 160
+      },
+      "meal_types": [
+        "午餐",
+        "晚餐",
+        "宵夜"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "拉麵",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_score": 3.2,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E4%B8%80%E8%98%AD%20%E9%82%A3%E9%9C%B8"
+    },
+    {
+      "id": "restaurant_jp_okinawa_onigiri",
+      "name_zh": "豬肉蛋飯糰 本店",
+      "name_en": "Pork Tamago Onigiri Honten",
+      "cuisine": "日本菜",
+      "district": "",
+      "area": "沖繩",
+      "coordinates": null,
+      "description_short": "沖繩飯糰連鎖。",
+      "price_range_hkd": {
+        "min": 40,
+        "max": 90
+      },
+      "meal_types": [
+        "早餐",
+        "午餐"
+      ],
+      "dietary_options": [],
+      "tags": [
+        "打卡遊",
+        "早餐",
+        "飯糰",
+        "連鎖"
+      ],
+      "opening_hours_note": "示例資料；實際營業時間請查閱官方或 Tabelog。",
+      "reservation_required": null,
+      "accessibility": {
+        "step_free": null,
+        "elderly_friendly": null,
+        "stroller_friendly": null,
+        "note": "公開資料未確認無障礙設施；資料為種子示例。"
+      },
+      "official_url": null,
+      "source_urls": [
+        "https://tabelog.com/"
+      ],
+      "last_verified": "2026-12-08",
+      "is_placeholder": true,
+      "is_chain": true,
+      "tabelog_url": "https://tabelog.com/rstLst/?sw=%E8%B1%AC%E8%82%89%E8%9B%8B%E9%A3%AF%E7%B3%B0%20%E6%9C%AC%E5%BA%97"
     }
   ]
 }
