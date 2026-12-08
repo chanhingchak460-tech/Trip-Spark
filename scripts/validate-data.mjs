@@ -234,7 +234,7 @@ function checkAccessibility(label, value) {
 function checkMetadata(label, metadata) {
   if (!checkKeys(label, metadata, METADATA_KEYS)) return
   if (metadata.schema_version !== '1.0.0') fail(`${label}.schema_version：必須是 1.0.0`)
-  if (!['HK', 'JP'].includes(metadata.region)) fail(`${label}.region：必須是 HK 或 JP`)
+  if (!['HK', 'JP', 'TW'].includes(metadata.region)) fail(`${label}.region：必須是 HK、JP 或 TW`)
   if (metadata.locale !== 'zh-HK') fail(`${label}.locale：必須是 zh-HK`)
   if (!isIsoDate(metadata.last_updated)) fail(`${label}.last_updated：必須是 YYYY-MM-DD`)
   checkString(`${label}.source_policy`, metadata.source_policy)
@@ -269,7 +269,7 @@ function checkAttraction(item, index) {
   }
   const missingAttrKeys = ATTRACTION_KEYS.filter((key) => !(key in item))
   const extraAttrKeys = Object.keys(item).filter(
-    (key) => !ATTRACTION_KEYS.includes(key) && key !== 'coord_is_estimated',
+    (key) => !ATTRACTION_KEYS.includes(key) && !['coord_is_estimated', 'is_placeholder'].includes(key),
   )
   if (missingAttrKeys.length > 0) fail(`${label}：缺少欄位 ${missingAttrKeys.join('、')}`)
   if (extraAttrKeys.length > 0) fail(`${label}：存在契約外欄位 ${extraAttrKeys.join('、')}`)
@@ -313,7 +313,7 @@ function checkRestaurant(item, index) {
   }
   const missingRestKeys = RESTAURANT_KEYS.filter((key) => !(key in item))
   const extraRestKeys = Object.keys(item).filter(
-    (key) => !RESTAURANT_KEYS.includes(key) && key !== 'coord_is_estimated',
+    (key) => !RESTAURANT_KEYS.includes(key) && !['coord_is_estimated', 'is_placeholder'].includes(key),
   )
   if (missingRestKeys.length > 0) fail(`${label}：缺少欄位 ${missingRestKeys.join('、')}`)
   if (extraRestKeys.length > 0) fail(`${label}：存在契約外欄位 ${extraRestKeys.join('、')}`)
@@ -723,6 +723,46 @@ function checkJapanRail(japanFile) {
   )
 }
 
+function checkTaiwanRail(taiwanFile) {
+  if (!isPlainObject(taiwanFile)) {
+    fail('taiwan.rail_operators：必須是物件')
+    return
+  }
+  if (!checkKeys('taiwan.rail_operators', taiwanFile, ['metadata', 'country'])) return
+  checkMetadata('taiwan.metadata', taiwanFile.metadata)
+  const country = taiwanFile.country
+  if (!checkKeys('taiwan.country', country, [
+    'country_id', 'country_name_zh', 'country_name_en', 'regions',
+  ])) return
+  checkString('taiwan.country.country_id', country.country_id)
+  checkString('taiwan.country.country_name_zh', country.country_name_zh)
+  checkString('taiwan.country.country_name_en', country.country_name_en)
+  if (!Array.isArray(country.regions) || country.regions.length !== 3) {
+    fail('taiwan.country.regions：必須恰好 3 個地區')
+    return
+  }
+  const expected = ['taipei', 'taichung', 'kaohsiung']
+  for (const id of expected) {
+    const region = country.regions.find((item) => item.region_id === id)
+    if (!region) {
+      fail(`taiwan.regions：缺少地區 ${id}`)
+      continue
+    }
+    const label = `taiwan.regions[${id}]`
+    if (!checkKeys(label, region, [
+      'region_id', 'region_name_zh', 'operators', 'empty_message',
+    ])) continue
+    checkString(`${label}.region_name_zh`, region.region_name_zh)
+    checkString(`${label}.empty_message`, region.empty_message)
+    if (!Array.isArray(region.operators)) {
+      fail(`${label}.operators：必須是陣列`)
+    } else if (region.operators.length > 0) {
+      warn(`${label}.operators：現階段應為空陣列`)
+    }
+  }
+  notes.push('台灣路線圖：3 個地區（台北、台中、高雄），operators 為空、顯示準備中提示')
+}
+
 async function main() {
   const attractionsFile = await loadJson('attractions.json')
   const restaurantsFile = await loadJson('restaurants.json')
@@ -736,6 +776,14 @@ async function main() {
     )
   } catch (error) {
     fail(`japan/rail_operators.json：無法讀取（${error.message}）`)
+  }
+  let taiwanFile = null
+  try {
+    taiwanFile = JSON.parse(
+      await readFile(path.join(ROOT, 'data', 'taiwan', 'rail_operators.json'), 'utf8'),
+    )
+  } catch (error) {
+    fail(`taiwan/rail_operators.json：無法讀取（${error.message}）`)
   }
 
   if (!attractionsFile || !restaurantsFile || !railFile || !eventsFile || !transitFile) {
@@ -863,6 +911,7 @@ async function main() {
   const { attractionAreas } = checkAreas(attractions, restaurants)
   checkCoverage(attractions, restaurants, events)
   if (japanFile) checkJapanRail(japanFile)
+  if (taiwanFile) checkTaiwanRail(taiwanFile)
 
   notes.push(
     `觀光點：${attractions.length} 項（${attractionAreas.size} 個旅遊區）；` +

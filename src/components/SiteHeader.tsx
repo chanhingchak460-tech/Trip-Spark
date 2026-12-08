@@ -1,6 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { ADVICE_ITEMS, BRAND, NAV_ITEMS } from '../data/options'
+import { BRAND, NAV_ITEMS } from '../data/options'
+import { TRAVEL_TIPS } from '../data/tips'
+import type { TravelTip } from '../data/tips'
+import { AdviceModal } from './AdviceModal'
 import { RAIL_COUNTRIES } from '../data/rail'
 import type { RailMap, RailOperator } from '../lib/catalog'
 import { scrollToId } from '../lib/planner'
@@ -69,7 +72,6 @@ export function SiteHeader() {
   const reducedMotion = usePrefersReducedMotion()
   const [openMenu, setOpenMenu] = useState<MenuKey | null>(null)
   const [scrolled, setScrolled] = useState(false)
-  const [toast, setToast] = useState<string | null>(null)
   const [expandedCountries, setExpandedCountries] = useState<Set<string>>(() => {
     try {
       const raw = window.sessionStorage.getItem('rail-open-countries')
@@ -82,13 +84,13 @@ export function SiteHeader() {
   const [expandedRegions, setExpandedRegions] = useState<Set<string>>(new Set())
   const [expandedOperators, setExpandedOperators] = useState<Set<string>>(new Set())
   const [previewMap, setPreviewMap] = useState<MapPreviewData | null>(null)
+  const [selectedTip, setSelectedTip] = useState<TravelTip | null>(null)
 
   const headerRef = useRef<HTMLElement | null>(null)
   const triggerRefs = useRef<Record<MenuKey, HTMLButtonElement | null>>({
     advice: null,
     railway: null,
   })
-  const toastTimerRef = useRef<number | null>(null)
 
   /* 導航高度供手機版下拉面板定位（固定在 header 下方，避免溢出）。 */
   useEffect(() => {
@@ -120,23 +122,6 @@ export function SiteHeader() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const showToast = useCallback((message: string) => {
-    setToast(message)
-    if (toastTimerRef.current !== null) {
-      window.clearTimeout(toastTimerRef.current)
-    }
-    toastTimerRef.current = window.setTimeout(() => {
-      setToast(null)
-      toastTimerRef.current = null
-    }, 2400)
-  }, [])
-
-  useEffect(() => {
-    return () => {
-      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current)
-    }
   }, [])
 
   useEffect(() => {
@@ -232,18 +217,20 @@ export function SiteHeader() {
         <p className="nav-panel__title" id="advice-panel-title">
           旅遊建議
         </p>
-        <p className="nav-panel__hint">現階段只作展示</p>
+        <p className="nav-panel__hint">實用指南</p>
       </div>
       <ul className="nav-panel__list">
-        {ADVICE_ITEMS.map((item) => (
+        {TRAVEL_TIPS.map((item) => (
           <li key={item.id}>
             <button
               type="button"
               className="nav-panel__item"
-              onClick={() => showToast(`「${item.label}」內容準備中`)}
+              onClick={() => {
+                setSelectedTip(item)
+                setOpenMenu(null)
+              }}
             >
               <span>{item.label}</span>
-              <span className="nav-panel__pill">準備中</span>
             </button>
           </li>
         ))}
@@ -283,9 +270,14 @@ export function SiteHeader() {
     regionId: string,
     operators: RailOperator[],
     onPreview: (data: MapPreviewData) => void,
+    emptyMessage?: string,
   ) => {
     if (operators.length === 0) {
-      return <p className="rail-body__empty">此地區暫無路線圖。</p>
+      return (
+        <p className="rail-body__empty">
+          {emptyMessage ?? '此地區暫無路線圖。'}
+        </p>
+      )
     }
     return (
     <ul className="rail-list">
@@ -391,6 +383,7 @@ export function SiteHeader() {
                     country.regions[0].region_id,
                     country.regions[0].operators,
                     setPreviewMap,
+                    country.regions[0].empty_message,
                   )
                 ) : (
                   <ul className="rail-region-list">
@@ -433,6 +426,7 @@ export function SiteHeader() {
                                 region.region_id,
                                 region.operators,
                                 setPreviewMap,
+                                region.empty_message,
                               )}
                             </div>
                           )}
@@ -530,16 +524,8 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <div
-        className={`toast${toast ? ' is-visible' : ''}`}
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {toast ?? ''}
-      </div>
-
       <MapPreviewModal data={previewMap} onClose={() => setPreviewMap(null)} />
+      <AdviceModal tip={selectedTip} onClose={() => setSelectedTip(null)} />
     </>
   )
 }
